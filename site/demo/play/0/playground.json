@@ -1,0 +1,19 @@
+{
+  "title": "One request, the whole stack",
+  "concepts": [
+    "The request path: fetch() -> HTTP -> DispatcherServlet -> @RestController -> service -> JpaRepository -> SQL -> H2 -> JSON -> DOM",
+    "Spring annotations as wiring: what each one does, and what breaks at which layer without it",
+    "HTTP status codes and Bean Validation: 201, 204, 400, 404, 405, 415, 500",
+    "JPA entity to SQL table: @Entity, @Id, @GeneratedValue, @Column and Spring Boot's naming strategy",
+    "fetch() semantics: JSON.stringify, Content-Type, and why 4xx does not reject"
+  ],
+  "activities": [
+    { "title": "Trace one POST /api/books through twelve hops", "kind": "step through" },
+    { "title": "Annotation detective: four missing annotations, four real symptoms", "kind": "fix the bug" },
+    { "title": "Predict the status code across seven requests", "kind": "predict, then run" },
+    { "title": "Map the entity: tweak the Java, watch the CREATE TABLE", "kind": "tweak and watch" },
+    { "title": "Build the fetch(): method, headers, body", "kind": "tweak and watch" },
+    { "title": "Check yourself", "kind": "quiz" }
+  ],
+  "minutes": 18
+}

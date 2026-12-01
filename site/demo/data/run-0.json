@@ -1,0 +1,389 @@
+{
+ "title": "DEMO \u00b7 Task Tracker REST API",
+ "aiPolicy": "preferred",
+ "folder": "~/Documents/Arsenal/Task Tracker API (demo)",
+ "created": "2026-01-01T09:20:00",
+ "agents": [
+  {
+   "id": "analyst",
+   "name": "arsenal-analyst",
+   "label": "Analyst",
+   "role": "Reads the brief and turns it into a checkable plan",
+   "reads": [
+    "assignment-source.md",
+    "inputs/"
+   ],
+   "output": "brief.md",
+   "log": "process/analyst-log.md",
+   "state": "done",
+   "started": "2026-01-01T09:20:00",
+   "finished": "2026-01-01T09:28:00",
+   "summary": "9 checklist items, 2 deliverables, 4 questions, not blocking",
+   "logText": "# Analyst log\n\n- **09:20** Read assignment-source.md: CRUD API, AI policy `preferred`.\n- **09:21** Noted 2 deliverables: project folder + README.\n- **09:22** Turned 6 stated rules into 9 checklist lines, each with a `Check:` command.\n- **09:24** Added 3 implied expectations: layering, JSON errors, no secrets.\n- **09:25** Raised 4 choice questions: Java version, framework, database, build tool. None blocking.\n- **09:27** Answers came back: Java 21, Spring Boot, H2 in memory, Maven Wrapper.\n- **09:28** Wrote brief.md and choices.md. Done.\n",
+   "outputText": "# Brief \u2014 DEMO \u00b7 Task Tracker REST API\n\n**Hand in:** one Maven project folder: a Spring Boot REST API for tasks, its tests and a README.\n**Languages / file types:** Java (`.java`), `pom.xml`, `application.properties`, `.md`.\n**Still open:** Java version, framework version, database mode, build tool (asked below).\n\n| | |\n|---|---|\n| Title / course | DEMO \u00b7 Task Tracker REST API \u2014 Backend development |\n| Dates | Given 2026-01-01, no due date (demo) |\n| AI policy | `preferred` |\n\n**Goal:** a working CRUD API on `/api/tasks` with validation, correct status codes and HTTP-level tests.\n\n## 4. Deliverables\n| # | Deliverable | Required file type | Must show |\n|---|---|---|---|\n| 1 | task-tracker-api | **project folder** (`.java` + `pom.xml`) | CRUD, validation, status codes, tests |\n| 2 | README | `.md` | How to run and test |\n\n## 5. Requirements checklist\n- [ ] Create a task returns 201 and a Location header. `Check: curl -i -X POST localhost:8080/api/tasks -H 'Content-Type: application/json' -d '{\"title\":\"Write tests\"}'` \u2192 `201`\n- [ ] List and read one task. `Check: curl -i localhost:8080/api/tasks/1` \u2192 `200` + JSON\n- [ ] Update a task. `Check: curl -i -X PUT localhost:8080/api/tasks/1 -H 'Content-Type: application/json' -d '{\"title\":\"Write tests\",\"done\":true}'` \u2192 `200`\n- [ ] Delete returns 204. `Check: curl -i -X DELETE localhost:8080/api/tasks/1` \u2192 `204`\n- [ ] Missing id returns 404. `Check: curl -i localhost:8080/api/tasks/999` \u2192 `404`\n- [ ] Blank title returns 400 with a readable body. `Check: curl -i -X POST localhost:8080/api/tasks -H 'Content-Type: application/json' -d '{\"title\":\"\"}'` \u2192 `400`\n- [ ] Data goes through Spring Data JPA into H2. `Check: grep -r \"JpaRepository\" src/main` \u2192 one repository\n- [ ] JUnit 5 + MockMvc tests pass. `Check: ./mvnw -q test` \u2192 0 failures\n- [ ] README gives run and test steps. `Check: follow README on a clean copy` \u2192 app starts on :8080\n\n## 6. Implied expectations (implied, not written in the brief)\n- Controller / service / repository layering (implied)\n- JSON errors, never a stack trace (implied)\n- No secrets or absolute paths in the project (implied)\n\n## 7. Tech needed\n- **Language:** Java 21 \u00b7 **Framework:** Spring Boot 3.x (`web`, `data-jpa`, `validation`) \u00b7 **DB:** H2 in memory\n- **Tests:** `spring-boot-starter-test` (JUnit 5, MockMvc)\n\n## 8. Questions this assignment needs\n\n### java-version\n- Kind: choice\n- Question: Which Java version should the project target?\n- Default: Java 21 LTS\n\n### framework\n- Kind: choice\n- Question: Which framework should serve the API?\n- Default: Spring Boot 3.x\n\n### database\n- Kind: choice\n- Question: H2 in memory or H2 file mode?\n- Default: H2 in memory\n\n### build-tool\n- Kind: choice\n- Question: Which build tool?\n- Default: Maven with the Maven Wrapper\n\nBLOCKING: no\n"
+  },
+  {
+   "id": "finder",
+   "name": "arsenal-finder",
+   "label": "Source finder",
+   "role": "Finds official docs, packages and working examples for each requirement",
+   "reads": [
+    "brief.md"
+   ],
+   "output": "sources.md",
+   "log": "process/finder-log.md",
+   "state": "done",
+   "started": "2026-01-01T09:29:00",
+   "finished": "2026-01-01T09:40:00",
+   "summary": "12 sources, all official, no gaps",
+   "logText": "# Finder log\n\n- **09:29** Read brief.md and choices.md.\n- **09:30** Searched: Spring Boot REST service guide.\n- **09:32** Opened spring.io guides for REST and JPA; both current for Boot 3.x.\n- **09:34** Opened Spring MVC validation and error response pages.\n- **09:36** Opened H2 features, JUnit 5 user guide, MockMvc reference.\n- **09:38** Opened Maven Wrapper page and Jakarta Validation 3.0 spec.\n- **09:40** Wrote sources.md: 12 sources, all official, no gaps. Done.\n",
+   "outputText": "# Sources \u2014 DEMO \u00b7 Task Tracker REST API\n\n12 sources, all official (Spring, Oracle, H2, JUnit, Jakarta EE, Apache Maven). They cover REST controllers, JPA repositories, Bean Validation, error bodies, MockMvc and the Maven Wrapper.\n\n## Sources\n\n| For | Title (link) | Version it covers | Official? | Takeaway |\n|---|---|---|---|---|\n| 1. REST basics | [Building a RESTful Web Service](https://spring.io/guides/gs/rest-service) | Boot 3.x | yes | `@RestController` + `@GetMapping` returns JSON |\n| 2. JPA basics | [Accessing Data with JPA](https://spring.io/guides/gs/accessing-data-jpa) | Boot 3.x | yes | `@Entity` + `CrudRepository`, H2 auto-configured |\n| 2. Repositories | [Spring Data JPA \u2014 Getting Started](https://docs.spring.io/spring-data/jpa/reference/jpa/getting-started.html) | Data JPA 3.5 | yes | `JpaRepository<Task, Long>` gives CRUD for free |\n| 3. Java baseline | [Spring Boot System Requirements](https://docs.spring.io/spring-boot/system-requirements.html) | Boot 3.5 | yes | Java 17+ required, so Java 21 is fine |\n| 3. Java 21 | [JDK 21 Documentation](https://docs.oracle.com/en/java/javase/21/) | Java SE 21 | yes | Records and LTS support |\n| 4. Validation | [Spring MVC \u2014 Validation](https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller/ann-validation.html) | Framework 6.2 | yes | `@Valid @RequestBody` \u2192 400 on failure |\n| 4. Constraints | [Jakarta Validation 3.0](https://jakarta.ee/specifications/bean-validation/3.0/) | 3.0 | yes | `@NotBlank`, `@Size`, `@FutureOrPresent` |\n| 5. Error bodies | [Spring MVC \u2014 Error Responses](https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-ann-rest-exceptions.html) | Framework 6.2 | yes | `ProblemDetail` (RFC 9457) JSON errors |\n| 5. 201 + Location | [Spring MVC \u2014 ResponseEntity](https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller/ann-methods/responseentity.html) | Framework 6.2 | yes | `ResponseEntity.created(uri)` and `noContent()` |\n| 6. H2 | [H2 Features](https://www.h2database.com/html/features.html) | H2 2.x | yes | `jdbc:h2:mem:` in-memory URL |\n| 7. Tests | [JUnit 5 User Guide](https://junit.org/junit5/docs/current/user-guide/) | JUnit 5 | yes | `@Test`, `@DisplayName`, assertions |\n| 7. MockMvc | [Spring Framework \u2014 MockMvc](https://docs.spring.io/spring-framework/reference/testing/mockmvc.html) | Framework 6.2 | yes | `perform()` + `andExpect(status()...)` |\n| 8. Wrapper | [Apache Maven Wrapper](https://maven.apache.org/wrapper/) | 3.3 | yes | `./mvnw` needs no global Maven |\n\n## Gaps\n- none\n"
+  },
+  {
+   "id": "researcher",
+   "name": "arsenal-researcher",
+   "label": "Researcher",
+   "role": "Checks every technical fact (and runs small tests) and fixes the build plan",
+   "reads": [
+    "brief.md",
+    "sources.md"
+   ],
+   "output": "research.md",
+   "log": "process/researcher-log.md",
+   "state": "done",
+   "started": "2026-01-01T09:41:00",
+   "finished": "2026-01-01T09:55:00",
+   "summary": "10 facts, 9 cross-checked, 0 not confirmed; 8-file build plan",
+   "logText": "# Researcher log\n\n- **09:41** Read brief.md, choices.md, sources.md.\n- **09:43** Checked Java 21 against Boot system requirements (F1).\n- **09:45** Cross-checked JpaRepository methods in two sources (F3).\n- **09:47** Spike: blank title with `@Valid` returns 400 (F4, F7). Note in spikes/.\n- **09:50** Mapped 7 concepts the VENTEE way; 4 Essential.\n- **09:53** Fixed the build plan: 8 files, 6 tests.\n- **09:55** Wrote research.md: 10 facts, 9 cross-checked, 0 not confirmed. Done.\n",
+   "outputText": "# Research: DEMO \u00b7 Task Tracker REST API\n\nSummary: Spring Boot web + JPA + validation on Java 21, H2 in memory. All facts from official docs; two proven by a spike.\nFacts: 10 checked \u00b7 Cross-checked: 9 \u00b7 Not confirmed: 0\n\n## Facts\n| # | Fact | Source | Checked against | Sure? |\n|---|---|---|---|---|\n| F1 | Spring Boot 3.5 needs Java 17 or later; Java 21 works | [System Requirements](https://docs.spring.io/spring-boot/system-requirements.html) | [JDK 21 docs](https://docs.oracle.com/en/java/javase/21/) | Yes |\n| F2 | `@RestController` = `@Controller` + `@ResponseBody`, returns JSON | [REST guide](https://spring.io/guides/gs/rest-service) | [MVC validation page](https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller/ann-validation.html) | Yes |\n| F3 | `JpaRepository<T, ID>` gives `save`, `findById`, `findAll`, `deleteById` | [Data JPA](https://docs.spring.io/spring-data/jpa/reference/jpa/getting-started.html) | [JPA guide](https://spring.io/guides/gs/accessing-data-jpa) | Yes |\n| F4 | `@Valid @RequestBody` failure throws `MethodArgumentNotValidException` \u2192 400 | [MVC Validation](https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller/ann-validation.html) | spike: process/spikes/validation-400.md | Yes (run) |\n| F5 | `@NotBlank` rejects null, empty and whitespace-only strings | [Jakarta Validation 3.0](https://jakarta.ee/specifications/bean-validation/3.0/) | [MVC Validation](https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller/ann-validation.html) | Yes |\n| F6 | `ProblemDetail` gives RFC 9457 JSON error bodies | [Error Responses](https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-ann-rest-exceptions.html) | [REST guide](https://spring.io/guides/gs/rest-service) | Yes |\n| F7 | `ResponseEntity.created(uri)` sets 201 + `Location` | [ResponseEntity](https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller/ann-methods/responseentity.html) | spike: process/spikes/validation-400.md | Yes (run) |\n| F8 | `jdbc:h2:mem:tasks` is in memory; Boot auto-creates tables for it | [H2 Features](https://www.h2database.com/html/features.html) | [JPA guide](https://spring.io/guides/gs/accessing-data-jpa) | Yes |\n| F9 | `@WebMvcTest` + `MockMvc` tests the web layer without a server | [MockMvc](https://docs.spring.io/spring-framework/reference/testing/mockmvc.html) | [JUnit 5 guide](https://junit.org/junit5/docs/current/user-guide/) | Yes |\n| F10 | `./mvnw` downloads Maven itself; no global install needed | [Maven Wrapper](https://maven.apache.org/wrapper/) | none found | One source |\n\n## Where sources disagree\n- none\n\n## What top marks look like\n- Every status code tested, not just the happy path\n- Errors as JSON `ProblemDetail`, never a stack trace\n- Thin controller, logic in the service\n\n## Concept map\n| # | Subtopic | Confused with | Common mistake | What breaks | Need |\n|---|---|---|---|---|---|\n| C1 | HTTP status codes | 200 for everything | Returning 200 on create | Clients miss the Location header | Essential |\n| C2 | Bean Validation | Manual if-checks | Forgetting `@Valid` | Blank titles get saved | Essential |\n| C3 | JPA entity | Plain DTO | No `@Id` / no-arg constructor | App fails at startup | Essential |\n| C4 | Repository | DAO written by hand | Writing SQL for CRUD | Extra code, more bugs | Useful |\n| C5 | Layering | One fat controller | Logic in controller | Hard to test | Useful |\n| C6 | MockMvc test | Full server test | Starting Tomcat per test | Slow, flaky tests | Essential |\n| C7 | Error handling | Default whitelabel page | No `@RestControllerAdvice` | HTML error for JSON client | Useful |\n\n## Build plan\n### task-tracker-api (project folder)\nTree: `pom.xml \u00b7 src/main/java/com/example/tasks/{Task,TaskRepository,TaskService,TaskController,TaskNotFoundException,TaskTrackerApplication}.java \u00b7 src/main/resources/application.properties \u00b7 src/test/java/com/example/tasks/TaskControllerTest.java \u00b7 README.md`\n1. pom.xml: Boot 3.5 parent, Java 21, web, data-jpa, validation, h2, test (F1)\n2. Task.java: `@Entity` with id, `@NotBlank` title, done, dueDate (F3, F5)\n3. TaskRepository.java: `extends JpaRepository<Task, Long>` (F3)\n4. TaskService.java: find/create/update/delete, throws `TaskNotFoundException` (F3)\n5. TaskController.java: CRUD on `/api/tasks`, 201/204/404 (F2, F4, F7) \u00b7 Tests: TaskControllerTest\n6. application.properties: `jdbc:h2:mem:tasks` (F8)\n7. TaskControllerTest.java: 6 MockMvc tests, one per status code (F9)\n8. README.md: run and test with `./mvnw` (F10)\n\n## Not confirmed (do not use)\n- none\n"
+  },
+  {
+   "id": "builder",
+   "name": "arsenal-builder",
+   "label": "Builder",
+   "role": "Builds the project, runs its tests and proves it from a clean copy",
+   "reads": [
+    "brief.md",
+    "sources.md",
+    "inputs/"
+   ],
+   "output": "report.md",
+   "log": "process/builder-log.md",
+   "state": "done",
+   "started": "2026-01-01T09:56:00",
+   "finished": "2026-01-01T10:15:00",
+   "summary": "API built, 6/6 tests pass, clean-copy run passes",
+   "logText": "# Builder log\n\n- **09:56** Read brief.md, choices.md, research.md; followed the build plan.\n- **09:58** Wrote pom.xml: Boot 3.5.8 parent, Java 21, 5 starters.\n- **10:01** Wrote Task, TaskRepository, TaskService, TaskController.\n- **10:05** Wrote TaskControllerTest: 6 MockMvc tests.\n- **10:08** `./mvnw test`: 6/6 passed.\n- **10:11** Started on 127.0.0.1:8080, called every route with curl; stopped it.\n- **10:13** Clean-copy test: followed README from a fresh folder, passed.\n- **10:15** Wrote report.md: 9/9 checks ticked. Done.\n",
+   "outputText": "# Report: DEMO \u00b7 Task Tracker REST API\n\nMade: a Spring Boot 3.5 REST API for tasks with JPA, H2, validation and 6 MockMvc tests.\nChecks passed: 9 of 9 \u00b7 Tests: 6/6 \u00b7 Clean-copy run: pass.\nLeft for you: read the code, then hand in the project folder.\n\nFolder: demo-run/Task Tracker API (demo)\n\n| File name | Format | Inside the folder | What it is |\n|---|---|---|---|\n| task-tracker-api/ | Java project (.java) | deliverables/ | Hand in |\n| README.md | Markdown (.md) | deliverables/task-tracker-api/ | Hand in |\n| run-proof.md | Markdown (.md) | process/ | Commands run and results |\n\n## Requirements checklist\n- [x] Create returns 201 + Location\n- [x] List and read one task (200)\n- [x] Update a task (200)\n- [x] Delete returns 204\n- [x] Missing id returns 404\n- [x] Blank title returns 400 with a JSON body\n- [x] Spring Data JPA into H2\n- [x] JUnit 5 + MockMvc tests pass\n- [x] README gives run and test steps\n\n## How to run it\n```\ncd deliverables/task-tracker-api\n./mvnw spring-boot:run\n./mvnw test\n```\n\n## Your choices\n| Choice | Answer | Where it shows |\n|---|---|---|\n| Java version | Java 21 (user) | `pom.xml` `java.version` |\n| Framework | Spring Boot 3.x (user) | `pom.xml` parent 3.5.8 |\n| Database | H2 in memory (user) | `application.properties` |\n| Build tool | Maven Wrapper (user) | README commands |\n\n## Tools used\n- JDK 21, Maven Wrapper, curl \u2014 allowed by the run's permissions\n\n## What you must do\n1. Read `TaskController.java` and `TaskService.java`\n2. Run `./mvnw test` once yourself\n3. Hand in the `task-tracker-api/` folder\n"
+  },
+  {
+   "id": "evaluator",
+   "name": "arsenal-evaluator",
+   "label": "Evaluator",
+   "role": "Reviews the code like a strict reviewer and lists what to fix",
+   "reads": [
+    "assignment-source.md",
+    "brief.md",
+    "report.md",
+    "deliverables/"
+   ],
+   "output": "evaluation.md",
+   "log": "process/evaluator-log.md",
+   "state": "done",
+   "started": "2026-01-01T10:16:00",
+   "finished": "2026-01-01T10:30:00",
+   "summary": "91/100 PASS, 2 small fixes; concept check 5 of 6",
+   "logText": "# Evaluator log\n\n- **10:16** Read assignment-source.md, brief.md, research.md, report.md.\n- **10:17** Copied the project to a temporary folder.\n- **10:19** `./mvnw test`: 6/6 passed in the copy.\n- **10:21** Reproduced 201, 204, 400 and 404 with curl.\n- **10:23** Checked 3 facts against their pages: F4, F6, F8 hold.\n- **10:25** Found 2 small fixes: request DTO, 400 body assertion.\n- **10:27** Wrote evaluation.md: 91/100, PASS.\n- **10:30** Concept check: 16 questions, understood 5 of 6. Wrote learning-check.md.\n",
+   "outputText": "# Evaluation: DEMO \u00b7 Task Tracker REST API\n\nScore: 91 / 100\nVerdict: PASS\nRound: 1\nScore split: requirements 38/40 \u00b7 works 29/30 \u00b7 code and security 16/20 \u00b7 hand-in 8/10\n\n## Requirements\n- [x] Create returns 201 + Location: PASS. Reproduced with curl and test\n- [x] List and read one: PASS. 200 with JSON array and object\n- [x] Update a task: PASS. PUT returns 200, `done` flips\n- [x] Delete returns 204: PASS. Then 404 on repeat\n- [x] Missing id returns 404: PASS. `ProblemDetail` JSON body\n- [x] Blank title returns 400: PASS. `@NotBlank` + `@Valid`\n- [x] Spring Data JPA into H2: PASS. `TaskRepository extends JpaRepository`\n- [x] JUnit 5 + MockMvc tests: PASS. 6/6 green on clean copy\n- [x] README run steps: PASS. Followed exactly, app started\n- [x] User's choice, Java version: Java 21: PASS. `pom.xml`\n- [x] User's choice, database: H2 in memory: PASS. `application.properties`\n\n## Must fix\n1. TaskController.java: take a `TaskRequest` record, not the `Task` entity, so clients cannot set `id`.\n2. TaskControllerTest.java: assert the 400 body names the `title` field.\n\n## Nice to fix\n- Add `@FutureOrPresent` to `dueDate`\n- Add a `GET /api/tasks?done=true` filter\n\n## Left for the user\n- Hand in the `task-tracker-api/` folder\n"
+  }
+ ],
+ "events": [
+  {
+   "t": "2026-01-01T09:20:00",
+   "agent": "pipeline",
+   "msg": "Pipeline created (AI policy: preferred)"
+  },
+  {
+   "t": "2026-01-01T09:20:00",
+   "agent": "analyst",
+   "kind": "start",
+   "msg": "Reading the assignment"
+  },
+  {
+   "t": "2026-01-01T09:27:00",
+   "agent": "analyst",
+   "kind": "event",
+   "msg": "Answers: Java 21, Spring Boot, H2, Maven Wrapper"
+  },
+  {
+   "t": "2026-01-01T09:28:00",
+   "agent": "analyst",
+   "kind": "done",
+   "msg": "9 checklist items, 2 deliverables, 4 questions, not blocking"
+  },
+  {
+   "t": "2026-01-01T09:29:00",
+   "agent": "finder",
+   "kind": "start",
+   "msg": "Finding official docs"
+  },
+  {
+   "t": "2026-01-01T09:40:00",
+   "agent": "finder",
+   "kind": "done",
+   "msg": "12 sources, all official, no gaps"
+  },
+  {
+   "t": "2026-01-01T09:41:00",
+   "agent": "researcher",
+   "kind": "start",
+   "msg": "Checking facts"
+  },
+  {
+   "t": "2026-01-01T09:41:00",
+   "agent": "tutor",
+   "kind": "start",
+   "msg": "Building the playground"
+  },
+  {
+   "t": "2026-01-01T09:47:00",
+   "agent": "researcher",
+   "kind": "event",
+   "msg": "Spike: @Valid returns 400 on a blank title"
+  },
+  {
+   "t": "2026-01-01T09:55:00",
+   "agent": "tutor",
+   "kind": "done",
+   "msg": "6 activities on one request through the stack"
+  },
+  {
+   "t": "2026-01-01T09:55:00",
+   "agent": "researcher",
+   "kind": "done",
+   "msg": "10 facts, 9 cross-checked, 0 not confirmed; 8-file build plan"
+  },
+  {
+   "t": "2026-01-01T09:56:00",
+   "agent": "builder",
+   "kind": "start",
+   "msg": "Building the API"
+  },
+  {
+   "t": "2026-01-01T10:08:00",
+   "agent": "builder",
+   "kind": "event",
+   "msg": "Tests: 6/6 passed"
+  },
+  {
+   "t": "2026-01-01T10:15:00",
+   "agent": "builder",
+   "kind": "done",
+   "msg": "API built, 6/6 tests pass, clean-copy run passes"
+  },
+  {
+   "t": "2026-01-01T10:16:00",
+   "agent": "evaluator",
+   "kind": "start",
+   "msg": "Marking the work"
+  },
+  {
+   "t": "2026-01-01T10:30:00",
+   "agent": "evaluator",
+   "kind": "done",
+   "msg": "91/100 PASS, 2 small fixes; concept check 5 of 6"
+  }
+ ],
+ "updated": "2026-01-01T10:30:00",
+ "playground": {
+  "state": "done",
+  "title": "One request, the whole stack",
+  "hasFile": true,
+  "concepts": [
+   "The request path: fetch() -> HTTP -> DispatcherServlet -> @RestController -> ser",
+   "Spring annotations as wiring: what each one does, and what breaks at which layer",
+   "HTTP status codes and Bean Validation: 201, 204, 400, 404, 405, 415, 500",
+   "JPA entity to SQL table: @Entity, @Id, @GeneratedValue, @Column and Spring Boot'",
+   "fetch() semantics: JSON.stringify, Content-Type, and why 4xx does not reject"
+  ],
+  "activities": [
+   {
+    "title": "Trace one POST /api/books through twelve hops",
+    "kind": "step through"
+   },
+   {
+    "title": "Annotation detective: four missing annotations, four real symptoms",
+    "kind": "fix the bug"
+   },
+   {
+    "title": "Predict the status code across seven requests",
+    "kind": "predict, then run"
+   },
+   {
+    "title": "Map the entity: tweak the Java, watch the CREATE TABLE",
+    "kind": "tweak and watch"
+   },
+   {
+    "title": "Build the fetch(): method, headers, body",
+    "kind": "tweak and watch"
+   },
+   {
+    "title": "Check yourself",
+    "kind": "quiz"
+   }
+  ],
+  "minutes": 18,
+  "summary": "6 activities on one request through the stack",
+  "started": "2026-01-01T09:41:00",
+  "finished": "2026-01-01T09:55:00"
+ },
+ "files": [
+  {
+   "path": "assignment-source.md",
+   "size": 602,
+   "mtime": 1796100943.294897
+  },
+  {
+   "path": "brief.md",
+   "size": 2810,
+   "mtime": 1796100943.3091078
+  },
+  {
+   "path": "choices.md",
+   "size": 560,
+   "mtime": 1796100943.3243856
+  },
+  {
+   "path": "deliverables/task-tracker-api/README.md",
+   "size": 766,
+   "mtime": 1796101015.2790523
+  },
+  {
+   "path": "deliverables/task-tracker-api/pom.xml",
+   "size": 1720,
+   "mtime": 1796101015.129621
+  },
+  {
+   "path": "deliverables/task-tracker-api/src/main/java/com/example/tasks/Task.java",
+   "size": 1103,
+   "mtime": 1796101015.1682088
+  },
+  {
+   "path": "deliverables/task-tracker-api/src/main/java/com/example/tasks/TaskController.java",
+   "size": 1246,
+   "mtime": 1796101015.2304657
+  },
+  {
+   "path": "deliverables/task-tracker-api/src/main/java/com/example/tasks/TaskNotFoundException.java",
+   "size": 332,
+   "mtime": 1796101015.1990058
+  },
+  {
+   "path": "deliverables/task-tracker-api/src/main/java/com/example/tasks/TaskRepository.java",
+   "size": 232,
+   "mtime": 1796101015.1836674
+  },
+  {
+   "path": "deliverables/task-tracker-api/src/main/java/com/example/tasks/TaskService.java",
+   "size": 968,
+   "mtime": 1796101015.214459
+  },
+  {
+   "path": "deliverables/task-tracker-api/src/main/java/com/example/tasks/TaskTrackerApplication.java",
+   "size": 330,
+   "mtime": 1796101015.1513724
+  },
+  {
+   "path": "deliverables/task-tracker-api/src/main/resources/application.properties",
+   "size": 150,
+   "mtime": 1796101015.2459354
+  },
+  {
+   "path": "deliverables/task-tracker-api/src/test/java/com/example/tasks/TaskControllerTest.java",
+   "size": 2992,
+   "mtime": 1796101015.2618675
+  },
+  {
+   "path": "evaluation.md",
+   "size": 1238,
+   "mtime": 1796101032.5720613
+  },
+  {
+   "path": "learning-check.md",
+   "size": 606,
+   "mtime": 1796101032.589803
+  },
+  {
+   "path": "playground/index.html",
+   "size": 50279,
+   "mtime": 1796100943.2769399
+  },
+  {
+   "path": "playground/playground.json",
+   "size": 1146,
+   "mtime": 1796100943.2776055
+  },
+  {
+   "path": "process/analyst-log.md",
+   "size": 543,
+   "mtime": 1796101052.2058644
+  },
+  {
+   "path": "process/builder-log.md",
+   "size": 531,
+   "mtime": 1796101052.2705276
+  },
+  {
+   "path": "process/evaluator-log.md",
+   "size": 515,
+   "mtime": 1796101052.2848501
+  },
+  {
+   "path": "process/finder-log.md",
+   "size": 471,
+   "mtime": 1796101052.2244425
+  },
+  {
+   "path": "process/researcher-log.md",
+   "size": 481,
+   "mtime": 1796101052.2407613
+  },
+  {
+   "path": "process/run-proof.md",
+   "size": 773,
+   "mtime": 1796101052.2982013
+  },
+  {
+   "path": "process/spikes/validation-400.md",
+   "size": 400,
+   "mtime": 1796101052.311275
+  },
+  {
+   "path": "process/tutor-log.md",
+   "size": 517,
+   "mtime": 1796101052.2553253
+  },
+  {
+   "path": "report.md",
+   "size": 1553,
+   "mtime": 1796101032.5520794
+  },
+  {
+   "path": "research.md",
+   "size": 4581,
+   "mtime": 1796101014.8695753
+  },
+  {
+   "path": "sources.md",
+   "size": 2561,
+   "mtime": 1796101014.8699014
+  },
+  {
+   "path": "status.json",
+   "size": 4779,
+   "mtime": 1796101065.4375947
+  }
+ ],
+ "learningText": "# What did you learn: DEMO \u00b7 Task Tracker REST API\n\nStatus: DONE\nUnderstood: 5/6\nAsked: 16\n\n## Answers\n- [x] 1. Status codes: Solid. Explained why create returns 201 with a Location\n- [x] 2. Bean Validation: Solid. Knew `@Valid` triggers the 400\n- [x] 3. JPA entity: Solid. Named `@Id` and the no-arg constructor\n- [x] 4. Repository: Solid. Saw CRUD comes from `JpaRepository`\n- [x] 5. MockMvc: Solid. Tests the web layer without a server\n- [ ] 6. Entity vs request DTO: Shaky. Right fix, reason (mass assignment) still missing\n\n## Revisit\n- Playground: \"Annotation detective\"\n- Spring MVC \u2014 Validation\n",
+ "demoNow": "2026-01-01T10:30:00"
+}

@@ -1,0 +1,195 @@
+{
+ "title": "DEMO \u00b7 Task Tracker REST API",
+ "aiPolicy": "preferred",
+ "folder": "Task Tracker API (demo)",
+ "created": "2026-01-01T09:20:00",
+ "agents": [
+  {
+   "id": "analyst",
+   "name": "arsenal-analyst",
+   "label": "Analyst",
+   "role": "Reads the brief and turns it into a checkable plan",
+   "reads": [
+    "assignment-source.md",
+    "inputs/"
+   ],
+   "output": "brief.md",
+   "log": "process/analyst-log.md",
+   "state": "done",
+   "started": "2026-01-01T09:20:00",
+   "finished": "2026-01-01T09:28:00",
+   "summary": "9 checklist items, 2 deliverables, 4 questions, not blocking"
+  },
+  {
+   "id": "finder",
+   "name": "arsenal-finder",
+   "label": "Source finder",
+   "role": "Finds official docs, packages and working examples for each requirement",
+   "reads": [
+    "brief.md"
+   ],
+   "output": "sources.md",
+   "log": "process/finder-log.md",
+   "state": "done",
+   "started": "2026-01-01T09:29:00",
+   "finished": "2026-01-01T09:40:00",
+   "summary": "12 sources, all official, no gaps"
+  },
+  {
+   "id": "researcher",
+   "name": "arsenal-researcher",
+   "label": "Researcher",
+   "role": "Checks every technical fact (and runs small tests) and fixes the build plan",
+   "reads": [
+    "brief.md",
+    "sources.md"
+   ],
+   "output": "research.md",
+   "log": "process/researcher-log.md",
+   "state": "done",
+   "started": "2026-01-01T09:41:00",
+   "finished": "2026-01-01T09:55:00",
+   "summary": "10 facts, 9 cross-checked, 0 not confirmed; 8-file build plan"
+  },
+  {
+   "id": "builder",
+   "name": "arsenal-builder",
+   "label": "Builder",
+   "role": "Builds the project, runs its tests and proves it from a clean copy",
+   "reads": [
+    "brief.md",
+    "sources.md",
+    "inputs/"
+   ],
+   "output": "report.md",
+   "log": "process/builder-log.md",
+   "state": "done",
+   "started": "2026-01-01T09:56:00",
+   "finished": "2026-01-01T10:15:00",
+   "summary": "API built, 6/6 tests pass, clean-copy run passes"
+  },
+  {
+   "id": "evaluator",
+   "name": "arsenal-evaluator",
+   "label": "Evaluator",
+   "role": "Reviews the code like a strict reviewer and lists what to fix",
+   "reads": [
+    "assignment-source.md",
+    "brief.md",
+    "report.md",
+    "deliverables/"
+   ],
+   "output": "evaluation.md",
+   "log": "process/evaluator-log.md",
+   "state": "done",
+   "started": "2026-01-01T10:16:00",
+   "finished": "2026-01-01T10:30:00",
+   "summary": "91/100 PASS, 2 small fixes; concept check 5 of 6"
+  }
+ ],
+ "events": [
+  {
+   "t": "2026-01-01T09:20:00",
+   "agent": "pipeline",
+   "msg": "Pipeline created (AI policy: preferred)"
+  },
+  {
+   "t": "2026-01-01T09:20:00",
+   "agent": "analyst",
+   "kind": "start",
+   "msg": "Reading the assignment"
+  },
+  {
+   "t": "2026-01-01T09:27:00",
+   "agent": "analyst",
+   "kind": "event",
+   "msg": "Answers: Java 21, Spring Boot, H2, Maven Wrapper"
+  },
+  {
+   "t": "2026-01-01T09:28:00",
+   "agent": "analyst",
+   "kind": "done",
+   "msg": "9 checklist items, 2 deliverables, 4 questions, not blocking"
+  },
+  {
+   "t": "2026-01-01T09:29:00",
+   "agent": "finder",
+   "kind": "start",
+   "msg": "Finding official docs"
+  },
+  {
+   "t": "2026-01-01T09:40:00",
+   "agent": "finder",
+   "kind": "done",
+   "msg": "12 sources, all official, no gaps"
+  },
+  {
+   "t": "2026-01-01T09:41:00",
+   "agent": "researcher",
+   "kind": "start",
+   "msg": "Checking facts"
+  },
+  {
+   "t": "2026-01-01T09:41:00",
+   "agent": "tutor",
+   "kind": "start",
+   "msg": "Building the playground"
+  },
+  {
+   "t": "2026-01-01T09:47:00",
+   "agent": "researcher",
+   "kind": "event",
+   "msg": "Spike: @Valid returns 400 on a blank title"
+  },
+  {
+   "t": "2026-01-01T09:55:00",
+   "agent": "tutor",
+   "kind": "done",
+   "msg": "6 activities on one request through the stack"
+  },
+  {
+   "t": "2026-01-01T09:55:00",
+   "agent": "researcher",
+   "kind": "done",
+   "msg": "10 facts, 9 cross-checked, 0 not confirmed; 8-file build plan"
+  },
+  {
+   "t": "2026-01-01T09:56:00",
+   "agent": "builder",
+   "kind": "start",
+   "msg": "Building the API"
+  },
+  {
+   "t": "2026-01-01T10:08:00",
+   "agent": "builder",
+   "kind": "event",
+   "msg": "Tests: 6/6 passed"
+  },
+  {
+   "t": "2026-01-01T10:15:00",
+   "agent": "builder",
+   "kind": "done",
+   "msg": "API built, 6/6 tests pass, clean-copy run passes"
+  },
+  {
+   "t": "2026-01-01T10:16:00",
+   "agent": "evaluator",
+   "kind": "start",
+   "msg": "Marking the work"
+  },
+  {
+   "t": "2026-01-01T10:30:00",
+   "agent": "evaluator",
+   "kind": "done",
+   "msg": "91/100 PASS, 2 small fixes; concept check 5 of 6"
+  }
+ ],
+ "updated": "2026-01-01T10:30:00",
+ "playground": {
+  "state": "done",
+  "started": "2026-01-01T09:41:00",
+  "finished": "2026-01-01T09:55:00",
+  "title": "One request, the whole stack",
+  "summary": "6 activities on one request through the stack"
+ }
+}

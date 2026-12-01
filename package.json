@@ -1,0 +1,26 @@
+{
+  "name": "arsenal-agents",
+  "version": "1.1.0",
+  "description": "Six Claude Code agents for tech assignments: they read the brief, check every fact by running it, build and test the code from a clean copy, review it like a code reviewer, and teach the concept with a playground.",
+  "bin": {
+    "arsenal": "npm/arsenal.js"
+  },
+  "files": [
+    "agents/",
+    "bin/",
+    "skill/",
+    "npm/",
+    "install.sh",
+    "README.md",
+    "LICENSE",
+    "!**/__pycache__/**",
+    "!**/*.pyc"
+  ],
+  "os": ["darwin", "linux"],
+  "engines": { "node": ">=16" },
+  "keywords": ["claude", "claude-code", "agents", "skill", "coding-assignments", "cli"],
+  "homepage": "https://github.com/Dhaswin86/arsenal#readme",
+  "repository": { "type": "git", "url": "git+https://github.com/Dhaswin86/arsenal.git" },
+  "bugs": { "url": "https://github.com/Dhaswin86/arsenal/issues" },
+  "license": "MIT"
+}

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arsenal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="office3d.js"></script>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/png" href="icons/logo-64.png">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#/"><span class="alogo" aria-hidden="true"><img src="icons/logo-a.png" alt=""><svg class="aeyes" viewBox="0 0 252 181"><g class="ae-look"><g class="ae-blink"><path d="M83 149a18 18 0 0 1 36 0"/><path d="M140 149a18 18 0 0 1 36 0"/></g></g></svg></span>Arsenal</a>
+  <label class="pick"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+    <select id="runSel" aria-label="Assignment run"></select></label>
+  <span class="crumb" id="crumb"></span>
+  <div class="right">
+    <span class="conn"><i></i>Demo data, not a real assignment</span>
+    <span class="live" id="live"><i></i><span>live</span></span>
+    <span class="clock" id="clock">--:--:--</span>
+    <span class="me" id="me" hidden><span class="av" id="meAv" aria-hidden="true"></span><span class="who"><small>Signed-in name</small><b id="meName"></b></span></span>
+  </div>
+</header>
+<nav class="rail" id="rail" aria-label="Sections">
+  <svg class="ri-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs><linearGradient id="gB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fb4ff"/><stop offset="1" stop-color="#3d6bff"/></linearGradient><linearGradient id="gB2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bcd2ff"/><stop offset="1" stop-color="#6c93ff"/></linearGradient><linearGradient id="gV" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5aa0ff"/><stop offset="1" stop-color="#7b5cff"/></linearGradient><linearGradient id="gP" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7f8bff"/><stop offset="1" stop-color="#b06cff"/></linearGradient></defs></svg>
+  <a class="rail-brand" href="#/" data-nav="-" aria-label="Arsenal home"><span class="alogo" aria-hidden="true"><img src="icons/logo-a.png" alt=""><svg class="aeyes" viewBox="0 0 252 181"><g class="ae-look"><g class="ae-blink"><path d="M83 149a18 18 0 0 1 36 0"/><path d="M140 149a18 18 0 0 1 36 0"/></g></g></svg></span><span>Arsenal</span></a>
+  <a href="#/" data-nav="" aria-label="Dashboard" data-tip="Dashboard"><span class="ri" aria-hidden="true"><svg viewBox="0 0 24 24" class="ri-line"><path d="M4 11.2 12 4.5l8 6.7V19a1.5 1.5 0 0 1-1.5 1.5H15v-5.5H9v5.5H5.5A1.5 1.5 0 0 1 4 19z"/></svg></span><span class="lab">Dashboard</span></a>
+  <a href="#/office" data-nav="office" aria-label="Office" data-tip="Office"><span class="ri" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="3" width="11" height="18" rx="1.6" fill="url(#gB)"/><rect x="14.5" y="8" width="6" height="13" rx="1.2" fill="url(#gB2)"/><g fill="#e8efff" opacity=".9"><rect x="6" y="6" width="2.4" height="2.2" rx=".5"/><rect x="9.6" y="6" width="2.4" height="2.2" rx=".5"/><rect x="6" y="10" width="2.4" height="2.2" rx=".5"/><rect x="9.6" y="10" width="2.4" height="2.2" rx=".5"/><rect x="6" y="14" width="2.4" height="2.2" rx=".5"/><rect x="9.6" y="14" width="2.4" height="2.2" rx=".5"/><rect x="16.4" y="11" width="2.2" height="2" rx=".5"/><rect x="16.4" y="15" width="2.2" height="2" rx=".5"/></g></svg></span><span class="lab">Office</span></a>
+  <a href="#/story" data-nav="story" aria-label="Complete progress" data-tip="Complete progress"><span class="ri" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6" fill="none" stroke="url(#gV)" stroke-width="2.6"/><circle cx="12" cy="12" r="4.6" fill="none" stroke="url(#gV)" stroke-width="2.6"/><circle cx="12" cy="12" r="1.6" fill="url(#gV)"/></svg></span><span class="lab">Complete progress</span></a>
+  <span class="sep cap" aria-hidden="true">Team</span>
+  <a href="#/analyst" data-nav="analyst" aria-label="Analyst" data-tip="Analyst"><span class="ri tile" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4.5" y="12" width="4" height="8" rx="1.3" fill="url(#gB2)"/><rect x="10" y="8.5" width="4" height="11.5" rx="1.3" fill="url(#gB)"/><rect x="15.5" y="4.5" width="4" height="15.5" rx="1.3" fill="url(#gB)"/></svg></span><span class="lab">Analyst</span></a>
+  <a href="#/finder" data-nav="finder" aria-label="Source finder" data-tip="Source finder"><span class="ri tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="url(#gB)" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5M8 10.5h5M10.5 8v5"/></svg></span><span class="lab">Source finder</span></a>
+  <a href="#/researcher" data-nav="researcher" aria-label="Researcher" data-tip="Researcher"><span class="ri tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="url(#gB)" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.2"/><path d="m15.2 15.2 4.8 4.8"/></svg></span><span class="lab">Researcher</span></a>
+  <a href="#/builder" data-nav="builder" aria-label="Builder" data-tip="Builder"><span class="ri tile" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 13.6 3.6 9.5 12 5.4l8.4 4.1z" fill="url(#gB2)"/><path d="m5.6 12.4 6.4 3.1 6.4-3.1 2 1-8.4 4.1-8.4-4.1z" fill="url(#gB)"/><path d="m5.6 15.8 6.4 3.1 6.4-3.1 2 1-8.4 4.1-8.4-4.1z" fill="url(#gB)" opacity=".8"/></svg></span><span class="lab">Builder</span></a>
+  <a href="#/evaluator" data-nav="evaluator" aria-label="Evaluator" data-tip="Evaluator"><span class="ri tile" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 19 5.8v5.6c0 4.4-2.9 7.9-7 9.6-4.1-1.7-7-5.2-7-9.6V5.8z" fill="url(#gB)"/><path d="m8.6 12.2 2.4 2.4 4.6-4.8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="lab">Evaluator</span></a>
+  <span class="sep" aria-hidden="true"></span>
+  <a href="playground.html" id="railPlay" data-nav="-" aria-label="Playground" data-tip="Playground"><span class="ri tile cube-tile" aria-hidden="true"><svg class="cube-ico" viewBox="0 0 24 24" aria-hidden="true"><path class="cf" d="M12 2.8 20 7.3v9.4l-8 4.5-8-4.5V7.3z"/><path d="M12 2.8 20 7.3v9.4l-8 4.5-8-4.5V7.3zM4 7.3l8 4.6 8-4.6M12 11.9v9.3"/></svg></span><span class="lab">Playground</span></a>
+</nav>
+<main id="main"><div class="none">Loading…</div></main>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+[
+ {
+  "folder": "~/Documents/Arsenal/Task Tracker API (demo)",
+  "title": "DEMO \u00b7 Task Tracker REST API",
+  "aiPolicy": "preferred",
+  "updated": "2026-01-01T10:30:00",
+  "created": "2026-01-01T09:20:00",
+  "files": 29,
+  "score": 91,
+  "verdict": "PASS",
+  "states": [
+   "done",
+   "done",
+   "done",
+   "done",
+   "done"
+  ],
+  "playground": {
+   "state": "done",
+   "title": "One request, the whole stack",
+   "hasFile": true
+  },
+  "id": 0,
+  "demoNow": "2026-01-01T10:30:00"
+ }
+]

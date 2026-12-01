@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arsenal playground</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/png" href="icons/logo-64.png">
+</head>
+<body class="playpage">
+<header class="top">
+  <a class="brand" href="index.html" aria-label="Arsenal, back to the office"><span class="alogo" aria-hidden="true"><img src="icons/logo-a.png" alt=""><svg class="aeyes" viewBox="0 0 252 181"><g class="ae-look"><g class="ae-blink"><path d="M83 149a18 18 0 0 1 36 0"/><path d="M140 149a18 18 0 0 1 36 0"/></g></g></svg></span>Arsenal</a>
+  <label class="pick"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+    <select id="runSel" aria-label="Run with a playground"></select></label>
+  <span class="crumb">Playground</span>
+  <div class="right">
+    <a class="full-btn" id="full" href="#" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Open full screen</a>
+    <span class="live" id="live"><i></i><span>live</span></span>
+    <a class="back" id="back" href="index.html" aria-label="Back to the office"><span aria-hidden="true">←</span><span class="b-long">Back to the office</span><span class="b-short">Office</span></a>
+  </div>
+</header>
+<main id="main" style="display:flex;flex-direction:column;flex:1 1 auto"><div class="play-stage"><div class="play-empty"><b>Loading…</b></div></div></main>
+<script src="playground.js"></script>
+</body>
+</html>

@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One Request, Whole Stack</title>
+<style>
+  :root{
+    color-scheme: light;
+    --ink:#1a1f36; --muted:#59617f; --accent:#3d6bff; --accent-ink:#2c55e8;
+    --violet:#7b5cff; --pass:#15a06a; --fail:#e0345a;
+    --code-bg:#f2f4fc; --code-line:#e2e7f5;
+    --glass: linear-gradient(145deg, rgba(255,255,255,.62), rgba(255,255,255,.34));
+    --edge: rgba(255,255,255,.75);
+    --lift: 0 1px 0 #fff inset, 0 30px 60px -12px rgba(40,60,140,.24);
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color:var(--ink);
+    background:linear-gradient(160deg,#f1f3fc 0%, #e6eaf8 100%);
+    min-height:100vh; overflow-x:hidden; line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  .blobs{position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden}
+  .blobs i{position:absolute; display:block; border-radius:50%; filter:blur(90px); opacity:.5}
+  .b1{width:420px;height:420px;background:#5c86ff;top:-120px;left:-90px}
+  .b2{width:380px;height:380px;background:#a07cff;top:28%;right:-130px}
+  .b3{width:340px;height:340px;background:#60dece;bottom:12%;left:-110px}
+  .b4{width:300px;height:300px;background:#ff8cc4;bottom:-120px;right:8%}
+
+  .wrap{position:relative; z-index:1; max-width:860px; margin:0 auto; padding:28px 16px 64px}
+
+  header.top{margin:8px 0 22px}
+  h1{font-size:clamp(25px,5.4vw,36px); line-height:1.15; margin:0 0 8px; letter-spacing:-.02em}
+  .sub{color:var(--muted); font-size:15px; margin:0}
+  .chips{display:flex; flex-wrap:wrap; gap:7px; margin-top:14px}
+  .chip{font-size:12.5px; font-weight:600; padding:5px 11px; border-radius:999px;
+    background:rgba(255,255,255,.6); border:1px solid rgba(255,255,255,.8);
+    box-shadow:0 6px 16px -8px rgba(40,60,140,.4); color:var(--accent-ink)}
+
+  .card{
+    background:var(--glass);
+    -webkit-backdrop-filter:blur(26px) saturate(180%);
+    backdrop-filter:blur(26px) saturate(180%);
+    border:1px solid var(--edge); border-radius:26px;
+    box-shadow:var(--lift);
+    padding:22px 20px; margin:0 0 22px;
+  }
+  .card h2{font-size:19px; margin:0 0 4px; letter-spacing:-.01em}
+  .card h2 .num{color:var(--accent-ink); font-variant-numeric:tabular-nums}
+  .lede{color:var(--muted); font-size:14px; margin:0 0 16px}
+  .note{color:var(--muted); font-size:13px; margin:12px 0 0}
+  .note b{color:var(--ink)}
+
+  pre, code{font-family:var(--mono)}
+  pre{
+    background:var(--code-bg); border:1px solid var(--code-line); border-radius:14px;
+    padding:13px 14px; margin:0; font-size:12.8px; line-height:1.55;
+    overflow-x:auto; white-space:pre; color:#17203c;
+  }
+  code.inl{background:var(--code-bg); border:1px solid var(--code-line); border-radius:6px;
+    padding:1px 5px; font-size:.9em}
+  .label{font-size:11.5px; font-weight:700; letter-spacing:.07em; text-transform:uppercase;
+    color:var(--muted); margin:14px 0 6px}
+  .label:first-child{margin-top:0}
+
+  button{font:inherit; cursor:pointer}
+  .btn{
+    border:1px solid rgba(255,255,255,.8); border-radius:13px; padding:9px 15px;
+    background:rgba(255,255,255,.62); color:var(--ink); font-weight:600; font-size:14px;
+    box-shadow:0 8px 18px -10px rgba(40,60,140,.5);
+  }
+  .btn:hover{background:rgba(255,255,255,.85)}
+  .btn.primary{
+    background:linear-gradient(180deg,#5b86ff,#3360f5); color:#fff; border-color:#3360f5;
+    box-shadow:0 10px 22px -8px rgba(61,107,255,.75);
+  }
+  .btn.primary:hover{filter:brightness(1.06)}
+  .btn[disabled]{opacity:.42; cursor:not-allowed; box-shadow:none}
+  .btn.sel{background:linear-gradient(180deg,#5b86ff,#3360f5); color:#fff; border-color:#3360f5}
+  .btn.ok{background:linear-gradient(180deg,#2fc38c,#15a06a); color:#fff; border-color:#15a06a}
+  .btn.no{background:linear-gradient(180deg,#f2607f,#e0345a); color:#fff; border-color:#e0345a}
+  :focus-visible{outline:3px solid var(--accent); outline-offset:2px; border-radius:6px}
+
+  .row{display:flex; flex-wrap:wrap; gap:9px; align-items:center}
+  .grow{flex:1 1 auto}
+
+  /* stack diagram */
+  .stack{display:flex; flex-direction:column; gap:5px; margin:0 0 16px}
+  .lay{
+    display:flex; align-items:center; gap:9px; padding:7px 12px; border-radius:12px;
+    background:rgba(255,255,255,.42); border:1px solid rgba(255,255,255,.7);
+    font-size:13px; color:var(--muted); transition:background .18s, color .18s, transform .18s;
+  }
+  .lay .dot{width:9px;height:9px;border-radius:50%;background:#c3cbe6;flex:0 0 auto}
+  .lay.lit{background:linear-gradient(180deg,#5b86ff,#3360f5); color:#fff; font-weight:600;
+    box-shadow:0 10px 22px -10px rgba(61,107,255,.8); transform:translateX(4px)}
+  .lay.lit .dot{background:#fff}
+  .lay .side{margin-left:auto; font-size:11.5px; opacity:.85; font-family:var(--mono)}
+
+  .steptitle{font-weight:700; font-size:15.5px; margin:0 0 2px}
+  .stepwhere{font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--accent-ink); margin:0 0 6px}
+  .stepnote{color:var(--muted); font-size:13.5px; margin:0 0 12px}
+  .counter{font-family:var(--mono); font-size:12.5px; color:var(--muted); white-space:nowrap}
+
+  .opts{display:flex; flex-direction:column; gap:8px; margin:12px 0 0}
+  .opt{
+    text-align:left; width:100%; border:1px solid rgba(255,255,255,.8); border-radius:14px;
+    padding:11px 13px; background:rgba(255,255,255,.55); font-size:14px; color:var(--ink);
+    box-shadow:0 8px 18px -12px rgba(40,60,140,.5); line-height:1.4;
+  }
+  .opt:hover:not([disabled]){background:rgba(255,255,255,.85)}
+  .opt.good{background:rgba(21,160,106,.14); border-color:rgba(21,160,106,.5)}
+  .opt.bad{background:rgba(224,52,90,.12); border-color:rgba(224,52,90,.45)}
+  .opt .mark{font-weight:800; margin-right:7px}
+  .opt.good .mark{color:var(--pass)}
+  .opt.bad .mark{color:var(--fail)}
+
+  .codes{display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 0}
+  .codes .btn{font-family:var(--mono); min-width:62px; text-align:center}
+
+  .verdict{margin:13px 0 0; padding:12px 14px; border-radius:14px; font-size:14px; line-height:1.5;
+    background:rgba(255,255,255,.6); border:1px solid rgba(255,255,255,.85)}
+  .verdict.pass{border-left:4px solid var(--pass)}
+  .verdict.fail{border-left:4px solid var(--fail)}
+  .verdict b.p{color:var(--pass)} .verdict b.f{color:var(--fail)}
+
+  fieldset{border:1px solid rgba(255,255,255,.8); border-radius:16px; margin:0 0 12px; padding:11px 13px 13px;
+    background:rgba(255,255,255,.4)}
+  legend{font-size:11.5px; font-weight:700; letter-spacing:.07em; text-transform:uppercase; color:var(--muted); padding:0 6px}
+  .pick{display:flex; flex-wrap:wrap; gap:7px}
+  .pick label{
+    display:inline-flex; align-items:center; gap:7px; font-size:13.5px;
+    border:1px solid rgba(255,255,255,.85); border-radius:11px; padding:7px 11px;
+    background:rgba(255,255,255,.6); cursor:pointer; font-family:var(--mono); font-size:12.6px;
+  }
+  .pick label:hover{background:rgba(255,255,255,.9)}
+  .pick input{accent-color:var(--accent); margin:0; width:15px; height:15px}
+  .pick input:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
+
+  .pill{display:inline-block; font-family:var(--mono); font-weight:700; font-size:13px;
+    padding:4px 10px; border-radius:999px; color:#fff}
+  .pill.p{background:var(--pass)} .pill.f{background:var(--fail)} .pill.w{background:#d98500}
+
+  .score{font-size:14px; color:var(--muted); margin:14px 0 0}
+  .score b{color:var(--ink)}
+
+  ul.links{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:9px}
+  ul.links a{color:var(--accent-ink); text-decoration:none; font-weight:600; font-size:14px}
+  ul.links a:hover{text-decoration:underline}
+  ul.links span{display:block; color:var(--muted); font-size:12.6px; font-weight:400; font-family:var(--mono)}
+
+  footer.foot{color:var(--muted); font-size:12.5px; text-align:center; padding:6px 0 0}
+
+  @media (max-width:430px){
+    .card{padding:18px 15px; border-radius:22px}
+    pre{font-size:11.8px}
+    .lay{font-size:12px; padding:6px 10px}
+    .lay .side{display:none}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important; animation:none !important}
+    .lay.lit{transform:none}
+  }
+</style>
+</head>
+<body>
+<div class="blobs" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i></div>
+
+<div class="wrap">
+
+<header class="top">
+  <h1>One request, the whole stack</h1>
+  <p class="sub">Java&nbsp;21 &middot; Spring Boot &middot; Spring Data JPA &middot; H2 &middot; vanilla <code class="inl">fetch()</code>. Everything that goes wrong in a Java web app lives somewhere on one path. Walk it.</p>
+  <div class="chips">
+    <span class="chip">The request path</span>
+    <span class="chip">Annotations as wiring</span>
+    <span class="chip">Status codes &amp; validation</span>
+    <span class="chip">Entity &rarr; SQL table</span>
+    <span class="chip">fetch() rules</span>
+  </div>
+  <p class="note">Your kit builds <code class="inl">/api/tasks</code>. Everything below is <code class="inl">/api/books</code> on purpose &mdash; reason about it here, then write yours there. Nothing on this page runs Java; the behaviour is simulated in JavaScript from the official docs linked at the bottom.</p>
+</header>
+
+<!-- ============ 1. TRACE ============ -->
+<section class="card" aria-labelledby="h1a">
+  <h2 id="h1a"><span class="num">1.</span> Trace one <code class="inl">POST /api/books</code></h2>
+  <p class="lede">Step through. Watch the same data change shape at every hop.</p>
+
+  <div class="stack" id="stack" aria-hidden="true"></div>
+
+  <p class="stepwhere" id="tWhere">&nbsp;</p>
+  <p class="steptitle" id="tTitle">&nbsp;</p>
+  <p class="stepnote" id="tNote">&nbsp;</p>
+
+  <div id="tCodeWrap" hidden>
+    <p class="label">Code at this hop</p>
+    <pre id="tCode"></pre>
+  </div>
+
+  <p class="label" id="tDataLabel">What the data looks like</p>
+  <pre id="tData"></pre>
+
+  <div class="row" style="margin-top:14px">
+    <button class="btn" id="tPrev" type="button">&larr; Back</button>
+    <button class="btn primary" id="tNext" type="button">Next &rarr;</button>
+    <button class="btn" id="tReset" type="button">Restart</button>
+    <span class="grow"></span>
+    <span class="counter" id="tCount">1 / 12</span>
+  </div>
+  <p class="note" id="tLive" role="status" aria-live="polite" style="position:absolute;left:-9999px"></p>
+</section>
+
+<!-- ============ 2. ANNOTATION DETECTIVE ============ -->
+<section class="card" aria-labelledby="h2a">
+  <h2 id="h2a"><span class="num">2.</span> Annotation detective</h2>
+  <p class="lede">One annotation is missing. Pick the real symptom &mdash; not just &ldquo;it fails&rdquo;.</p>
+
+  <div class="row" id="adTabs" role="group" aria-label="Pick a broken class"></div>
+
+  <p class="label" style="margin-top:14px">The code as written</p>
+  <pre id="adCode"></pre>
+  <p class="stepnote" id="adQ" style="margin-top:12px"></p>
+  <div class="opts" id="adOpts"></div>
+  <div id="adOut"></div>
+</section>
+
+<!-- ============ 3. STATUS CODES ============ -->
+<section class="card" aria-labelledby="h3a">
+  <h2 id="h3a"><span class="num">3.</span> Predict the status code</h2>
+  <p class="lede">Read the request and the handler. Pick what comes back.</p>
+
+  <p class="label">Request</p>
+  <pre id="scReq"></pre>
+  <p class="label">Handler</p>
+  <pre id="scHandler"></pre>
+
+  <div class="codes" id="scCodes"></div>
+  <div id="scOut"></div>
+
+  <div class="row" style="margin-top:14px">
+    <button class="btn" id="scPrev" type="button">&larr; Back</button>
+    <button class="btn primary" id="scNext" type="button">Next case &rarr;</button>
+    <span class="grow"></span>
+    <span class="counter" id="scCount"></span>
+  </div>
+</section>
+
+<!-- ============ 4. ENTITY -> DDL ============ -->
+<section class="card" aria-labelledby="h4a">
+  <h2 id="h4a"><span class="num">4.</span> Map the entity to a table</h2>
+  <p class="lede">Change the Java. Watch the <code class="inl">CREATE TABLE</code> Hibernate would build in H2.</p>
+
+  <fieldset>
+    <legend>Table name</legend>
+    <div class="pick">
+      <label><input type="checkbox" id="eTable"> @Table(name = "library_book")</label>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Id generation</legend>
+    <div class="pick">
+      <label><input type="radio" name="eId" value="auto" checked> @GeneratedValue</label>
+      <label><input type="radio" name="eId" value="identity"> @GeneratedValue(strategy = IDENTITY)</label>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>The title column</legend>
+    <div class="pick">
+      <label><input type="checkbox" id="eCol"> @Column(nullable = false, length = 120)</label>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Type of publishedOn</legend>
+    <div class="pick">
+      <label><input type="radio" name="eType" value="date" checked> LocalDate</label>
+      <label><input type="radio" name="eType" value="string"> String</label>
+    </div>
+  </fieldset>
+
+  <p class="label">Java</p>
+  <pre id="eJava"></pre>
+  <p class="label">What Hibernate sends to H2 at startup</p>
+  <pre id="eSql"></pre>
+  <p class="note" id="eWhy"></p>
+  <p class="note"><b>Naming:</b> Spring Boot lowercases and snake_cases for you &mdash; <code class="inl">Book</code> &rarr; <code class="inl">book</code>, <code class="inl">pageCount</code> &rarr; <code class="inl">page_count</code>. Plain Hibernate would keep the camel case. Column order above follows the Java; the real DDL orders them Hibernate's own way.</p>
+  <p class="note"><b>Nothing runs at all</b> unless <code class="inl">spring.jpa.hibernate.ddl-auto</code> is set. With a file URL like <code class="inl">jdbc:h2:file:./data/books</code> Spring Boot does <i>not</i> treat H2 as embedded, so the default is <code class="inl">none</code> &mdash; no table, and every query fails.</p>
+</section>
+
+<!-- ============ 5. BUILD THE FETCH ============ -->
+<section class="card" aria-labelledby="h5a">
+  <h2 id="h5a"><span class="num">5.</span> Build the <code class="inl">fetch()</code></h2>
+  <p class="lede">Three choices. Only one combination creates a book.</p>
+
+  <fieldset>
+    <legend>method</legend>
+    <div class="pick">
+      <label><input type="radio" name="fM" value="GET"> "GET"</label>
+      <label><input type="radio" name="fM" value="POST" checked> "POST"</label>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>headers</legend>
+    <div class="pick">
+      <label><input type="radio" name="fH" value="none" checked> (omitted)</label>
+      <label><input type="radio" name="fH" value="json"> { "Content-Type": "application/json" }</label>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>body</legend>
+    <div class="pick">
+      <label><input type="radio" name="fB" value="none" checked> (omitted)</label>
+      <label><input type="radio" name="fB" value="raw"> newBook</label>
+      <label><input type="radio" name="fB" value="json"> JSON.stringify(newBook)</label>
+    </div>
+  </fieldset>
+
+  <p class="label">Your call</p>
+  <pre id="fCode"></pre>
+  <p class="label">What actually leaves the browser</p>
+  <pre id="fWire"></pre>
+  <p class="label">What Spring answers</p>
+  <pre id="fResp"></pre>
+  <p class="note" id="fWhy"></p>
+  <p class="note"><b>Remember:</b> a 400, 404 or 415 still <i>resolves</i> the promise. <code class="inl">fetch()</code> only rejects on a network failure, so you have to check <code class="inl">res.ok</code> yourself.</p>
+</section>
+
+<!-- ============ CHECK YOURSELF ============ -->
+<section class="card" aria-labelledby="h6a">
+  <h2 id="h6a">Check yourself</h2>
+  <p class="lede">Six questions. Answer, then read the one-line why.</p>
+  <div id="quiz"></div>
+  <p class="score" id="qScore" role="status" aria-live="polite"></p>
+  <div class="row" style="margin-top:10px"><button class="btn" id="qReset" type="button">Reset answers</button></div>
+</section>
+
+<!-- ============ LEARN MORE ============ -->
+<section class="card" aria-labelledby="h7a">
+  <h2 id="h7a">Learn more</h2>
+  <p class="lede">The pages these answers came from.</p>
+  <ul class="links">
+    <li><a href="https://spring.io/guides/gs/rest-service" target="_blank" rel="noopener noreferrer">Spring guide &mdash; Building a RESTful Web Service</a><span>spring.io/guides/gs/rest-service &mdash; @RestController end to end</span></li>
+    <li><a href="https://docs.spring.io/spring-data/jpa/reference/3.5/jpa/getting-started.html" target="_blank" rel="noopener noreferrer">Spring Data JPA &mdash; Getting Started</a><span>@Entity, @Id, and why a repository needs no implementation</span></li>
+    <li><a href="https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-ann-rest-exceptions.html" target="_blank" rel="noopener noreferrer">Spring MVC &mdash; Error Responses (ProblemDetail, RFC&nbsp;9457)</a><span>How 404 and 400 bodies are produced instead of stack traces</span></li>
+    <li><a href="https://docs.spring.io/spring-boot/3.5.16/reference/data/sql.html" target="_blank" rel="noopener noreferrer">Spring Boot &mdash; SQL Databases</a><span>H2 settings, ddl-auto, and the embedded-vs-file trap</span></li>
+    <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch" target="_blank" rel="noopener noreferrer">MDN &mdash; Using the Fetch API</a><span>POSTing JSON, response.ok, why 4xx does not reject</span></li>
+  </ul>
+</section>
+
+<footer class="foot">A teaching playground. No network calls, no Java, no answers to the kit &mdash; just the path.</footer>
+
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) { n.className = cls; }
+    if (text !== undefined) { n.textContent = text; }
+    return n;
+  }
+
+  /* ---------------- 1. TRACE ---------------- */
+
+  var LAYERS = [
+    ["Browser", "your JS"],
+    ["HTTP", "the wire"],
+    ["Spring MVC", "dispatcher + Jackson"],
+    ["@RestController", "BookController"],
+    ["Service", "BookService"],
+    ["Repository", "Spring Data + Hibernate"],
+    ["H2", "jdbc:h2:file:./data/books"]
+  ];
+
+  var TRACE = [
+    {
+      layer: 0,
+      where: "Browser · your JS",
+      title: "1. You call fetch()",
+      note: "Right now it is a JavaScript object. Not JSON, not text, not Java.",
+      code: [
+        'const newBook = { title: "Dune", author: "Frank Herbert", pageCount: 412 };',
+        '',
+        'const res = await fetch("/api/books", {',
+        '  method:  "POST",',
+        '  headers: { "Content-Type": "application/json" },',
+        '  body:    JSON.stringify(newBook)',
+        '});'
+      ],
+      dataLabel: "In the browser's memory",
+      data: '{ title: "Dune", author: "Frank Herbert", pageCount: 412 }\n↑ a JS object — JSON.stringify has not run yet'
+    },
+    {
+      layer: 1,
+      where: "HTTP · the wire",
+      title: "2. It goes out as plain text",
+      note: "JSON.stringify flattened the object into characters. HTTP carries nothing but text and bytes.",
+      dataLabel: "The bytes on the socket",
+      data: 'POST /api/books HTTP/1.1\nHost: localhost:8080\nContent-Type: application/json\nContent-Length: 57\n\n{"title":"Dune","author":"Frank Herbert","pageCount":412}'
+    },
+    {
+      layer: 2,
+      where: "Tomcat · DispatcherServlet",
+      title: "3. Spring picks a handler",
+      note: "Method + path are matched against every @RequestMapping it found at startup. No match here would be a 404.",
+      dataLabel: "The routing decision",
+      data: 'POST /api/books  →  BookController#create(NewBook)\n\nthe body: still unread bytes. Nobody has parsed it yet.'
+    },
+    {
+      layer: 2,
+      where: "HttpMessageConverter · Jackson",
+      title: "4. Text becomes a Java object",
+      note: "This is the one job @RequestBody asks for. Remove it and the body is never read.",
+      code: [
+        '@PostMapping("/api/books")',
+        'ResponseEntity<Book> create(@Valid @RequestBody NewBook body) { ... }'
+      ],
+      dataLabel: "In the JVM",
+      data: 'NewBook[title=Dune, author=Frank Herbert, pageCount=412]\n↑ a Java record. Jackson matched JSON keys to component names.'
+    },
+    {
+      layer: 2,
+      where: "Bean Validation",
+      title: "5. @Valid runs the constraints",
+      note: "This happens before your method body. A failure here means create() never runs at all.",
+      code: [
+        'record NewBook(@NotBlank String title,',
+        '               @NotBlank String author,',
+        '               int pageCount) {}'
+      ],
+      dataLabel: "Validation result",
+      data: '0 violations → carry on\n\nA blank title would throw MethodArgumentNotValidException here,\nand the client would get 400 — from Spring, not from your code.'
+    },
+    {
+      layer: 3,
+      where: "@RestController",
+      title: "6. Your method finally runs",
+      note: "Everything above was framework. This is the first line you wrote that executes.",
+      code: [
+        'Book saved = service.add(body);'
+      ],
+      dataLabel: "The call",
+      data: 'service.add(NewBook[title=Dune, ...])\n\nThe controller’s only job: take HTTP apart, hand over, put HTTP back together.'
+    },
+    {
+      layer: 4,
+      where: "Service",
+      title: "7. The DTO becomes an entity",
+      note: "Two different classes on purpose: what the client may send, and what the table holds.",
+      code: [
+        'Book book = new Book(body.title(), body.author(), body.pageCount());',
+        'return repository.save(book);'
+      ],
+      dataLabel: "The entity, before saving",
+      data: 'Book{id=null, title="Dune", author="Frank Herbert", pageCount=412}\n↑ id is null. Nothing has touched the database yet.'
+    },
+    {
+      layer: 5,
+      where: "JpaRepository · Hibernate",
+      title: "8. save() becomes SQL",
+      note: "You never wrote this SQL. Hibernate generated it from the @Entity mapping.",
+      code: [
+        'public interface BookRepository extends JpaRepository<Book, Long> { }',
+        '// no implementation class — Spring Data builds a proxy at startup'
+      ],
+      dataLabel: "The statement (spring.jpa.show-sql=true)",
+      data: 'insert into book (author, page_count, title) values (?, ?, ?)\nbinding: [Frank Herbert, 412, Dune]'
+    },
+    {
+      layer: 6,
+      where: "H2",
+      title: "9. A row exists",
+      note: "A real SQL engine, running inside your JVM, writing to ./data/books.mv.db.",
+      dataLabel: "Table BOOK",
+      data: 'ID | TITLE | AUTHOR        | PAGE_COUNT\n---+-------+---------------+-----------\n 1 | Dune  | Frank Herbert |       412\n\nH2 filled ID in: it is an identity column.'
+    },
+    {
+      layer: 5,
+      where: "Hibernate → entity",
+      title: "10. The id travels back",
+      note: "Same object, now managed by the persistence context, with its generated id set.",
+      dataLabel: "The entity, after saving",
+      data: 'Book{id=1, title="Dune", author="Frank Herbert", pageCount=412}'
+    },
+    {
+      layer: 2,
+      where: "Jackson · ResponseEntity",
+      title: "11. The entity becomes JSON again",
+      note: "201 and the Location header are a choice you make. Returning the object alone would be 200.",
+      code: [
+        'return ResponseEntity',
+        '        .created(URI.create("/api/books/" + saved.getId()))',
+        '        .body(saved);'
+      ],
+      dataLabel: "The response on the wire",
+      data: 'HTTP/1.1 201 Created\nLocation: /api/books/1\nContent-Type: application/json\n\n{"id":1,"title":"Dune","author":"Frank Herbert","pageCount":412}'
+    },
+    {
+      layer: 0,
+      where: "Browser · your JS",
+      title: "12. fetch resolves, the DOM updates",
+      note: "Back where you started, one round trip later. No page reload happened.",
+      code: [
+        'if (!res.ok) return showError(res.status);  // 4xx does NOT reject',
+        'const book = await res.json();',
+        'list.append(rowFor(book));'
+      ],
+      dataLabel: "In the browser's memory",
+      data: 'book = { id: 1, title: "Dune", author: "Frank Herbert", pageCount: 412 }\n↑ JSON text parsed back into a JS object. The <li> appears.'
+    }
+  ];
+
+  var ti = 0;
+  var layEls = [];
+  (function buildStack() {
+    var host = $("stack");
+    for (var i = 0; i < LAYERS.length; i++) {
+      var row = el("div", "lay");
+      row.appendChild(el("span", "dot"));
+      row.appendChild(el("span", null, LAYERS[i][0]));
+      row.appendChild(el("span", "side", LAYERS[i][1]));
+      host.appendChild(row);
+      layEls.push(row);
+    }
+  })();
+
+  function drawTrace() {
+    var s = TRACE[ti];
+    for (var i = 0; i < layEls.length; i++) {
+      layEls[i].className = (i === s.layer) ? "lay lit" : "lay";
+    }
+    $("tWhere").textContent = s.where;
+    $("tTitle").textContent = s.title;
+    $("tNote").textContent = s.note;
+    if (s.code) {
+      $("tCodeWrap").hidden = false;
+      $("tCode").textContent = s.code.join("\n");
+    } else {
+      $("tCodeWrap").hidden = true;
+      $("tCode").textContent = "";
+    }
+    $("tDataLabel").textContent = s.dataLabel;
+    $("tData").textContent = s.data;
+    $("tCount").textContent = (ti + 1) + " / " + TRACE.length;
+    $("tPrev").disabled = (ti === 0);
+    $("tNext").disabled = (ti === TRACE.length - 1);
+    $("tLive").textContent = "Step " + (ti + 1) + ": " + s.title + ". " + s.where + ".";
+  }
+  $("tNext").addEventListener("click", function () { if (ti < TRACE.length - 1) { ti++; drawTrace(); } });
+  $("tPrev").addEventListener("click", function () { if (ti > 0) { ti--; drawTrace(); } });
+  $("tReset").addEventListener("click", function () { ti = 0; drawTrace(); $("tNext").focus(); });
+  drawTrace();
+
+  /* ---------------- 2. ANNOTATION DETECTIVE ---------------- */
+
+  var CASES = [
+    {
+      tab: "@RestController",
+      code: [
+        '// BookController.java   — the class annotation is missing',
+        'public class BookController {',
+        '',
+        '    private final BookService service;',
+        '',
+        '    @GetMapping("/api/books")',
+        '    public List<Book> all() {',
+        '        return service.findAll();',
+        '    }',
+        '}'
+      ],
+      q: "It compiles. What does GET /api/books do?",
+      opts: [
+        "Startup fails — Spring complains it cannot find the class.",
+        "It answers 404, with Spring's default error JSON.",
+        "It returns the list, but as an HTML page instead of JSON.",
+        "It answers 500 with a NullPointerException."
+      ],
+      ans: 1,
+      why: "Component scanning only registers classes carrying a stereotype (@RestController, @Service, …). No bean means nobody ever reads @GetMapping, so no handler is mapped and the path simply does not exist. Layer: Spring MVC, at startup — and it fails silently."
+    },
+    {
+      tab: "@RequestBody",
+      code: [
+        '// the parameter annotation is missing',
+        '@PostMapping("/api/books")',
+        'public ResponseEntity<Book> create(NewBook body) {',
+        '    Book saved = service.add(body);',
+        '    return ResponseEntity.created(uri(saved)).body(saved);',
+        '}'
+      ],
+      q: "You POST {\"title\":\"Dune\",\"author\":\"Herbert\"}. What happens?",
+      opts: [
+        "Jackson throws and the client gets 400 “JSON parse error”.",
+        "Nothing changes — @RequestBody is optional for records.",
+        "The body is ignored: Spring binds from the query string instead, so every field arrives null.",
+        "Startup fails because Spring cannot resolve the parameter."
+      ],
+      ans: 2,
+      why: "Without @RequestBody the parameter is treated as a model attribute, filled from query parameters and form fields. The JSON body is never read. You then save a row of nulls — or hit a not-null constraint and see a 500. Layer: argument resolution, before your method runs."
+    },
+    {
+      tab: "@Entity",
+      code: [
+        '// the class annotation is missing',
+        'public class Book {',
+        '    @Id @GeneratedValue',
+        '    private Long id;',
+        '    private String title;',
+        '}',
+        '',
+        'public interface BookRepository extends JpaRepository<Book, Long> { }'
+      ],
+      q: "When and how do you find out?",
+      opts: [
+        "At startup: the context fails with “Not a managed type: class …Book”.",
+        "At runtime: save() quietly returns null.",
+        "Hibernate creates the table but never reads from it.",
+        "Spring Data falls back to an in-memory list."
+      ],
+      ans: 0,
+      why: "The repository bean is built while the context starts, and building it asks Hibernate for the metamodel of Book. There is none, so the application never finishes booting. Layer: persistence, at startup — which is the good kind of failure: loud and early."
+    },
+    {
+      tab: "@Valid",
+      code: [
+        'record NewBook(@NotBlank String title,',
+        '               @NotBlank String author) {}',
+        '',
+        '// @Valid is missing from the parameter',
+        '@PostMapping("/api/books")',
+        'ResponseEntity<Book> create(@RequestBody NewBook body) { ... }'
+      ],
+      q: "You POST {\"title\":\"\",\"author\":\"\"}. What comes back?",
+      opts: [
+        "400 — @NotBlank works on its own.",
+        "201, and two empty strings are now a row in the table.",
+        "Startup fails because validation is not configured.",
+        "500 — Hibernate rejects the blank values."
+      ],
+      ans: 1,
+      why: "@NotBlank is only a label on the record. Something has to run the validator over it, and on a controller parameter that something is @Valid. Without it the annotations are inert and the blanks sail through. Layer: controller — the quietest failure of the four, because nothing errors."
+    }
+  ];
+
+  var ac = 0, adAnswered = [];
+  (function buildAdTabs() {
+    var host = $("adTabs");
+    for (var i = 0; i < CASES.length; i++) {
+      (function (idx) {
+        var b = el("button", "btn", "Missing " + CASES[idx].tab);
+        b.type = "button";
+        b.addEventListener("click", function () { ac = idx; drawCase(); });
+        host.appendChild(b);
+      })(i);
+    }
+  })();
+
+  function drawCase() {
+    var c = CASES[ac];
+    var tabs = $("adTabs").children;
+    for (var i = 0; i < tabs.length; i++) {
+      tabs[i].className = (i === ac) ? "btn sel" : "btn";
+      tabs[i].setAttribute("aria-pressed", i === ac ? "true" : "false");
+    }
+    $("adCode").textContent = c.code.join("\n");
+    $("adQ").textContent = c.q;
+
+    var box = $("adOpts");
+    box.textContent = "";
+    var chosen = adAnswered[ac];
+    for (var j = 0; j < c.opts.length; j++) {
+      (function (k) {
+        var b = el("button", "opt");
+        b.type = "button";
+        var mark = el("span", "mark", "  ");
+        b.appendChild(mark);
+        b.appendChild(document.createTextNode(c.opts[k]));
+        if (chosen !== undefined) {
+          b.disabled = true;
+          if (k === c.ans) { b.className = "opt good"; mark.textContent = "✓"; }
+          else if (k === chosen) { b.className = "opt bad"; mark.textContent = "✗"; }
+        }
+        b.addEventListener("click", function () {
+          if (adAnswered[ac] !== undefined) { return; }
+          adAnswered[ac] = k;
+          drawCase();
+        });
+        box.appendChild(b);
+      })(j);
+    }
+
+    var out = $("adOut");
+    out.textContent = "";
+    if (chosen !== undefined) {
+      var v = el("div", "verdict " + (chosen === c.ans ? "pass" : "fail"));
+      var head = el("b", chosen === c.ans ? "p" : "f", chosen === c.ans ? "Right. " : "Not quite. ");
+      v.appendChild(head);
+      v.appendChild(document.createTextNode(c.why));
+      out.appendChild(v);
+    }
+  }
+  drawCase();
+
+  /* ---------------- 3. STATUS CODES ---------------- */
+
+  var CODES = ["200", "201", "204", "400", "404", "405", "415", "500"];
+
+  var SC = [
+    {
+      req: 'POST /api/books\nContent-Type: application/json\n\n{"title":"Dune","author":"Frank Herbert"}',
+      handler: [
+        '@PostMapping("/api/books")',
+        'ResponseEntity<Book> create(@Valid @RequestBody NewBook body) {',
+        '    Book saved = service.add(body);',
+        '    return ResponseEntity.created(URI.create("/api/books/" + saved.getId()))',
+        '                         .body(saved);',
+        '}'
+      ],
+      ans: "201",
+      why: "ResponseEntity.created(…) sets 201 and the Location header. Plain `return saved;` would have been 200 — both “work”, but 201 is what a creation is supposed to say."
+    },
+    {
+      req: 'POST /api/books\nContent-Type: application/json\n\n{"title":"","author":"Frank Herbert"}',
+      handler: [
+        'record NewBook(@NotBlank String title, @NotBlank String author) {}',
+        '',
+        '@PostMapping("/api/books")',
+        'ResponseEntity<Book> create(@Valid @RequestBody NewBook body) { … }'
+      ],
+      ans: "400",
+      why: "@NotBlank fails, @Valid turns that into MethodArgumentNotValidException, and Spring maps it to 400 before create() runs. The default body names no fields — add them in a @RestControllerAdvice if you want them."
+    },
+    {
+      req: 'GET /api/books/999       (no book 999 exists)',
+      handler: [
+        'Book byId(Long id) {',
+        '    return repository.findById(id)',
+        '            .orElseThrow(() -> new BookNotFound(id));',
+        '}',
+        '',
+        '@RestControllerAdvice',
+        'class Errors {',
+        '    @ExceptionHandler(BookNotFound.class)',
+        '    ProblemDetail notFound(BookNotFound e) {',
+        '        return ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, e.getMessage());',
+        '    }',
+        '}'
+      ],
+      ans: "404",
+      why: "The advice catches your exception and turns it into a 404 with a readable application/problem+json body. 404 is a decision you make — it is not automatic."
+    },
+    {
+      req: 'GET /api/books/999       (no book 999 exists)',
+      handler: [
+        'Book byId(Long id) {',
+        '    return repository.findById(id).orElseThrow();',
+        '}',
+        '',
+        '// … and no @RestControllerAdvice anywhere in the project'
+      ],
+      ans: "500",
+      why: "An exception nobody handles is, by definition, a server error. NoSuchElementException escapes and the client gets 500 with a generic body. This is exactly the difference the advice in the previous case makes."
+    },
+    {
+      req: 'DELETE /api/books/3      (book 3 exists)',
+      handler: [
+        '@DeleteMapping("/api/books/{id}")',
+        'ResponseEntity<Void> delete(@PathVariable Long id) {',
+        '    service.remove(id);',
+        '    return ResponseEntity.noContent().build();',
+        '}'
+      ],
+      ans: "204",
+      why: "204 No Content: it worked, and there is deliberately nothing to send back. A body attached to a 204 is thrown away, so do not try."
+    },
+    {
+      req: 'PUT /api/books\nContent-Type: application/json\n\n{"title":"Dune"}',
+      handler: [
+        '@GetMapping("/api/books")   List<Book> all()                        { … }',
+        '@PostMapping("/api/books")  ResponseEntity<Book> create(…)          { … }',
+        '',
+        '// there is a @PutMapping("/api/books/{id}"), but none on /api/books'
+      ],
+      ans: "405",
+      why: "The path matched, the method did not. Spring answers 405 Method Not Allowed and sets `Allow: GET, POST`. A 404 would mean the path itself is unknown — the two say different things."
+    },
+    {
+      req: 'POST /api/books          (no Content-Type header at all)\n\n{"title":"Dune","author":"Frank Herbert"}',
+      handler: [
+        '@PostMapping("/api/books")',
+        'ResponseEntity<Book> create(@Valid @RequestBody NewBook body) { … }'
+      ],
+      ans: "415",
+      why: "Spring picks a message converter by content type. With none declared it cannot choose Jackson, throws HttpMediaTypeNotSupportedException, and answers 415 Unsupported Media Type — without ever looking at your JSON."
+    }
+  ];
+
+  var si = 0, scAnswered = [];
+  (function buildCodeBtns() {
+    var host = $("scCodes");
+    for (var i = 0; i < CODES.length; i++) {
+      (function (c) {
+        var b = el("button", "btn", c);
+        b.type = "button";
+        b.setAttribute("aria-label", "Answer " + c);
+        b.addEventListener("click", function () {
+          if (scAnswered[si] !== undefined) { return; }
+          scAnswered[si] = c;
+          drawSc();
+        });
+        host.appendChild(b);
+      })(CODES[i]);
+    }
+  })();
+
+  function drawSc() {
+    var s = SC[si];
+    $("scReq").textContent = s.req;
+    $("scHandler").textContent = s.handler.join("\n");
+    $("scCount").textContent = (si + 1) + " / " + SC.length;
+    $("scPrev").disabled = (si === 0);
+    $("scNext").disabled = (si === SC.length - 1);
+
+    var chosen = scAnswered[si];
+    var btns = $("scCodes").children;
+    for (var i = 0; i < btns.length; i++) {
+      var c = CODES[i];
+      btns[i].disabled = (chosen !== undefined);
+      if (chosen === undefined) { btns[i].className = "btn"; }
+      else if (c === s.ans) { btns[i].className = "btn ok"; }
+      else if (c === chosen) { btns[i].className = "btn no"; }
+      else { btns[i].className = "btn"; }
+    }
+
+    var out = $("scOut");
+    out.textContent = "";
+    if (chosen !== undefined) {
+      var ok = (chosen === s.ans);
+      var v = el("div", "verdict " + (ok ? "pass" : "fail"));
+      var p = el("span", "pill " + (ok ? "p" : "f"), s.ans);
+      v.appendChild(p);
+      v.appendChild(document.createTextNode(" "));
+      v.appendChild(el("b", ok ? "p" : "f", ok ? "Right. " : ("You said " + chosen + ". ")));
+      v.appendChild(document.createTextNode(s.why));
+      out.appendChild(v);
+    }
+  }
+  $("scNext").addEventListener("click", function () { if (si < SC.length - 1) { si++; drawSc(); } });
+  $("scPrev").addEventListener("click", function () { if (si > 0) { si--; drawSc(); } });
+  drawSc();
+
+  /* ---------------- 4. ENTITY -> DDL ---------------- */
+
+  function radio(name) {
+    var n = document.getElementsByName(name);
+    for (var i = 0; i < n.length; i++) { if (n[i].checked) { return n[i].value; } }
+    return null;
+  }
+
+  function drawEntity() {
+    var custom = $("eTable").checked;
+    var idStrat = radio("eId");
+    var col = $("eCol").checked;
+    var typ = radio("eType");
+
+    var table = custom ? "library_book" : "book";
+    var javaType = (typ === "date") ? "LocalDate" : "String";
+    var sqlType = (typ === "date") ? "date" : "varchar(255)";
+
+    var j = ["@Entity"];
+    if (custom) { j.push('@Table(name = "library_book")'); }
+    j.push("public class Book {");
+    j.push("");
+    j.push("    @Id");
+    j.push(idStrat === "identity"
+      ? "    @GeneratedValue(strategy = GenerationType.IDENTITY)"
+      : "    @GeneratedValue");
+    j.push("    private Long id;");
+    j.push("");
+    if (col) { j.push("    @Column(nullable = false, length = 120)"); }
+    j.push("    private String title;");
+    j.push("");
+    j.push("    private int pageCount;");
+    j.push("    private " + javaType + " publishedOn;");
+    j.push("}");
+    $("eJava").textContent = j.join("\n");
+
+    var idLine = (idStrat === "identity")
+      ? "    id         bigint generated by default as identity,"
+      : "    id         bigint not null,";
+    var titleLine = col
+      ? "    title      varchar(120) not null,"
+      : "    title      varchar(255),";
+
+    var s = [];
+    s.push("create table " + table + " (");
+    s.push(idLine);
+    s.push(titleLine);
+    s.push("    page_count integer not null,");
+    s.push("    published_on " + sqlType + ",");
+    s.push("    primary key (id)");
+    s.push(");");
+    if (idStrat !== "identity") {
+      s.push("");
+      s.push("create sequence " + table + "_seq start with 1 increment by 50;");
+    }
+    $("eSql").textContent = s.join("\n");
+
+    var w = [];
+    w.push(custom
+      ? "@Table renamed the table; the sequence name follows it."
+      : "No @Table, so the class name becomes the table name.");
+    w.push(idStrat === "identity"
+      ? "IDENTITY lets H2 assign the id on insert — one row, one round trip."
+      : "Bare @GeneratedValue means AUTO, and Hibernate 6 picks a sequence, not identity: it hands out ids in blocks of 50 so it does not ask the database every time.");
+    w.push(col
+      ? "@Column(nullable = false) adds `not null` to the DDL — a database rule, enforced even if your Java validation is wrong."
+      : "No @Column, so the default: nullable, varchar(255).");
+    w.push(typ === "date"
+      ? "LocalDate maps to a real `date` column, so the database can compare and sort it."
+      : "As a String it is just text: 2026-13-45 would be accepted, and ORDER BY is alphabetical.");
+    $("eWhy").textContent = w.join(" ");
+  }
+  ["eTable", "eCol"].forEach(function (id) { $(id).addEventListener("change", drawEntity); });
+  ["eId", "eType"].forEach(function (nm) {
+    var n = document.getElementsByName(nm);
+    for (var i = 0; i < n.length; i++) { n[i].addEventListener("change", drawEntity); }
+  });
+  drawEntity();
+
+  /* ---------------- 5. BUILD THE FETCH ---------------- */
+
+  function drawFetch() {
+    var m = radio("fM"), h = radio("fH"), b = radio("fB");
+
+    var c = [];
+    c.push('const newBook = { title: "Dune", author: "Frank Herbert" };');
+    c.push("");
+    c.push('const res = await fetch("/api/books", {');
+    c.push('  method: "' + m + '",');
+    if (h === "json") { c.push('  headers: { "Content-Type": "application/json" },'); }
+    if (b === "raw") { c.push("  body: newBook"); }
+    if (b === "json") { c.push("  body: JSON.stringify(newBook)"); }
+    c.push("});");
+    $("fCode").textContent = c.join("\n");
+
+    var wire, resp, why;
+
+    if (m === "GET" && b !== "none") {
+      wire = "— nothing. The browser refuses before any request is made.";
+      resp = 'TypeError: Failed to execute ‘fetch’ on ‘Window’:\nRequest with GET/HEAD method cannot have body.';
+      why = "This one never reaches Java. A GET has no body, by the HTTP spec, and fetch enforces it — the promise rejects.";
+      $("fWire").textContent = wire;
+      $("fResp").textContent = resp;
+      $("fWhy").textContent = why;
+      return;
+    }
+
+    if (m === "GET") {
+      wire = "GET /api/books HTTP/1.1\nHost: localhost:8080";
+      resp = 'HTTP/1.1 200 OK\nContent-Type: application/json\n\n[{"id":1,"title":"Dune","author":"Frank Herbert"}]';
+      why = "Perfectly valid — and it created nothing. GET is the list endpoint. The verb is the instruction.";
+      $("fWire").textContent = wire;
+      $("fResp").textContent = resp;
+      $("fWhy").textContent = why;
+      return;
+    }
+
+    // POST
+    var bodyText = null, ctype = null;
+    if (b === "raw") { bodyText = "[object Object]"; }
+    if (b === "json") { bodyText = '{"title":"Dune","author":"Frank Herbert"}'; }
+    if (h === "json") { ctype = "application/json"; }
+    else if (bodyText !== null) { ctype = "text/plain;charset=UTF-8"; }
+
+    var lines = ["POST /api/books HTTP/1.1", "Host: localhost:8080"];
+    if (ctype) { lines.push("Content-Type: " + ctype); }
+    if (bodyText !== null) {
+      lines.push("Content-Length: " + bodyText.length);
+      lines.push("");
+      lines.push(bodyText);
+    }
+    $("fWire").textContent = lines.join("\n");
+
+    if (b === "none") {
+      resp = 'HTTP/1.1 400 Bad Request\n\n"Required request body is missing"';
+      why = "@RequestBody is required by default, and there is no body to read. HttpMessageNotReadableException → 400.";
+    } else if (h !== "json") {
+      resp = 'HTTP/1.1 415 Unsupported Media Type';
+      why = "You sent a body but no Content-Type, so fetch labelled it text/plain. Spring picks a converter by content type, finds none for text/plain → 415, without ever looking at the text.";
+    } else if (b === "raw") {
+      resp = 'HTTP/1.1 400 Bad Request\n\nJSON parse error: Unrecognized token ‘object’';
+      why = "fetch does not serialise objects for you — a non-string body becomes the string “[object Object]”. The header promised JSON, Jackson tried, Jackson failed → 400.";
+    } else {
+      resp = 'HTTP/1.1 201 Created\nLocation: /api/books/1\nContent-Type: application/json\n\n{"id":1,"title":"Dune","author":"Frank Herbert"}';
+      why = "All three right: the verb says create, the header says how to read it, JSON.stringify makes it readable. This is the only combination that works.";
+    }
+    $("fResp").textContent = resp;
+    $("fWhy").textContent = why;
+  }
+  ["fM", "fH", "fB"].forEach(function (nm) {
+    var n = document.getElementsByName(nm);
+    for (var i = 0; i < n.length; i++) { n[i].addEventListener("change", drawFetch); }
+  });
+  drawFetch();
+
+  /* ---------------- CHECK YOURSELF ---------------- */
+
+  var QUIZ = [
+    {
+      q: "Where does {\"title\":\"Dune\"} stop being text and start being a Java object?",
+      opts: [
+        "In the DispatcherServlet, as it picks the handler",
+        "In an HttpMessageConverter (Jackson), before your method runs",
+        "Inside your controller method, on the first line",
+        "In Hibernate, as it builds the INSERT"
+      ],
+      ans: 1,
+      why: "That conversion is what @RequestBody asks for. By the time your code runs, the parsing has already succeeded or already failed with a 400."
+    },
+    {
+      q: "GET /api/books/abc hits a method with @PathVariable Long id. What comes back?",
+      opts: ["404", "400", "500", "200 with id = null"],
+      ans: 1,
+      why: "“abc” cannot be converted to a Long. MethodArgumentTypeMismatchException is a client mistake, so Spring answers 400 — and your method body never runs."
+    },
+    {
+      q: "What decides the table name that Hibernate uses?",
+      opts: [
+        "The name of the repository interface",
+        "schema.sql, always",
+        "@Table if present, otherwise the class name through Spring Boot's naming strategy — decided at startup",
+        "The @PostMapping path"
+      ],
+      ans: 2,
+      why: "Mapping is read once at startup. Spring Boot's CamelCaseToUnderscoresNamingStrategy then lowercases and snake_cases it, which is why Book becomes book and pageCount becomes page_count."
+    },
+    {
+      q: "await fetch(…) came back with status 404. Did the await throw?",
+      opts: [
+        "Yes — any 4xx rejects the promise",
+        "No — fetch only rejects on a network failure; check res.ok",
+        "Yes, but only if you did not pass headers",
+        "No, and res.json() will throw instead"
+      ],
+      ans: 1,
+      why: "A 404 is a successful HTTP exchange that carried bad news. Forgetting `if (!res.ok)` is the single most common bug in a first fetch()."
+    },
+    {
+      q: "Your URL is jdbc:h2:file:./data/books and you never set spring.jpa.hibernate.ddl-auto. What happens?",
+      opts: [
+        "Hibernate creates the tables anyway — H2 is always embedded",
+        "No tables are created, and every query fails",
+        "The app refuses to start",
+        "Spring falls back to an in-memory database"
+      ],
+      ans: 1,
+      why: "Spring Boot only defaults ddl-auto to create-drop for a database it considers embedded, and it recognises H2 as embedded only from a :h2:mem URL. File mode is not embedded, so the default is none. Set ddl-auto yourself."
+    },
+    {
+      q: "BookRepository is an interface with no implementation class. How does save() work?",
+      opts: [
+        "Spring Boot generates a .java file into target/ at build time",
+        "JpaRepository has default methods that do the work",
+        "Spring Data creates a proxy at startup and derives the SQL from the method names and the @Entity mapping",
+        "Reflection calls Hibernate directly from the interface"
+      ],
+      ans: 2,
+      why: "That proxy is why a typo in a derived method name like findByTtile is a startup failure, not a runtime one — the names are parsed when the bean is built."
+    }
+  ];
+
+  var qAnswered = [];
+  function drawQuiz() {
+    var host = $("quiz");
+    host.textContent = "";
+    for (var i = 0; i < QUIZ.length; i++) {
+      (function (qi) {
+        var item = QUIZ[qi];
+        var block = el("div");
+        block.style.margin = qi === 0 ? "0 0 20px" : "20px 0";
+        var h = el("p", "steptitle", (qi + 1) + ". " + item.q);
+        h.style.fontSize = "14.5px";
+        block.appendChild(h);
+
+        var box = el("div", "opts");
+        var chosen = qAnswered[qi];
+        for (var k = 0; k < item.opts.length; k++) {
+          (function (ki) {
+            var b = el("button", "opt");
+            b.type = "button";
+            var mark = el("span", "mark", "  ");
+            b.appendChild(mark);
+            b.appendChild(document.createTextNode(item.opts[ki]));
+            if (chosen !== undefined) {
+              b.disabled = true;
+              if (ki === item.ans) { b.className = "opt good"; mark.textContent = "✓"; }
+              else if (ki === chosen) { b.className = "opt bad"; mark.textContent = "✗"; }
+            }
+            b.addEventListener("click", function () {
+              if (qAnswered[qi] !== undefined) { return; }
+              qAnswered[qi] = ki;
+              drawQuiz();
+            });
+            box.appendChild(b);
+          })(k);
+        }
+        block.appendChild(box);
+
+        if (chosen !== undefined) {
+          var ok = (chosen === item.ans);
+          var v = el("div", "verdict " + (ok ? "pass" : "fail"));
+          v.appendChild(el("b", ok ? "p" : "f", ok ? "Right. " : "Not quite. "));
+          v.appendChild(document.createTextNode(item.why));
+          block.appendChild(v);
+        }
+        host.appendChild(block);
+      })(i);
+    }
+
+    var done = 0, right = 0;
+    for (var n = 0; n < QUIZ.length; n++) {
+      if (qAnswered[n] !== undefined) { done++; if (qAnswered[n] === QUIZ[n].ans) { right++; } }
+    }
+    $("qScore").textContent = done === 0
+      ? "Nothing answered yet."
+      : ("Answered " + done + " of " + QUIZ.length + " — " + right + " right.");
+  }
+  $("qReset").addEventListener("click", function () { qAnswered = []; drawQuiz(); });
+  drawQuiz();
+})();
+</script>
+</body>
+</html>

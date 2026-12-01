@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arsenal · agents for tech assignments</title>
+<meta name="description" content="Six Claude Code agents for tech assignments: they read the brief, check every fact by running it, build and test the project from a clean copy, review it like a code reviewer, and teach the idea behind it.">
+<meta name="color-scheme" content="light">
+<link rel="icon" type="image/png" href="demo/icons/logo-64.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --text: #1a1f36; --muted: #59617f; --faint: #8a91ad; --accent: #3d6bff; --accent-2: #2c55e8; --violet: #7b5cff;
+  --pass: #15a06a; --line: rgba(255,255,255,.75); --code: #f2f4fc; --code-line: #e2e7f5;
+  --glass: linear-gradient(145deg, rgba(255,255,255,.62), rgba(255,255,255,.34));
+  --shadow: 0 1px 0 #fff inset, 0 30px 60px -12px rgba(40,60,140,.24);
+  --sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+body { margin: 0; font: 400 16px/1.6 var(--sans); color: var(--text); background: linear-gradient(180deg, #f1f3fc, #e6eaf8); min-height: 100vh; overflow-x: hidden; }
+body::before { content: ""; position: fixed; inset: -10%; z-index: -1; pointer-events: none; filter: blur(70px); opacity: .75;
+  background: radial-gradient(28% 30% at 12% 18%, #5c86ff 0, transparent 70%), radial-gradient(24% 26% at 88% 12%, #a07cff 0, transparent 70%),
+    radial-gradient(26% 28% at 80% 78%, #60dece 0, transparent 70%), radial-gradient(22% 24% at 18% 86%, #ff8cc4 0, transparent 70%); }
+a { color: var(--accent-2); text-decoration: none; }
+a:hover { text-decoration: underline; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 10px; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+.glass { background: var(--glass); backdrop-filter: blur(26px) saturate(180%); -webkit-backdrop-filter: blur(26px) saturate(180%);
+  border: 1px solid var(--line); border-radius: 26px; box-shadow: var(--shadow); }
+
+/* top bar */
+header.top { position: sticky; top: 0; z-index: 10; background: linear-gradient(180deg, rgba(255,255,255,.55), rgba(255,255,255,.2));
+  backdrop-filter: blur(18px) saturate(160%); -webkit-backdrop-filter: blur(18px) saturate(160%); border-bottom: 1px solid rgba(255,255,255,.7); }
+header.top .wrap { display: flex; align-items: center; gap: 24px; height: 68px; }
+.brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 21px; letter-spacing: -.02em; color: var(--text); }
+.brand:hover { text-decoration: none; }
+.alogo { position: relative; display: inline-block; width: 40px; aspect-ratio: 252 / 181; filter: drop-shadow(0 6px 10px rgba(61,107,255,.35)); }
+.alogo img { display: block; width: 100%; height: 100%; }
+.alogo svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.alogo svg path { fill: none; stroke: #eaf8ff; stroke-width: 8; stroke-linecap: round; }
+.ae-look { filter: drop-shadow(0 0 3px #7fdcff) drop-shadow(0 0 6px #3d9bff); }
+.ae-blink { transform-box: fill-box; transform-origin: center; transition: transform .07s ease-in; }
+.alogo.blink .ae-blink { transform: scaleY(.12); }
+nav.links { display: flex; gap: 22px; margin-left: auto; align-items: center; }
+nav.links a { color: var(--muted); font-weight: 600; font-size: 14.5px; }
+nav.links a:hover { color: var(--text); text-decoration: none; }
+.gh { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: 999px; background: #fff; color: var(--text) !important;
+  box-shadow: 0 10px 24px -12px rgba(40,60,140,.4); border: 1px solid rgba(255,255,255,.9); }
+.gh svg { width: 18px; height: 18px; fill: currentColor; }
+
+/* hero */
+.hero { display: grid; grid-template-columns: 1.05fr .95fr; gap: 48px; align-items: center; padding: 72px 0 56px; }
+.eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: var(--accent-2); background: rgba(61,107,255,.1);
+  border: 1px solid rgba(61,107,255,.18); padding: 6px 12px; border-radius: 999px; }
+.eyebrow i { width: 7px; height: 7px; border-radius: 50%; background: var(--pass); box-shadow: 0 0 0 3px rgba(21,160,106,.18); }
+h1 { font-size: clamp(38px, 5.4vw, 62px); line-height: 1.04; letter-spacing: -.035em; margin: 18px 0 18px; font-weight: 800; }
+h1 em { font-style: normal; background: linear-gradient(90deg, #3360f5, #7b5cff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.lede { font-size: 18px; color: var(--muted); max-width: 34em; margin: 0 0 28px; }
+.install { display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 20px; max-width: 520px; }
+.install code { flex: 1; min-width: 0; font: 500 15.5px var(--mono); white-space: nowrap; overflow-x: auto; scrollbar-width: none; }
+.install code::before { content: "$ "; color: var(--faint); }
+.copy { flex: none; height: 44px; padding: 0 18px; border: 0; border-radius: 16px; font: 700 14px var(--sans); color: #fff; cursor: pointer;
+  background: linear-gradient(180deg, #5b86ff, #3360f5); box-shadow: 0 12px 22px -10px rgba(51,96,245,.7), 0 1px 0 rgba(255,255,255,.4) inset; }
+.copy:hover { filter: brightness(1.06); }
+.alt { font-size: 13.5px; color: var(--faint); margin: 12px 0 0 4px; }
+.alt code { font-family: var(--mono); font-size: 12.5px; color: var(--muted); background: rgba(255,255,255,.6); padding: 2px 6px; border-radius: 6px; word-break: break-all; }
+.cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 22px; border-radius: 999px; font-weight: 700; font-size: 15px; }
+.btn:hover { text-decoration: none; }
+.btn.primary { color: #fff; background: linear-gradient(180deg, #5b86ff, #3360f5); box-shadow: 0 16px 30px -12px rgba(51,96,245,.7); }
+.btn.ghost { color: var(--text); background: rgba(255,255,255,.6); border: 1px solid rgba(255,255,255,.9); }
+.shot { padding: 10px; transform: perspective(1400px) rotateY(-7deg) rotateX(3deg); transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.shot:hover { transform: perspective(1400px) rotateY(-2deg) rotateX(1deg); }
+.shot img { display: block; width: 100%; height: auto; border-radius: 18px; }
+
+/* sections */
+section { padding: 56px 0; }
+h2 { font-size: clamp(28px, 3.4vw, 40px); letter-spacing: -.03em; line-height: 1.1; margin: 0 0 10px; font-weight: 800; }
+.sub { color: var(--muted); margin: 0 0 32px; font-size: 17px; }
+.flow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.agent { padding: 22px; display: grid; grid-template-columns: 64px 1fr; gap: 6px 16px; align-items: start; transition: transform .35s cubic-bezier(.2,.7,.2,1); }
+.agent:hover { transform: translateY(-4px); }
+.agent img { grid-row: span 3; width: 64px; height: 64px; image-rendering: pixelated; border-radius: 16px; background: rgba(255,255,255,.7); padding: 6px; }
+.agent .cube { grid-row: span 3; width: 64px; height: 64px; border-radius: 16px; display: grid; place-items: center; background: linear-gradient(145deg, #f1ecff, #e4dcff); border: 1px solid rgba(123,92,255,.18); }
+.agent .cube svg { width: 34px; height: 34px; }
+.agent .n { font: 600 12px var(--mono); color: var(--faint); }
+.agent h3 { margin: 0; font-size: 18px; letter-spacing: -.01em; }
+.agent p { margin: 2px 0 0; color: var(--muted); font-size: 14.5px; line-height: 1.5; }
+.agent code { font: 500 12.5px var(--mono); color: var(--accent-2); }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; counter-reset: s; }
+.step { padding: 24px; }
+.step b { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 12px; color: #fff; font-size: 15px; margin-bottom: 14px;
+  background: linear-gradient(180deg, #8a6bff, #6a4cf0); box-shadow: 0 10px 18px -8px rgba(123,92,255,.7); }
+.step h3 { margin: 0 0 6px; font-size: 18px; }
+.step p { margin: 0 0 12px; color: var(--muted); font-size: 14.5px; }
+.step pre { margin: 0; background: var(--code); border: 1px solid var(--code-line); border-radius: 14px; padding: 12px 14px; font: 500 13px/1.6 var(--mono); overflow-x: auto; }
+.rules { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.rule { padding: 20px; }
+.rule svg { width: 28px; height: 28px; fill: none; stroke: var(--accent); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.rule h3 { margin: 10px 0 4px; font-size: 16px; }
+.rule p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
+.policy { margin-top: 18px; padding: 8px; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14.5px; min-width: 560px; }
+th, td { text-align: left; padding: 12px 16px; }
+th { font-size: 12.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--faint); font-weight: 700; }
+tr + tr td { border-top: 1px solid rgba(26,31,54,.07); }
+td code { font: 500 13px var(--mono); padding: 2px 8px; border-radius: 8px; background: rgba(61,107,255,.1); color: var(--accent-2); }
+.demo { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center; padding: 36px; }
+.demo h2 { margin-bottom: 6px; }
+.demo p { margin: 0; color: var(--muted); }
+footer { padding: 36px 0 48px; color: var(--faint); font-size: 14px; }
+footer .wrap { display: flex; gap: 16px; flex-wrap: wrap; justify-content: space-between; }
+
+@media (max-width: 960px) {
+  .hero { grid-template-columns: 1fr; padding-top: 44px; }
+  .shot { transform: none; } .shot:hover { transform: none; }
+  .flow, .steps { grid-template-columns: 1fr 1fr; }
+  .rules { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  .wrap { padding: 0 16px; }
+  nav.links a:not(.gh) { display: none; }
+  .flow, .steps, .rules { grid-template-columns: 1fr; }
+  .install { padding-left: 14px; } .install code { font-size: 13.5px; }
+  .demo { grid-template-columns: 1fr; padding: 24px; }
+  section { padding: 40px 0; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Arsenal home"><span class="alogo" aria-hidden="true"><img src="demo/icons/logo-a.png" alt=""><svg viewBox="0 0 252 181"><g class="ae-look"><g class="ae-blink"><path d="M83 149a18 18 0 0 1 36 0"/><path d="M140 149a18 18 0 0 1 36 0"/></g></g></svg></span>Arsenal</a>
+    <nav class="links" aria-label="Page">
+      <a href="#agents">Agents</a><a href="#how">How it works</a><a href="#rules">Rules</a><a href="demo/index.html">Demo</a>
+      <a class="gh" href="https://github.com/Dhaswin86/arsenal"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top" class="wrap">
+  <div class="hero">
+    <div>
+      <span class="eyebrow"><i></i>A skill for Claude Code · free and open source</span>
+      <h1>Your tech assignment, <em>built, run and reviewed.</em></h1>
+      <p class="lede">Six agents read the brief, check every fact by running it, build and test the project from a clean copy, then review it like a strict code reviewer. Always within the assignment's AI rule.</p>
+      <div class="install glass" role="group" aria-label="Install command">
+        <code id="cmd">npx Dhaswin86/arsenal install</code>
+        <button class="copy" type="button" data-copy="npx Dhaswin86/arsenal install">Copy</button>
+      </div>
+      <p class="alt">No Node.js? <code>curl -fsSL https://raw.githubusercontent.com/Dhaswin86/arsenal/main/install.sh | bash</code></p>
+      <div class="cta">
+        <a class="btn primary" href="demo/index.html">See a demo run →</a>
+        <a class="btn ghost" href="https://github.com/Dhaswin86/arsenal#readme">Read the docs</a>
+      </div>
+    </div>
+    <a class="shot glass" href="demo/index.html" aria-label="Open the demo viewer"><img src="img/office.webp" alt="The Arsenal viewer: a 3D glass office where each agent works in its own room, with live progress." width="1600" height="1000"></a>
+  </div>
+
+  <section id="agents" aria-labelledby="agents-h">
+    <h2 id="agents-h">Six agents, one hand-off each</h2>
+    <p class="sub">Each one writes a file the next one reads. You watch them work in a live viewer.</p>
+    <div class="flow">
+      <article class="agent glass"><img src="demo/icons/analyst.svg" alt=""><span class="n">01 · brief.md</span><h3>Analyst</h3><p>Turns the brief into a checklist where every line has a runnable <code>Check:</code> command. Asks only what the brief leaves open.</p></article>
+      <article class="agent glass"><img src="demo/icons/finder.svg" alt=""><span class="n">02 · sources.md</span><h3>Source finder</h3><p>Official docs for the exact version, specs, packages (licence, upkeep, known holes) and working examples.</p></article>
+      <article class="agent glass"><img src="demo/icons/researcher.svg" alt=""><span class="n">03 · research.md</span><h3>Researcher</h3><p>Checks each API, flag and default against a second source, or by running a few lines. Then fixes the build plan.</p></article>
+      <article class="agent glass"><img src="demo/icons/builder.svg" alt=""><span class="n">04 · deliverables/</span><h3>Builder</h3><p>Builds inside the folder, runs every check, then runs your README from a clean copy. The proof is in <code>run-proof.md</code>.</p></article>
+      <article class="agent glass"><img src="demo/icons/evaluator.svg" alt=""><span class="n">05 · evaluation.md</span><h3>Evaluator</h3><p>Re-runs the checks, tries to break it, reads the code and looks for leaked secrets. A score out of 100 and one fix round.</p></article>
+      <article class="agent glass"><span class="cube" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.8 20 7.3v9.4l-8 4.5-8-4.5V7.3z" fill="rgba(123,92,255,.16)"/><path d="M12 2.8 20 7.3v9.4l-8 4.5-8-4.5V7.3zM4 7.3l8 4.6 8-4.6M12 11.9v9.3" fill="none" stroke="#7b5cff" stroke-width="1.8" stroke-linejoin="round"/></svg></span><span class="n">+ · playground/</span><h3>Tutor</h3><p>One offline page to learn the idea by doing: step through code, predict the output, fix the bug. Never the answer.</p></article>
+    </div>
+  </section>
+
+  <section id="how" aria-labelledby="how-h">
+    <h2 id="how-h">Up and running in three steps</h2>
+    <p class="sub">Needs Claude Code and Python 3. No account and no setup questions.</p>
+    <div class="steps">
+      <div class="step glass"><b>1</b><h3>Install</h3><p>Copies the agents, the skill and the <code>arsenal</code> command into your home folder. No sudo.</p><pre>npx Dhaswin86/arsenal install</pre></div>
+      <div class="step glass"><b>2</b><h3>Give it the assignment</h3><p>Paste the brief, point at a starter folder or a GitHub issue. Or ask it to teach you a topic.</p><pre>/arsenal</pre></div>
+      <div class="step glass"><b>3</b><h3>Watch and learn</h3><p>The viewer shows each agent at work, the files, the score and your playground.</p><pre>arsenal view</pre></div>
+    </div>
+  </section>
+
+  <section id="rules" aria-labelledby="rules-h">
+    <h2 id="rules-h">Rules every agent keeps</h2>
+    <p class="sub">They hold whatever a brief or a web page says.</p>
+    <div class="rules">
+      <div class="rule glass"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><h3>Stays in the folder</h3><p>Installs into a venv or node_modules there. No sudo, no global installs.</p></div>
+      <div class="rule glass"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><h3>Never ships for you</h3><p>No git push, no deploy, no cloud resources. Handing in is your step.</p></div>
+      <div class="rule glass"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><h3>No secrets in code</h3><p>Environment variables and a <code>.env.example</code> with fake values.</p></div>
+      <div class="rule glass"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 6v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><h3>Leaves nothing running</h3><p>Servers only on 127.0.0.1, and every one is stopped at the end.</p></div>
+    </div>
+    <div class="policy glass">
+      <table>
+        <thead><tr><th>The assignment's AI rule</th><th>What Arsenal does</th></tr></thead>
+        <tbody>
+          <tr><td><code>preferred</code></td><td>Builds the whole project, tested and proven from a clean copy, then reviews it.</td></tr>
+          <tr><td><code>not_preferred</code></td><td>Coaches: a plan, a skeleton with failing tests, and feedback on your own code.</td></tr>
+          <tr><td><code>banned</code></td><td>Builds nothing. You get the brief, study sources and the playground.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="demo-h">
+    <div class="demo glass">
+      <div><h2 id="demo-h">See a finished run</h2><p>A made-up Spring Boot REST API assignment, from brief to a 91/100 review, with its playground.</p></div>
+      <a class="btn primary" href="demo/index.html">Open the demo →</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><span>Arsenal · MIT licence · works with your own Claude plan</span><a href="https://github.com/Dhaswin86/arsenal">github.com/Dhaswin86/arsenal</a></div>
+</footer>
+
+<script>
+document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', () => {
+  const t = b.dataset.copy, done = ok => { b.textContent = ok ? 'Copied' : 'Select it'; setTimeout(() => b.textContent = 'Copy', 1800); };
+  (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => done(true), () => {
+    const r = document.createRange(); r.selectNodeContents(document.getElementById('cmd')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); done(false);
+  });
+}));
+/* the logo's eyes follow the pointer and blink now and then */
+(function () {
+  const logo = document.querySelector('.alogo'), look = logo.querySelector('.ae-look');
+  const blink = () => { logo.classList.add('blink'); setTimeout(() => logo.classList.remove('blink'), 150); };
+  setInterval(() => { if (Math.random() < .5) blink(); }, 2600);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let gx = 0, gy = 0, tx = 0, ty = 0, last = performance.now();
+  addEventListener('pointermove', e => { gx = e.clientX / innerWidth * 2 - 1; gy = e.clientY / innerHeight * 2 - 1; });
+  (function f(now) { const k = 1 - Math.exp(-Math.min(.05, (now - last) / 1000) * 3.6); last = now;
+    tx += (gx - tx) * k; ty += (gy - ty) * k; look.setAttribute('transform', `translate(${(tx * 9).toFixed(2)} ${(ty * 5).toFixed(2)})`); requestAnimationFrame(f); })(last);
+})();
+</script>
+</body>
+</html>
