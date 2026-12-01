@@ -746,12 +746,17 @@ def cmd_update(a):
     else:
         url = f"https://raw.githubusercontent.com/{REPO}/main/install.sh"
         say(f"Getting the newest Arsenal from github.com/{REPO} ...")
-        try:
-            import urllib.request
-            with urllib.request.urlopen(url, timeout=30) as r:
-                script = r.read()
-        except Exception as e:
-            fail(f"The download did not work ({e}). Check your connection, or install from a clone with ./install.sh", FAILED)
+        script = None
+        if shutil.which("curl"):          # curl uses the system's certificates; Python's own may be missing on macOS
+            got = subprocess.run(["curl", "-fsSL", url], capture_output=True)
+            script = got.stdout if got.returncode == 0 and got.stdout else None
+        if script is None:
+            try:
+                import urllib.request
+                with urllib.request.urlopen(url, timeout=30) as r:
+                    script = r.read()
+            except Exception as e:
+                fail(f"The download did not work ({e}). Check your connection, or install from a clone with ./install.sh", FAILED)
         rc = subprocess.run(["bash", "-s"], input=script).returncode
     if rc != 0:
         fail("The update did not finish.", FAILED)
