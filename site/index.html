@@ -160,8 +160,8 @@ body::before { animation: drift 30s ease-in-out infinite alternate; }
 .words .w { display: inline-block; opacity: 0; transform: translate3d(0,.45em,0) rotate(2deg);
   animation: wordin 1s cubic-bezier(.16,1,.3,1) forwards; animation-delay: calc(var(--i) * 70ms + 120ms); }
 @keyframes wordin { to { opacity: 1; transform: none; } }
-.lede, .install, .alt, .cta, .eyebrow { animation: fadeup .9s cubic-bezier(.2,.8,.2,1) both; }
-.eyebrow { animation-delay: .05s; } .lede { animation-delay: .55s; } .install { animation-delay: .7s; } .alt { animation-delay: .8s; } .cta { animation-delay: .9s; }
+.lede, .install, .help-link, .cta { animation: fadeup .9s cubic-bezier(.2,.8,.2,1) both; }
+.lede { animation-delay: .55s; } .install { animation-delay: .7s; } .help-link { animation-delay: .8s; } .cta { animation-delay: .85s; }
 @keyframes fadeup { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 .install code .caret { display: inline-block; width: .55em; height: 1.15em; vertical-align: -.2em; margin-left: 1px; background: var(--accent); border-radius: 2px; animation: caret 1s steps(1) infinite; }
 @keyframes caret { 50% { opacity: 0; } }
@@ -190,6 +190,25 @@ body::before { animation: drift 30s ease-in-out infinite alternate; }
 .node { position: relative; display: grid; justify-items: center; gap: 8px; font: 600 12px var(--mono); color: var(--muted); }
 .node b { width: 46px; height: 46px; border-radius: 15px; display: grid; place-items: center; font: 800 14px var(--sans); color: #fff;
   background: linear-gradient(160deg, var(--c), color-mix(in srgb, var(--c) 70%, #1a1f36)); box-shadow: 0 12px 22px -10px var(--c), 0 1px 0 rgba(255,255,255,.5) inset; }
+
+
+/* install help: closed until someone needs it */
+.help-link { display: inline-block; margin: 12px 0 0 4px; font-size: 13.5px; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(61,107,255,.35); }
+.help-link:hover { color: var(--accent-2); }
+.help { scroll-margin-top: 90px; margin-top: 22px; padding: 0; overflow: hidden; }
+.help summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 12px; padding: 18px 22px; font-weight: 700; font-size: 16px; }
+.help summary::-webkit-details-marker { display: none; }
+.help summary .q { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 9px; color: #fff; font-size: 14px; background: linear-gradient(160deg, #5b86ff, #7a5cff); }
+.help summary .chev { margin-left: auto; transition: transform .3s cubic-bezier(.2,.8,.2,1); color: var(--muted); }
+.help[open] summary .chev { transform: rotate(180deg); }
+.help .fixes { display: grid; gap: 10px; padding: 0 22px 22px; }
+.fix { display: grid; gap: 6px; padding: 14px 16px; border-radius: 14px; background: rgba(255,255,255,.55); }
+.fix h4 { margin: 0; font-size: 14.5px; }
+.fix p { margin: 0; color: var(--muted); font-size: 14px; }
+.fix .line { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.fix .line code { flex: 1; min-width: 0; font: 12.5px var(--mono); padding: 8px 10px; border-radius: 9px; background: rgba(20,28,60,.06); overflow-x: auto; white-space: nowrap; }
+.mini-copy { flex: none; height: 32px; padding: 0 12px; border: 0; border-radius: 9px; font: 700 12.5px var(--sans); color: var(--accent-2); background: rgba(61,107,255,.12); cursor: pointer; }
+.mini-copy:hover { background: rgba(61,107,255,.2); }
 
 /* pointer tilt on cards */
 .tilt { transform-style: preserve-3d; will-change: transform; transition: transform .5s cubic-bezier(.2,.8,.2,1), box-shadow .5s; }
@@ -242,7 +261,7 @@ tbody tr { transition: background .25s; } tbody tr:hover { background: rgba(61,1
         <code id="cmd" aria-label="npx Dhaswin86/arsenal install">npx Dhaswin86/arsenal install</code>
         <button class="copy" type="button" data-copy="npx Dhaswin86/arsenal install"><span class="lab">Copy</span></button>
       </div>
-      <p class="alt">No Node.js? <code>curl -fsSL https://raw.githubusercontent.com/Dhaswin86/arsenal/main/install.sh | bash</code></p>
+      <a class="help-link" href="#help">Install not working?</a>
       <div class="cta">
         <a class="btn primary" href="demo/index.html">See a demo run →</a>
         <a class="btn ghost" href="https://github.com/Dhaswin86/arsenal#readme">Read the docs</a>
@@ -283,6 +302,15 @@ tbody tr { transition: background .25s; } tbody tr:hover { background: rgba(61,1
       <div class="step glass reveal tilt"><b>2</b><h3>Give it the assignment</h3><p>Paste the brief, point at a starter folder or a GitHub issue. Or ask it to teach you a topic.</p><pre>/arsenal</pre></div>
       <div class="step glass reveal tilt"><b>3</b><h3>Watch and learn</h3><p>The viewer shows each agent at work, the files, the score and your playground.</p><pre>arsenal view</pre></div>
     </div>
+    <details class="help glass reveal" id="help">
+      <summary><span class="q">?</span>Install not working?<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <div class="fixes">
+        <div class="fix"><h4>No Node.js, or <code>npx</code> fails</h4><p>Install with curl instead. It does the same thing.</p><div class="line"><code>curl -fsSL https://raw.githubusercontent.com/Dhaswin86/arsenal/main/install.sh | bash</code><button class="mini-copy" type="button" data-copy="curl -fsSL https://raw.githubusercontent.com/Dhaswin86/arsenal/main/install.sh | bash"><span class="lab">Copy</span></button></div></div>
+        <div class="fix"><h4><code>arsenal: command not found</code></h4><p>Add <code>~/.local/bin</code> to your PATH, then open a new terminal.</p><div class="line"><code>echo 'export PATH="$HOME/.local/bin:$PATH"' &gt;&gt; ~/.zshrc</code><button class="mini-copy" type="button" data-copy="echo 'export PATH=&quot;$HOME/.local/bin:$PATH&quot;' &gt;&gt; ~/.zshrc"><span class="lab">Copy</span></button></div></div>
+        <div class="fix"><h4><code>/arsenal</code> does not show up</h4><p>Restart Claude Code so it loads the new agents and skill.</p></div>
+        <div class="fix"><h4>Still stuck?</h4><p>Run the check. It lists what is missing and how to fix it.</p><div class="line"><code>arsenal doctor</code><button class="mini-copy" type="button" data-copy="arsenal doctor"><span class="lab">Copy</span></button></div></div>
+      </div>
+    </details>
   </section>
 
   <section id="rules" aria-labelledby="rules-h">
@@ -399,9 +427,10 @@ function ringGo() {
 document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', () => {
   const t = b.dataset.copy, lab = b.querySelector('.lab') || b, done = ok => { lab.textContent = ok ? 'Copied ✓' : 'Select it'; setTimeout(() => lab.textContent = 'Copy', 1800); };
   (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => done(true), () => {
-    const r = document.createRange(); r.selectNodeContents(document.getElementById('cmd')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); done(false);
+    const r = document.createRange(); r.selectNodeContents(b.previousElementSibling || document.getElementById('cmd')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); done(false);
   });
 }));
+document.querySelector('.help-link').addEventListener('click', () => { document.getElementById('help').open = true; });
 /* the logo's eyes follow the pointer and blink now and then */
 (function () {
   const logo = document.querySelector('.alogo'), look = logo.querySelector('.ae-look');
