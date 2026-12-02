@@ -59,7 +59,8 @@ nav.links a:hover { color: var(--text); text-decoration: none; }
   border: 1px solid rgba(61,107,255,.18); padding: 6px 12px; border-radius: 999px; }
 .eyebrow i { width: 7px; height: 7px; border-radius: 50%; background: var(--pass); box-shadow: 0 0 0 3px rgba(21,160,106,.18); }
 h1 { font-size: clamp(38px, 5.4vw, 62px); line-height: 1.04; letter-spacing: -.035em; margin: 18px 0 18px; font-weight: 800; }
-h1 em { font-style: normal; background: linear-gradient(90deg, #3360f5, #7b5cff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+h1 em { font-style: normal; }
+h1 em .w { background: linear-gradient(90deg, #3360f5, #7b5cff); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: .06em; }
 .lede { font-size: 18px; color: var(--muted); max-width: 34em; margin: 0 0 28px; }
 .install { display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 20px; max-width: 520px; }
 .install code { flex: 1; min-width: 0; font: 500 15.5px var(--mono); white-space: nowrap; overflow-x: auto; scrollbar-width: none; }
@@ -130,6 +131,96 @@ footer .wrap { display: flex; gap: 16px; flex-wrap: wrap; justify-content: space
   .demo { grid-template-columns: 1fr; padding: 24px; }
   section { padding: 40px 0; }
 }
+
+/* ---------- motion ---------- */
+body::before { animation: drift 26s ease-in-out infinite alternate; }
+@keyframes drift { 0% { transform: translate3d(0,0,0) scale(1); } 50% { transform: translate3d(3%,-2%,0) scale(1.06); } 100% { transform: translate3d(-2%,3%,0) scale(1.02); } }
+
+/* the 3D robot */
+.robot-stage { position: relative; aspect-ratio: 1 / 1; width: 100%; max-width: 560px; margin-left: auto; }
+.robot-stage canvas { position: absolute; inset: 0; z-index: 1; }
+.robot-stage .float-chip, .robot-stage .bubble { z-index: 2; }
+.robot-stage::before { content: ""; position: absolute; inset: 14% 10% 6%; border-radius: 50%; background: radial-gradient(closest-side, rgba(92,134,255,.28), transparent 72%); filter: blur(20px); }
+.robot-fallback { position: absolute; inset: 0; display: grid; place-items: center; }
+.robot-fallback img { width: 46%; filter: drop-shadow(0 30px 40px rgba(61,107,255,.35)); animation: bob 3.6s ease-in-out infinite; }
+.robot-stage.ready .robot-fallback { opacity: 0; transition: opacity .6s; pointer-events: none; }
+@keyframes bob { 50% { transform: translateY(-12px); } }
+.bubble { position: absolute; top: 9%; right: 4%; padding: 10px 16px; border-radius: 18px 18px 18px 6px; font-weight: 700; font-size: 15px; color: var(--text);
+  background: rgba(255,255,255,.82); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid #fff; box-shadow: 0 18px 34px -16px rgba(40,60,140,.45);
+  opacity: 0; transform: translateY(10px) scale(.86); transform-origin: 0 100%; transition: opacity .35s cubic-bezier(.2,.8,.2,1), transform .5s cubic-bezier(.34,1.56,.64,1); pointer-events: none; }
+.bubble.on { opacity: 1; transform: none; }
+.float-chip { position: absolute; display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 14px; font: 600 12.5px var(--mono); color: var(--text);
+  background: rgba(255,255,255,.7); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,.95);
+  box-shadow: 0 16px 30px -18px rgba(40,60,140,.55); animation: floaty 6s ease-in-out infinite; animation-delay: var(--d, 0s); pointer-events: none; }
+.float-chip i { width: 8px; height: 8px; border-radius: 50%; background: var(--c, var(--pass)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c, #15a06a) 22%, transparent); }
+@keyframes floaty { 0%, 100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-14px) rotate(1deg); } }
+.hint { position: absolute; bottom: 3%; left: 50%; transform: translateX(-50%); font-size: 12.5px; color: var(--faint); font-weight: 600; letter-spacing: .02em; }
+
+/* headline words ease in one after another */
+.words .w { display: inline-block; opacity: 0; transform: translateY(.45em) rotate(2deg); filter: blur(6px);
+  animation: wordin .9s cubic-bezier(.2,.8,.2,1) forwards; animation-delay: calc(var(--i) * 70ms + 120ms); }
+@keyframes wordin { to { opacity: 1; transform: none; filter: none; } }
+.lede, .install, .alt, .cta, .eyebrow { animation: fadeup .9s cubic-bezier(.2,.8,.2,1) both; }
+.eyebrow { animation-delay: .05s; } .lede { animation-delay: .55s; } .install { animation-delay: .7s; } .alt { animation-delay: .8s; } .cta { animation-delay: .9s; }
+@keyframes fadeup { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+.install code .caret { display: inline-block; width: .55em; height: 1.15em; vertical-align: -.2em; margin-left: 1px; background: var(--accent); border-radius: 2px; animation: caret 1s steps(1) infinite; }
+@keyframes caret { 50% { opacity: 0; } }
+.copy { position: relative; overflow: visible; transition: transform .25s cubic-bezier(.34,1.56,.64,1), filter .2s; }
+.copy:hover { transform: translateY(-2px); } .copy:active { transform: scale(.96); }
+.copy .burst { position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; border-radius: 50%; background: var(--c); pointer-events: none;
+  animation: burst .7s cubic-bezier(.2,.8,.2,1) forwards; }
+@keyframes burst { from { transform: translate(-50%,-50%); opacity: 1; } to { transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) scale(.4); opacity: 0; } }
+.btn { transition: transform .3s cubic-bezier(.34,1.56,.64,1), box-shadow .3s; }
+.btn:hover { transform: translateY(-3px); }
+.btn.primary:hover { box-shadow: 0 22px 36px -14px rgba(51,96,245,.8); }
+
+/* scroll reveals */
+.reveal { opacity: 0; transform: translateY(28px) scale(.985); transition: opacity .8s cubic-bezier(.2,.8,.2,1), transform .9s cubic-bezier(.2,.8,.2,1);
+  transition-delay: calc(var(--i, 0) * 80ms); }
+.reveal.in { opacity: 1; transform: none; }
+
+/* the hand-off pipeline: six nodes on a line, a pulse runs along it */
+.pipe { position: relative; display: grid; grid-template-columns: repeat(6, 1fr); margin: 4px 0 28px; padding: 18px 8px; }
+.pipe::before { content: ""; position: absolute; left: 8.3%; right: 8.3%; top: 50%; height: 3px; margin-top: -1.5px; border-radius: 3px; background: rgba(61,107,255,.16); }
+.pipe .runner { position: absolute; left: 8.3%; right: 8.3%; top: 50%; height: 3px; margin-top: -1.5px; overflow: hidden; border-radius: 3px; }
+.pipe .runner::after { content: ""; position: absolute; top: 0; left: -30%; width: 30%; height: 100%; background: linear-gradient(90deg, transparent, #5b86ff, #a07cff, transparent);
+  animation: run 3.6s cubic-bezier(.45,0,.55,1) infinite; }
+@keyframes run { to { left: 100%; } }
+.node { position: relative; display: grid; justify-items: center; gap: 8px; font: 600 12px var(--mono); color: var(--muted); }
+.node b { width: 46px; height: 46px; border-radius: 15px; display: grid; place-items: center; font: 800 14px var(--sans); color: #fff;
+  background: linear-gradient(160deg, var(--c), color-mix(in srgb, var(--c) 70%, #1a1f36)); box-shadow: 0 12px 22px -10px var(--c), 0 1px 0 rgba(255,255,255,.5) inset;
+  animation: nodepulse 3.6s ease-in-out infinite; animation-delay: calc(var(--i) * .6s); }
+@keyframes nodepulse { 0%, 12%, 100% { transform: none; } 6% { transform: translateY(-6px) scale(1.12); } }
+
+/* pointer tilt on cards */
+.tilt { transform-style: preserve-3d; will-change: transform; transition: transform .5s cubic-bezier(.2,.8,.2,1), box-shadow .5s; }
+.tilt.tilting { transition: transform .08s linear, box-shadow .3s; box-shadow: 0 1px 0 #fff inset, 0 40px 70px -18px rgba(40,60,140,.34); }
+.agent:hover img, .agent:hover .cube { transform: translateY(-3px) rotate(-4deg) scale(1.06); }
+.agent img, .agent .cube { transition: transform .45s cubic-bezier(.34,1.56,.64,1); }
+.agent .cube svg { animation: tumble 7s ease-in-out infinite; }
+@keyframes tumble { 50% { transform: rotate(180deg) scale(.9); } }
+.step b { transition: transform .5s cubic-bezier(.34,1.56,.64,1); }
+.step.in b { animation: pop .7s cubic-bezier(.34,1.56,.64,1) both; animation-delay: calc(var(--i, 0) * 120ms + .2s); }
+@keyframes pop { from { transform: scale(.3) rotate(-25deg); } to { transform: none; } }
+.rule svg { transition: transform .5s cubic-bezier(.34,1.56,.64,1); } .rule:hover svg { transform: scale(1.18) rotate(-8deg); }
+tbody tr { transition: background .25s; } tbody tr:hover { background: rgba(61,107,255,.05); }
+
+/* demo card: the office picture and a score ring that counts up */
+.demo { grid-template-columns: 1.1fr .9fr; }
+.demo .pic { display: block; border-radius: 18px; overflow: hidden; box-shadow: 0 30px 60px -24px rgba(40,60,140,.45); }
+.demo .pic img { display: block; width: 100%; height: auto; transition: transform 1.2s cubic-bezier(.2,.8,.2,1); }
+.demo .pic:hover img { transform: scale(1.04); }
+.score { display: flex; align-items: center; gap: 18px; margin: 18px 0 22px; }
+.ring { width: 92px; height: 92px; flex: none; }
+.ring circle { fill: none; stroke-width: 9; }
+.ring .bg { stroke: rgba(61,107,255,.13); }
+.ring .fg { stroke: url(#rg); stroke-linecap: round; stroke-dasharray: 251.3; stroke-dashoffset: 251.3; transform: rotate(-90deg); transform-origin: 50% 50%; transition: stroke-dashoffset 1.8s cubic-bezier(.2,.8,.2,1); }
+.ring text { font: 800 24px var(--sans); fill: var(--text); }
+.score small { display: block; color: var(--faint); font-size: 13px; }
+.score strong { font-size: 17px; }
+@media (max-width: 960px) { .robot-stage { margin: 0 auto; max-width: 460px; } .demo { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .robot-stage .float-chip { font-size: 11px; padding: 6px 10px; } .robot-stage .float-chip.c1 { left: 0 !important; top: 3% !important; } .robot-stage .float-chip.c2 { right: 0 !important; top: auto !important; bottom: 17%; } .bubble { top: 2%; font-size: 14px; } .bubble.on ~ .float-chip.c1 { opacity: 0; transition: opacity .3s; } .pipe { grid-template-columns: repeat(3, 1fr); row-gap: 18px; } .pipe::before, .pipe .runner { display: none; } .float-chip.c3 { display: none; } }
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } .words .w { opacity: 1; transform: none; filter: none; } .bubble { transition: none; } }
 </style>
 </head>
 <body>
@@ -147,11 +238,11 @@ footer .wrap { display: flex; gap: 16px; flex-wrap: wrap; justify-content: space
   <div class="hero">
     <div>
       <span class="eyebrow"><i></i>A skill for Claude Code · free and open source</span>
-      <h1>Your tech assignment, <em>built, run and reviewed.</em></h1>
+      <h1 class="words" aria-label="Your tech assignment, built, run and reviewed."><span aria-hidden="true"><span class="w" style="--i:0">Your</span> <span class="w" style="--i:1">tech</span> <span class="w" style="--i:2">assignment,</span> <em><span class="w" style="--i:3">built,</span> <span class="w" style="--i:4">run</span> <span class="w" style="--i:5">and</span> <span class="w" style="--i:6">reviewed.</span></em></span></h1>
       <p class="lede">Six agents read the brief, check every fact by running it, build and test the project from a clean copy, then review it like a strict code reviewer. Always within the assignment's AI rule.</p>
       <div class="install glass" role="group" aria-label="Install command">
-        <code id="cmd">npx Dhaswin86/arsenal install</code>
-        <button class="copy" type="button" data-copy="npx Dhaswin86/arsenal install">Copy</button>
+        <code id="cmd" aria-label="npx Dhaswin86/arsenal install">npx Dhaswin86/arsenal install</code>
+        <button class="copy" type="button" data-copy="npx Dhaswin86/arsenal install"><span class="lab">Copy</span></button>
       </div>
       <p class="alt">No Node.js? <code>curl -fsSL https://raw.githubusercontent.com/Dhaswin86/arsenal/main/install.sh | bash</code></p>
       <div class="cta">
@@ -159,42 +250,53 @@ footer .wrap { display: flex; gap: 16px; flex-wrap: wrap; justify-content: space
         <a class="btn ghost" href="https://github.com/Dhaswin86/arsenal#readme">Read the docs</a>
       </div>
     </div>
-    <a class="shot glass" href="demo/index.html" aria-label="Open the demo viewer"><img src="img/office.webp" alt="The Arsenal viewer: a 3D glass office where each agent works in its own room, with live progress." width="1600" height="1000"></a>
+    <div class="robot-stage" id="robot">
+      <div class="robot-fallback" aria-hidden="true"><img src="demo/icons/logo-a.png" alt=""></div>
+      <div class="bubble" id="bubble" aria-live="polite">Hi, I'm Arsenal 👋</div>
+      <span class="float-chip c1" style="left:2%;top:22%;--d:0s"><i></i>brief.md · 9 checks</span>
+      <span class="float-chip c2" style="right:0;top:56%;--d:-2s;--c:#7b5cff"><i></i>tests 12/12 passed</span>
+      <span class="float-chip c3" style="left:6%;bottom:16%;--d:-4s;--c:#f0b25a"><i></i>review 91/100</span>
+      <span class="hint">drag to spin · click to say hi</span>
+    </div>
   </div>
 
   <section id="agents" aria-labelledby="agents-h">
-    <h2 id="agents-h">Six agents, one hand-off each</h2>
-    <p class="sub">Each one writes a file the next one reads. You watch them work in a live viewer.</p>
+    <h2 class="reveal" id="agents-h">Six agents, one hand-off each</h2>
+    <p class="sub reveal">Each one writes a file the next one reads. You watch them work in a live viewer.</p>
+    <div class="pipe reveal" aria-hidden="true"><span class="runner"></span>
+      <span class="node" style="--i:0;--c:#6f8dff"><b>01</b>brief</span><span class="node" style="--i:1;--c:#58c2e8"><b>02</b>sources</span>
+      <span class="node" style="--i:2;--c:#9a7cff"><b>03</b>research</span><span class="node" style="--i:3;--c:#4fc996"><b>04</b>build</span>
+      <span class="node" style="--i:4;--c:#f0b25a"><b>05</b>review</span><span class="node" style="--i:5;--c:#7b5cff"><b>+</b>play</span></div>
     <div class="flow">
-      <article class="agent glass"><img src="demo/icons/analyst.svg" alt=""><span class="n">01 · brief.md</span><h3>Analyst</h3><p>Turns the brief into a checklist where every line has a runnable <code>Check:</code> command. Asks only what the brief leaves open.</p></article>
-      <article class="agent glass"><img src="demo/icons/finder.svg" alt=""><span class="n">02 · sources.md</span><h3>Source finder</h3><p>Official docs for the exact version, specs, packages (licence, upkeep, known holes) and working examples.</p></article>
-      <article class="agent glass"><img src="demo/icons/researcher.svg" alt=""><span class="n">03 · research.md</span><h3>Researcher</h3><p>Checks each API, flag and default against a second source, or by running a few lines. Then fixes the build plan.</p></article>
-      <article class="agent glass"><img src="demo/icons/builder.svg" alt=""><span class="n">04 · deliverables/</span><h3>Builder</h3><p>Builds inside the folder, runs every check, then runs your README from a clean copy. The proof is in <code>run-proof.md</code>.</p></article>
-      <article class="agent glass"><img src="demo/icons/evaluator.svg" alt=""><span class="n">05 · evaluation.md</span><h3>Evaluator</h3><p>Re-runs the checks, tries to break it, reads the code and looks for leaked secrets. A score out of 100 and one fix round.</p></article>
-      <article class="agent glass"><span class="cube" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.8 20 7.3v9.4l-8 4.5-8-4.5V7.3z" fill="rgba(123,92,255,.16)"/><path d="M12 2.8 20 7.3v9.4l-8 4.5-8-4.5V7.3zM4 7.3l8 4.6 8-4.6M12 11.9v9.3" fill="none" stroke="#7b5cff" stroke-width="1.8" stroke-linejoin="round"/></svg></span><span class="n">+ · playground/</span><h3>Tutor</h3><p>One offline page to learn the idea by doing: step through code, predict the output, fix the bug. Never the answer.</p></article>
+      <article class="agent glass reveal tilt"><img src="demo/icons/analyst.svg" alt=""><span class="n">01 · brief.md</span><h3>Analyst</h3><p>Turns the brief into a checklist where every line has a runnable <code>Check:</code> command. Asks only what the brief leaves open.</p></article>
+      <article class="agent glass reveal tilt"><img src="demo/icons/finder.svg" alt=""><span class="n">02 · sources.md</span><h3>Source finder</h3><p>Official docs for the exact version, specs, packages (licence, upkeep, known holes) and working examples.</p></article>
+      <article class="agent glass reveal tilt"><img src="demo/icons/researcher.svg" alt=""><span class="n">03 · research.md</span><h3>Researcher</h3><p>Checks each API, flag and default against a second source, or by running a few lines. Then fixes the build plan.</p></article>
+      <article class="agent glass reveal tilt"><img src="demo/icons/builder.svg" alt=""><span class="n">04 · deliverables/</span><h3>Builder</h3><p>Builds inside the folder, runs every check, then runs your README from a clean copy. The proof is in <code>run-proof.md</code>.</p></article>
+      <article class="agent glass reveal tilt"><img src="demo/icons/evaluator.svg" alt=""><span class="n">05 · evaluation.md</span><h3>Evaluator</h3><p>Re-runs the checks, tries to break it, reads the code and looks for leaked secrets. A score out of 100 and one fix round.</p></article>
+      <article class="agent glass reveal tilt"><span class="cube" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.8 20 7.3v9.4l-8 4.5-8-4.5V7.3z" fill="rgba(123,92,255,.16)"/><path d="M12 2.8 20 7.3v9.4l-8 4.5-8-4.5V7.3zM4 7.3l8 4.6 8-4.6M12 11.9v9.3" fill="none" stroke="#7b5cff" stroke-width="1.8" stroke-linejoin="round"/></svg></span><span class="n">+ · playground/</span><h3>Tutor</h3><p>One offline page to learn the idea by doing: step through code, predict the output, fix the bug. Never the answer.</p></article>
     </div>
   </section>
 
   <section id="how" aria-labelledby="how-h">
-    <h2 id="how-h">Up and running in three steps</h2>
-    <p class="sub">Needs Claude Code and Python 3. No account and no setup questions.</p>
+    <h2 class="reveal" id="how-h">Up and running in three steps</h2>
+    <p class="sub reveal">Needs Claude Code and Python 3. No account and no setup questions.</p>
     <div class="steps">
-      <div class="step glass"><b>1</b><h3>Install</h3><p>Copies the agents, the skill and the <code>arsenal</code> command into your home folder. No sudo.</p><pre>npx Dhaswin86/arsenal install</pre></div>
-      <div class="step glass"><b>2</b><h3>Give it the assignment</h3><p>Paste the brief, point at a starter folder or a GitHub issue. Or ask it to teach you a topic.</p><pre>/arsenal</pre></div>
-      <div class="step glass"><b>3</b><h3>Watch and learn</h3><p>The viewer shows each agent at work, the files, the score and your playground.</p><pre>arsenal view</pre></div>
+      <div class="step glass reveal tilt"><b>1</b><h3>Install</h3><p>Copies the agents, the skill and the <code>arsenal</code> command into your home folder. No sudo.</p><pre>npx Dhaswin86/arsenal install</pre></div>
+      <div class="step glass reveal tilt"><b>2</b><h3>Give it the assignment</h3><p>Paste the brief, point at a starter folder or a GitHub issue. Or ask it to teach you a topic.</p><pre>/arsenal</pre></div>
+      <div class="step glass reveal tilt"><b>3</b><h3>Watch and learn</h3><p>The viewer shows each agent at work, the files, the score and your playground.</p><pre>arsenal view</pre></div>
     </div>
   </section>
 
   <section id="rules" aria-labelledby="rules-h">
-    <h2 id="rules-h">Rules every agent keeps</h2>
-    <p class="sub">They hold whatever a brief or a web page says.</p>
+    <h2 class="reveal" id="rules-h">Rules every agent keeps</h2>
+    <p class="sub reveal">They hold whatever a brief or a web page says.</p>
     <div class="rules">
-      <div class="rule glass"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><h3>Stays in the folder</h3><p>Installs into a venv or node_modules there. No sudo, no global installs.</p></div>
-      <div class="rule glass"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><h3>Never ships for you</h3><p>No git push, no deploy, no cloud resources. Handing in is your step.</p></div>
-      <div class="rule glass"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><h3>No secrets in code</h3><p>Environment variables and a <code>.env.example</code> with fake values.</p></div>
-      <div class="rule glass"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 6v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><h3>Leaves nothing running</h3><p>Servers only on 127.0.0.1, and every one is stopped at the end.</p></div>
+      <div class="rule glass reveal tilt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><h3>Stays in the folder</h3><p>Installs into a venv or node_modules there. No sudo, no global installs.</p></div>
+      <div class="rule glass reveal tilt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><h3>Never ships for you</h3><p>No git push, no deploy, no cloud resources. Handing in is your step.</p></div>
+      <div class="rule glass reveal tilt"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><h3>No secrets in code</h3><p>Environment variables and a <code>.env.example</code> with fake values.</p></div>
+      <div class="rule glass reveal tilt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 6v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><h3>Leaves nothing running</h3><p>Servers only on 127.0.0.1, and every one is stopped at the end.</p></div>
     </div>
-    <div class="policy glass">
+    <div class="policy glass reveal">
       <table>
         <thead><tr><th>The assignment's AI rule</th><th>What Arsenal does</th></tr></thead>
         <tbody>
@@ -207,9 +309,16 @@ footer .wrap { display: flex; gap: 16px; flex-wrap: wrap; justify-content: space
   </section>
 
   <section aria-labelledby="demo-h">
-    <div class="demo glass">
-      <div><h2 id="demo-h">See a finished run</h2><p>A made-up Spring Boot REST API assignment, from brief to a 91/100 review, with its playground.</p></div>
-      <a class="btn primary" href="demo/index.html">Open the demo →</a>
+    <div class="demo glass reveal">
+      <a class="pic" href="demo/index.html" aria-label="Open the demo viewer"><img src="img/office.webp" alt="The Arsenal viewer: a 3D glass office where each agent works in its own room, with live progress." width="1600" height="1000" loading="lazy"></a>
+      <div>
+        <h2 id="demo-h">See a finished run</h2>
+        <p>A made-up Spring Boot REST API assignment, from brief to review, with its playground.</p>
+        <div class="score"><svg class="ring" viewBox="0 0 92 92" aria-hidden="true"><defs><linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#5b86ff"/><stop offset="1" stop-color="#a07cff"/></linearGradient></defs>
+          <circle class="bg" cx="46" cy="46" r="40"/><circle class="fg" id="ringFg" cx="46" cy="46" r="40"/><text x="46" y="54" text-anchor="middle" id="ringNum">0</text></svg>
+          <div><strong>91 / 100 · PASS</strong><small>2 small fixes · 12 tests · clean-copy run</small></div></div>
+        <a class="btn primary" href="demo/index.html">Open the demo →</a>
+      </div>
     </div>
   </section>
 </main>
@@ -218,9 +327,66 @@ footer .wrap { display: flex; gap: 16px; flex-wrap: wrap; justify-content: space
   <div class="wrap"><span>Arsenal · MIT licence · works with your own Claude plan</span><a href="https://github.com/Dhaswin86/arsenal">github.com/Dhaswin86/arsenal</a></div>
 </footer>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="robot3d.js"></script>
 <script>
+const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* the 3D robot */
+const stageEl = document.getElementById('robot'), bubble = document.getElementById('bubble');
+const LINES = ["Hi, I'm Arsenal 👋", 'Give me a brief, I bring the team.', 'I run it before I trust it.', 'Tests first. Then the review.'];
+let line = 0, bubbleTimer = 0;
+const say = (text, ms) => { bubble.textContent = text; bubble.classList.add('on'); clearTimeout(bubbleTimer); bubbleTimer = setTimeout(() => bubble.classList.remove('on'), ms); };
+const robot = window.THREE && window.ArsenalRobot ? ArsenalRobot.mount(stageEl, {
+  onReady: () => stageEl.classList.add('ready'),
+  onWave: len => { say(LINES[line % LINES.length], len * 1000 + 600); line++; },
+}) : null;
+if (REDUCE) setTimeout(() => say(LINES[0], 4000), 600);
+/* copying the command: the robot jumps and spins, the button bursts */
+const copyBtn = document.querySelector('.copy');
+copyBtn.addEventListener('pointerenter', () => robot && robot.excited(true));
+copyBtn.addEventListener('pointerleave', () => robot && robot.excited(false));
+copyBtn.addEventListener('click', () => {
+  if (robot) robot.jump();
+  say('Copied! Paste it in your terminal 🚀', 2600);
+  if (REDUCE) return;
+  const cs = ['#5b86ff', '#a07cff', '#60dece', '#ff8cc4', '#f0b25a'];
+  for (let i = 0; i < 14; i++) { const d = document.createElement('span'), a = i / 14 * Math.PI * 2, r = 38 + Math.random() * 26;
+    d.className = 'burst'; d.style.setProperty('--c', cs[i % cs.length]); d.style.setProperty('--x', Math.cos(a) * r + 'px'); d.style.setProperty('--y', Math.sin(a) * r + 'px');
+    copyBtn.appendChild(d); setTimeout(() => d.remove(), 750); }
+});
+/* the install command types itself once */
+(function () {
+  const el = document.getElementById('cmd'), text = el.textContent;
+  if (REDUCE) return;
+  el.textContent = ''; const caret = document.createElement('span'); caret.className = 'caret'; el.appendChild(caret);
+  let i = 0; setTimeout(function type() { if (i <= text.length) { el.firstChild && el.firstChild.nodeType === 3 ? el.firstChild.textContent = text.slice(0, i) : el.insertBefore(document.createTextNode(text.slice(0, i)), caret); i++; setTimeout(type, 34 + Math.random() * 40); } else setTimeout(() => caret.remove(), 2400); }, 1100);
+})();
+/* scroll reveals, staggered within each group */
+(function () {
+  const items = [...document.querySelectorAll('.reveal')];
+  document.querySelectorAll('.flow, .steps, .rules').forEach(g => [...g.children].forEach((c, i) => c.style.setProperty('--i', i)));
+  if (REDUCE || !('IntersectionObserver' in window)) { items.forEach(el => el.classList.add('in')); ringGo(); return; }
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); if (e.target.classList.contains('demo')) ringGo(); } }), { threshold: 0.14, rootMargin: '0px 0px -6% 0px' });
+  items.forEach(el => io.observe(el));
+})();
+/* the demo's score ring fills and counts up to 91 */
+function ringGo() {
+  const fg = document.getElementById('ringFg'), num = document.getElementById('ringNum'), goal = 91;
+  fg.style.strokeDashoffset = 251.3 * (1 - goal / 100);
+  if (REDUCE) { num.textContent = goal; return; }
+  const t0 = performance.now(); (function f(now) { const k = Math.min(1, (now - t0) / 1800), e = 1 - Math.pow(1 - k, 3); num.textContent = Math.round(goal * e); if (k < 1) requestAnimationFrame(f); })(t0);
+}
+/* soft 3D tilt on cards under the pointer */
+(function () {
+  if (REDUCE || !matchMedia('(hover: hover)').matches) return;
+  document.querySelectorAll('.tilt').forEach(el => {
+    el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(), px = (e.clientX - r.left) / r.width - .5, py = (e.clientY - r.top) / r.height - .5;
+      el.classList.add('tilting'); el.style.transform = `perspective(900px) rotateX(${(-py * 7).toFixed(2)}deg) rotateY(${(px * 9).toFixed(2)}deg) translateY(-4px)`; });
+    el.addEventListener('pointerleave', () => { el.classList.remove('tilting'); el.style.transform = ''; });
+  });
+})();
 document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', () => {
-  const t = b.dataset.copy, done = ok => { b.textContent = ok ? 'Copied' : 'Select it'; setTimeout(() => b.textContent = 'Copy', 1800); };
+  const t = b.dataset.copy, lab = b.querySelector('.lab') || b, done = ok => { lab.textContent = ok ? 'Copied ✓' : 'Select it'; setTimeout(() => lab.textContent = 'Copy', 1800); };
   (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => done(true), () => {
     const r = document.createRange(); r.selectNodeContents(document.getElementById('cmd')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); done(false);
   });
@@ -229,7 +395,8 @@ document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click'
 (function () {
   const logo = document.querySelector('.alogo'), look = logo.querySelector('.ae-look');
   const blink = () => { logo.classList.add('blink'); setTimeout(() => logo.classList.remove('blink'), 150); };
-  setInterval(() => { if (Math.random() < .5) blink(); }, 2600);
+  addEventListener('arsenal:blink', blink);
+  if (!robot) setInterval(() => { if (Math.random() < .5) blink(); }, 2600);
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   let gx = 0, gy = 0, tx = 0, ty = 0, last = performance.now();
   addEventListener('pointermove', e => { gx = e.clientX / innerWidth * 2 - 1; gy = e.clientY / innerHeight * 2 - 1; });
