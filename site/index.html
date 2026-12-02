@@ -193,7 +193,7 @@ body::before { animation: drift 30s ease-in-out infinite alternate; }
 .actor.on img, .actor.on .cube { transform: translate3d(0,-10px,0) scale(1.16); animation: none; }
 .actor.on::after { transform: scaleX(1.3); background: rgba(61,107,255,.28); }
 .actor:focus-visible { outline: 3px solid rgba(61,107,255,.45); outline-offset: 2px; border-radius: 20px; }
-.cast-card { position: relative; margin-top: 14px; transition: min-height .4s cubic-bezier(.2,.8,.2,1); }
+.cast-card { cursor: pointer; position: relative; margin-top: 14px; transition: min-height .4s cubic-bezier(.2,.8,.2,1); }
 .cast-card .agent { position: absolute; inset: 0 0 auto 0; grid-template-columns: 1fr; padding: 26px 28px; opacity: 0; transform: translate3d(0,14px,0) scale(.98);
   transition: opacity .35s ease, transform .5s cubic-bezier(.2,.8,.2,1); pointer-events: none; }
 .cast-card .agent.show { opacity: 1; transform: none; pointer-events: auto; }
@@ -206,6 +206,8 @@ body::before { animation: drift 30s ease-in-out infinite alternate; }
 .cast-hint { display: flex; justify-content: center; align-items: center; gap: 8px; min-height: 120px; margin-top: 14px; color: var(--muted); font-size: 15px; }
 .cast-hint kbd, .cast-card kbd { font: 700 12px var(--mono); padding: 3px 8px; border-radius: 7px; background: rgba(255,255,255,.8); box-shadow: 0 1px 0 rgba(20,28,60,.15); color: var(--ink, #1a1f36); }
 .cast-hint[hidden], .cast-card[hidden] { display: none; }
+.cast-card .next { opacity: 0; transition: opacity .3s ease var(--nd, 0ms); }
+.cast-card .typed .next { opacity: 1; }
 .cast-card .next { margin-top: 12px; font-size: 13px; color: var(--faint); }
 @media (max-width: 640px) { .cast { gap: 4px; } .actor { height: 76px; } .actor img, .actor .cube { width: 52px; height: 52px; } .actor .cube svg { width: 30px; } .cast-hint { min-height: 90px; flex-wrap: wrap; text-align: center; } .cast-card .agent { padding: 20px; } }
 .reveal.in.tilting { transition: box-shadow .3s; }
@@ -286,7 +288,7 @@ tbody tr { transition: background .25s; } tbody tr:hover { background: rgba(61,1
   <div class="hero">
     <div>
       <h1 class="words" aria-label="Your tech assignment, built, run and reviewed."><span aria-hidden="true"><span class="w" style="--i:0">Your</span> <span class="w" style="--i:1">tech</span> <span class="w" style="--i:2">assignment,</span> <em><span class="w" style="--i:3">built,</span> <span class="w" style="--i:4">run</span> <span class="w" style="--i:5">and</span> <span class="w" style="--i:6">reviewed.</span></em></span></h1>
-      <p class="lede">Six agents read the brief, check every fact by running it, build and test the project from a clean copy, then review it like a strict code reviewer. Always within the assignment's AI rule.</p>
+      <p class="lede">Six agents that build, test and review your tech assignment, within its AI rule.</p>
       <div class="install glass" role="group" aria-label="Install command">
         <code id="cmd" aria-label="npx Dhaswin86/arsenal install">npx Dhaswin86/arsenal install</code>
         <button class="copy" type="button" data-copy="npx Dhaswin86/arsenal install"><span class="lab">Copy</span></button>
@@ -427,23 +429,24 @@ copyBtn.addEventListener('click', () => {
 /* the cast: six characters; click one to open its card (text types in), Enter goes to the next */
 (function () {
   const sec = document.getElementById('agents'), flow = sec.querySelector('.flow'), src = [...flow.children];
+  const TOUCH = matchMedia('(hover: none)').matches, KEY = TOUCH ? 'Tap' : 'Enter';
   const cast = document.createElement('div'), box = document.createElement('div'), hint = document.createElement('p');
   cast.className = 'cast reveal'; cast.setAttribute('role', 'tablist'); cast.setAttribute('aria-label', 'The six agents');
   box.className = 'cast-card'; box.hidden = true; box.setAttribute('aria-live', 'polite');
-  hint.className = 'cast-hint reveal'; hint.innerHTML = 'Click a character to meet it · <kbd>Enter</kbd> for the next one';
+  hint.className = 'cast-hint reveal'; hint.innerHTML = TOUCH ? 'Tap a character to meet it' : 'Click a character to meet it · <kbd>Enter</kbd> for the next one';
   const cards = src.map((a, i) => {
     const b = document.createElement('button'); b.className = 'actor'; b.type = 'button'; b.setAttribute('role', 'tab');
     b.style.setProperty('--i', i); b.setAttribute('aria-label', a.querySelector('h3').textContent);
     b.appendChild(a.querySelector('img, .cube').cloneNode(true)); cast.appendChild(b);
     const c = a.cloneNode(true); c.classList.remove('reveal', 'tilt', 'in'); c.querySelector('img, .cube').remove();
     const nx = document.createElement('p'); nx.className = 'next';
-    nx.innerHTML = i < src.length - 1 ? '<kbd>Enter</kbd> next: ' + src[i + 1].querySelector('h3').textContent : '<kbd>Enter</kbd> back to the Analyst';
+    nx.innerHTML = i < src.length - 1 ? '<kbd>' + KEY + '</kbd> next: ' + src[i + 1].querySelector('h3').textContent : '<kbd>' + KEY + '</kbd> back to the Analyst';
     c.appendChild(nx); box.appendChild(c); return c;
   });
   flow.after(cast); cast.after(hint); hint.after(box); sec.classList.add('cast-mode');
   const actors = [...cast.children], PER = REDUCE ? 0 : 12;
-  let cur = -1, inView = false;
-  new IntersectionObserver(es => es.forEach(e => inView = e.isIntersecting), { threshold: 0.3 }).observe(cast);
+  let cur = -1;
+  const inView = () => { const r = sec.getBoundingClientRect(); return r.top < innerHeight * .7 && r.bottom > innerHeight * .3; };
   function letters(card) {           // split the text into letters once, each with its own start time
     if (card.dataset.split) return; card.dataset.split = 1; let k = 0;
     card.querySelectorAll('.n, h3, p:not(.next)').forEach(el => (function walk(node) {
@@ -455,6 +458,7 @@ copyBtn.addEventListener('click', () => {
         t.replaceWith(f);
       });
     })(el));
+    card.style.setProperty('--nd', (220 + k * PER) + 'ms');
   }
   function show(i) {
     i = (i + cards.length) % cards.length;
@@ -469,9 +473,10 @@ copyBtn.addEventListener('click', () => {
     if (robot && robot.wave && i !== cur) robot.wave();
     cur = i;
   }
+  box.addEventListener('click', () => { if (cur >= 0) show(cur + 1); });
   actors.forEach((a, i) => a.addEventListener('click', e => { if (e.detail === 0 && cur === i) return; show(i); }));
   addEventListener('keydown', e => {
-    if (!inView || e.altKey || e.metaKey || e.ctrlKey) return;
+    if (!inView() || e.altKey || e.metaKey || e.ctrlKey) return;
     const t = document.activeElement, inCast = cast.contains(t);
     if (!inCast && t && t !== document.body && t.matches('a, button, input, textarea, select, summary, [contenteditable]')) return;
     if (e.key === 'Enter' || e.key === 'ArrowRight') { e.preventDefault(); show(cur + 1); actors[cur].focus({ preventScroll: true }); }
