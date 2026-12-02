@@ -189,9 +189,7 @@ body::before { animation: drift 30s ease-in-out infinite alternate; }
 @keyframes run { to { transform: translate3d(334%,0,0); } }
 .node { position: relative; display: grid; justify-items: center; gap: 8px; font: 600 12px var(--mono); color: var(--muted); }
 .node b { width: 46px; height: 46px; border-radius: 15px; display: grid; place-items: center; font: 800 14px var(--sans); color: #fff;
-  background: linear-gradient(160deg, var(--c), color-mix(in srgb, var(--c) 70%, #1a1f36)); box-shadow: 0 12px 22px -10px var(--c), 0 1px 0 rgba(255,255,255,.5) inset;
-  animation: nodepulse 3.6s ease-in-out infinite; animation-delay: calc(var(--i) * .6s); }
-@keyframes nodepulse { 0%, 12%, 100% { transform: none; } 6% { transform: translateY(-6px) scale(1.12); } }
+  background: linear-gradient(160deg, var(--c), color-mix(in srgb, var(--c) 70%, #1a1f36)); box-shadow: 0 12px 22px -10px var(--c), 0 1px 0 rgba(255,255,255,.5) inset; }
 
 /* pointer tilt on cards */
 .tilt { transform-style: preserve-3d; will-change: transform; transition: transform .5s cubic-bezier(.2,.8,.2,1), box-shadow .5s; }
