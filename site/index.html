@@ -218,9 +218,11 @@ body::before { animation: drift 30s ease-in-out infinite alternate; }
 @keyframes btap { 0%, 60%, 100% { transform: none; } 30% { transform: rotate(-24deg); } }
 .bot .look { animation: blook 5s ease-in-out infinite; }
 @keyframes blook { 0%, 30%, 100% { transform: none; } 40%, 60% { transform: translate3d(4px,0,0); } 70%, 90% { transform: translate3d(-4px,0,0); } }
-.bot-tip { position: absolute; left: 50%; top: 4px; transform: translate3d(-50%,0,0); white-space: nowrap; font-size: 13.5px; font-weight: 700; color: var(--accent-2);
+.bot-tip { position: absolute; left: 50%; top: -26px; transform: translate3d(-50%,0,0); white-space: nowrap; font-size: 13.5px; font-weight: 700; color: var(--accent-2);
   background: #fff; padding: 7px 13px; border-radius: 14px; box-shadow: 0 10px 24px -12px rgba(40,60,140,.4); pointer-events: none; transition: opacity .35s, transform .35s; z-index: 2; }
 .bot-tip::after { content: ""; position: absolute; left: 50%; bottom: -5px; width: 10px; height: 10px; margin-left: -5px; background: #fff; transform: rotate(45deg); border-radius: 2px; }
+.bot-stage.has3d .bot svg { visibility: hidden; } .bot-stage.has3d::after { display: none; }
+.bot-stage canvas { z-index: 0; } .bot { z-index: 1; }
 .bot-tip.off { opacity: 0; transform: translate3d(-50%,6px,0); }
 
 .bot-panel { position: relative; min-height: 270px; display: grid; align-content: center; }
@@ -232,7 +234,7 @@ body::before { animation: drift 30s ease-in-out infinite alternate; }
 .bot-card code { font: 500 14px var(--mono); color: var(--accent-2); }
 .bot-card .ch { opacity: 0; transition: opacity .14s linear; transition-delay: var(--d); }
 .bot-card.typed .ch { opacity: 1; }
-.bot-wait { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font-size: 16px; transition: opacity .3s; }
+.bot-wait { pointer-events: none; position: absolute; inset: 0 0 62px 0; display: grid; place-items: center; text-align: center; padding: 0 12px; color: var(--muted); font-size: 16px; transition: opacity .3s; }
 .bot-wait.off { opacity: 0; pointer-events: none; }
 .bot-nav { display: flex; align-items: center; gap: 14px; margin-top: 18px; flex-wrap: wrap; }
 .dots { display: flex; gap: 8px; }
@@ -574,8 +576,8 @@ copyBtn.addEventListener('click', () => {
 
   /* build the section: robot stage on one side, its card on the other */
   const wrap = document.createElement('div'); wrap.className = 'troupe reveal';
-  wrap.innerHTML = `<div class="bot-stage"><span class="bot-tip">${TOUCH ? 'Tap me!' : 'Click me!'}</span></div>
-    <div class="bot-panel"><p class="bot-wait">${TOUCH ? 'Tap the robot to see what it does.' : 'Click the robot to see what it does · <kbd>Enter</kbd> for the next one'}</p>
+  wrap.innerHTML = `<div class="bot-stage"><span class="bot-tip off"></span></div>
+    <div class="bot-panel"><p class="bot-wait"><span>${TOUCH ? 'Tap the robot to see what it does.' : 'Click the robot to see what it does · <kbd>Enter</kbd> for the next one'}</span></p>
     <div class="bot-card glass hide" aria-live="polite"><span class="n"></span><h3></h3><p></p></div>
     <div class="bot-nav"><div class="dots" role="tablist" aria-label="The six agents"></div><button class="bot-next" type="button"><span class="lab">Next</span><kbd>Enter ⏎</kbd></button></div></div>`;
   flow.after(wrap); sec.classList.add('cast-mode');
@@ -606,13 +608,16 @@ copyBtn.addEventListener('click', () => {
     card.querySelector('.n').innerHTML = info[i].n; card.querySelector('h3').innerHTML = info[i].h; card.querySelector('p').innerHTML = letters(info[i].p);
     void card.offsetWidth; card.classList.remove('hide'); requestAnimationFrame(() => requestAnimationFrame(() => card.classList.add('typed')));
   }
-  function hi(el) { el.classList.remove('hi'); void el.offsetWidth; el.classList.add('hi'); }
+  let c3 = null, sayT = 0;
+  const NAMES = src.map(a => a.querySelector('h3').textContent);
+  function say(text, ms) { tip.textContent = text; tip.classList.remove('off'); clearTimeout(sayT); if (ms) sayT = setTimeout(() => tip.classList.add('off'), ms); }
+  function hi(el) { el.classList.remove('hi'); void el.offsetWidth; el.classList.add('hi'); if (c3) c3.hi(); }
   function mark(i) {
     [...dots.children].forEach((d, j) => { d.classList.toggle('on', j === i); d.setAttribute('aria-selected', j === i); });
     nodes.forEach((n, j) => n.classList.toggle('lit', j === i));
     next.querySelector('.lab').textContent = 'Next: ' + src[(i + 1) % src.length].querySelector('h3').textContent;
   }
-  function reveal() { open = true; tip.classList.add('off'); wait.classList.add('off'); fill(cur); hi(bots[cur]); }
+  function reveal() { open = true; wait.classList.add('off'); fill(cur); hi(bots[cur]); say('This is what I do 👉', 2200); }
   function go(i, jump) {
     i = (i + bots.length) % bots.length; if (i === cur) { if (!open) reveal(); return; }
     const back = jump ? i < cur : false, from = bots[cur], to = bots[i];
@@ -623,11 +628,24 @@ copyBtn.addEventListener('click', () => {
     to.classList.remove('back'); to.classList.add('cur');
     card.classList.add('hide');
     cur = i; mark(i); tip.classList.add('off'); wait.classList.add('off'); open = true;
-    busy = setTimeout(() => { fill(i); hi(to); from.style.transition = 'none'; from.classList.remove('out', 'back'); void from.offsetWidth; from.style.transition = '';
+    if (c3) c3.show(i, back);
+    clearTimeout(sayT); sayT = setTimeout(() => say(`Hi! I'm the ${NAMES[i]} 👋`, 3200), REDUCE ? 0 : 620);
+    busy = setTimeout(() => { fill(i); to.classList.remove('hi'); void to.offsetWidth; to.classList.add('hi'); from.style.transition = 'none'; from.classList.remove('out', 'back'); void from.offsetWidth; from.style.transition = '';
       bots.forEach(b => b.style.transition = ''); }, REDUCE ? 0 : 420);
     if (robot && robot.wave && !TOUCH) robot.wave();
   }
   bots[0].classList.add('cur'); mark(0);
+  tip.classList.add('off');
+  /* the 3D cast loads only when this section comes near, so the hero robot stays smooth */
+  const near = new IntersectionObserver(es => { if (!es.some(e => e.isIntersecting)) return; near.disconnect();
+    const go3d = () => { if (!window.THREE || c3) return; const s = document.createElement('script'); s.src = 'cast3d.js'; s.onload = () => {
+      c3 = window.ArsenalCast && ArsenalCast.mount(stage, { start: cur }); if (c3) stage.classList.add('has3d'); }; document.head.appendChild(s); };
+    'requestIdleCallback' in window ? requestIdleCallback(go3d, { timeout: 800 }) : setTimeout(go3d, 200);
+  }, { rootMargin: '600px 0px' });
+  near.observe(wrap);
+  let greeted = false;
+  new IntersectionObserver(es => { if (greeted || !es.some(e => e.isIntersecting)) return; greeted = true;
+    setTimeout(() => { say(`Hi! I'm the ${NAMES[cur]} 👋 ${TOUCH ? 'Tap' : 'Click'} me!`); if (c3) c3.hi(); }, 500); }, { threshold: 0.5 }).observe(stage);
   next.addEventListener('click', () => open ? go(cur + 1) : reveal());
   new IntersectionObserver(es => es.forEach(e => inView = e.isIntersecting), { threshold: 0.35 }).observe(wrap);
   addEventListener('keydown', e => {
