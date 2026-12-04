@@ -1,370 +1,905 @@
 <!doctype html>
-<html lang="en" class="no-js">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Arsenal — AI Agents for Technical Task Automation</title>
-<meta name="description" content="Give Arsenal your technical task and context. Six AI agents plan, research, build, test, review, and explain the result.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arsenal – AI Tech Assistant for Coding and Technical Task Automation</title>
+<meta name="description" content="Give Arsenal your brief, repository, or GitHub issue. Six AI agents analyze, research, build, test, review, and explain your technical task.">
+<meta name="keywords" content="AI tech assistant, AI coding agent, software development agent, technical task automation, AI agent for developers, automated coding assistant, AI software engineer, AI development team, multi-agent coding system, AI code review agent">
 <link rel="canonical" href="https://arsenal-60083996054.development.catalystserverless.in/app/index.html">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://arsenal-60083996054.development.catalystserverless.in/app/index.html">
-<meta property="og:title" content="Arsenal — AI Agents for Technical Task Automation">
-<meta property="og:description" content="An AI tech assistant: six software development agents that plan, research, build, test, review, and explain your technical task.">
-<meta property="og:image" content="https://arsenal-60083996054.development.catalystserverless.in/app/img/hero-poster.webp">
+<meta property="og:title" content="Arsenal – Six AI Agents for Your Technical Tasks">
+<meta property="og:description" content="An AI development team that turns your context into planned, tested, reviewed, and explained technical work.">
+<meta property="og:image" content="https://arsenal-60083996054.development.catalystserverless.in/app/img/office.webp">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Arsenal — AI Agents for Technical Task Automation">
-<meta name="twitter:description" content="An AI coding agent team for developers: plan, research, build, test, review, explain.">
-<meta name="twitter:image" content="https://arsenal-60083996054.development.catalystserverless.in/app/img/hero-poster.webp">
-<meta name="theme-color" content="#0b0d10">
-<meta name="color-scheme" content="dark">
+<meta name="twitter:title" content="Arsenal – Six AI Agents for Your Technical Tasks">
+<meta name="twitter:description" content="An AI development team that turns your context into planned, tested, reviewed, and explained technical work.">
+<meta name="twitter:image" content="https://arsenal-60083996054.development.catalystserverless.in/app/img/office.webp">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Arsenal", "applicationCategory": "DeveloperApplication", "operatingSystem": "macOS, Linux", "description": "Give Arsenal your brief, repository, or GitHub issue. Six AI agents analyze, research, build, test, review, and explain your technical task.", "url": "https://arsenal-60083996054.development.catalystserverless.in/app/index.html", "license": "https://opensource.org/licenses/MIT", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "codeRepository": "https://github.com/Dhaswin86/arsenal"}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Arsenal?", "acceptedAnswer": {"@type": "Answer", "text": "Arsenal is an AI tech assistant that coordinates six specialized agents to analyze, research, build, test, review, and explain software development tasks."}}, {"@type": "Question", "name": "What context can I give Arsenal?", "acceptedAnswer": {"@type": "Answer", "text": "You can provide an assignment brief, project folder, repository, GitHub issue, feature request, bug report, requirements, acceptance criteria, or a technical topic you want to learn."}}, {"@type": "Question", "name": "Can Arsenal complete an entire coding task?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, when the task’s AI policy permits implementation. Arsenal can build the solution, run its tests, verify it from a clean copy, and review the result."}}, {"@type": "Question", "name": "Is Arsenal just another AI coding chatbot?", "acceptedAnswer": {"@type": "Answer", "text": "No. Arsenal uses a structured multi-agent workflow. Each agent has a specialized responsibility and creates an explicit hand-off that can be inspected in the live viewer."}}, {"@type": "Question", "name": "Does Arsenal deploy or push my code?", "acceptedAnswer": {"@type": "Answer", "text": "No. Arsenal does not push commits, deploy applications, or create cloud resources. You remain responsible for reviewing and shipping the final result."}}, {"@type": "Question", "name": "Can Arsenal help when AI-generated code is not allowed?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Arsenal reads the task’s AI policy and limits its behavior. It can switch from implementation to coaching, research, explanations, and learning resources."}}]}]</script>
+<meta name="color-scheme" content="light">
 <link rel="icon" type="image/png" href="demo/icons/logo-64.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Arsenal","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Linux","description":"An AI tech assistant for technical task automation: six AI software development agents that plan, research, build, test, review, and explain a technical task.","url":"https://arsenal-60083996054.development.catalystserverless.in/app/index.html","license":"https://opensource.org/licenses/MIT","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"codeRepository":"https://github.com/Dhaswin86/arsenal"}</script>
-<script>
-  // enhancements switch on only with JavaScript; everything below reads fine without it
-  (function () { var rm = matchMedia('(prefers-reduced-motion: reduce)').matches, sm = matchMedia('(max-width: 899px)').matches;
-    document.documentElement.className = 'js' + (rm ? ' rm' : '') + (sm ? ' swipe' : rm ? '' : ' cine'); })();
-</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --text: #1a1f36; --muted: #59617f; --faint: #8a91ad; --accent: #3d6bff; --accent-2: #2c55e8; --violet: #7b5cff;
+  --pass: #15a06a; --line: rgba(255,255,255,.75); --code: #f2f4fc; --code-line: #e2e7f5;
+  --glass: linear-gradient(145deg, rgba(255,255,255,.74), rgba(255,255,255,.46));
+  --shadow: 0 1px 0 #fff inset, 0 30px 60px -12px rgba(40,60,140,.24);
+  --sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+body { margin: 0; font: 400 16px/1.6 var(--sans); color: var(--text); background: linear-gradient(180deg, #f1f3fc, #e6eaf8); min-height: 100vh; overflow-x: hidden; }
+body::before { content: ""; position: fixed; inset: -10%; z-index: -1; pointer-events: none; opacity: .62; will-change: transform; transform: translateZ(0);
+  background: radial-gradient(34% 36% at 12% 18%, rgba(92,134,255,.9) 0, transparent 100%), radial-gradient(30% 32% at 88% 12%, rgba(160,124,255,.85) 0, transparent 100%),
+    radial-gradient(32% 34% at 80% 78%, rgba(96,222,206,.8) 0, transparent 100%), radial-gradient(28% 30% at 18% 86%, rgba(255,140,196,.75) 0, transparent 100%); }
+a { color: var(--accent-2); text-decoration: none; }
+a:hover { text-decoration: underline; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 10px; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+.glass { background: var(--glass);
+  border: 1px solid var(--line); border-radius: 26px; box-shadow: var(--shadow); }
+
+/* top bar */
+header.top { position: sticky; top: 0; z-index: 10; background: linear-gradient(180deg, rgba(255,255,255,.55), rgba(255,255,255,.2));
+  backdrop-filter: blur(18px) saturate(160%); -webkit-backdrop-filter: blur(18px) saturate(160%); border-bottom: 1px solid rgba(255,255,255,.7); }
+header.top .wrap { display: flex; align-items: center; gap: 24px; height: 68px; }
+.brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 21px; letter-spacing: -.02em; color: var(--text); }
+.brand:hover { text-decoration: none; }
+.alogo { position: relative; display: inline-block; width: 40px; aspect-ratio: 252 / 181; filter: drop-shadow(0 6px 10px rgba(61,107,255,.35)); }
+.alogo img { display: block; width: 100%; height: 100%; }
+.alogo svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.alogo svg path { fill: none; stroke: #eaf8ff; stroke-width: 8; stroke-linecap: round; }
+.ae-look { filter: drop-shadow(0 0 3px #7fdcff) drop-shadow(0 0 6px #3d9bff); }
+.ae-blink { transform-box: fill-box; transform-origin: center; transition: transform .07s ease-in; }
+.alogo.blink .ae-blink { transform: scaleY(.12); }
+nav.links { display: flex; gap: 22px; margin-left: auto; align-items: center; }
+nav.links a { color: var(--muted); font-weight: 600; font-size: 14.5px; }
+nav.links a:hover { color: var(--text); text-decoration: none; }
+.gh { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: 999px; background: #fff; color: var(--text) !important;
+  box-shadow: 0 10px 24px -12px rgba(40,60,140,.4); border: 1px solid rgba(255,255,255,.9); }
+.gh svg { width: 18px; height: 18px; fill: currentColor; }
+
+/* hero */
+.hero { display: grid; grid-template-columns: 1.05fr .95fr; gap: 48px; align-items: center; padding: 72px 0 56px; }
+.eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: var(--accent-2); background: rgba(61,107,255,.1);
+  border: 1px solid rgba(61,107,255,.18); padding: 6px 12px; border-radius: 999px; }
+.eyebrow i { width: 7px; height: 7px; border-radius: 50%; background: var(--pass); box-shadow: 0 0 0 3px rgba(21,160,106,.18); }
+h1 { font-size: clamp(38px, 5.4vw, 62px); line-height: 1.04; letter-spacing: -.035em; margin: 18px 0 18px; font-weight: 800; }
+h1 em { font-style: normal; }
+h1 em .w { background: linear-gradient(90deg, #3360f5, #7b5cff); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: .06em; }
+.lede { font-size: 18px; color: var(--muted); max-width: 34em; margin: 0 0 28px; }
+.install { display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 20px; max-width: 520px; }
+.install code { flex: 1; min-width: 0; font: 500 15.5px var(--mono); white-space: nowrap; overflow-x: auto; scrollbar-width: none; }
+.install code::before { content: "$ "; color: var(--faint); }
+.copy { flex: none; height: 44px; padding: 0 18px; border: 0; border-radius: 16px; font: 700 14px var(--sans); color: #fff; cursor: pointer;
+  background: linear-gradient(180deg, #5b86ff, #3360f5); box-shadow: 0 12px 22px -10px rgba(51,96,245,.7), 0 1px 0 rgba(255,255,255,.4) inset; }
+.copy:hover { filter: brightness(1.06); }
+.alt { font-size: 13.5px; color: var(--faint); margin: 12px 0 0 4px; }
+.alt code { font-family: var(--mono); font-size: 12.5px; color: var(--muted); background: rgba(255,255,255,.6); padding: 2px 6px; border-radius: 6px; word-break: break-all; }
+.cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 22px; border-radius: 999px; font-weight: 700; font-size: 15px; }
+.btn:hover { text-decoration: none; }
+.btn.primary { color: #fff; background: linear-gradient(180deg, #5b86ff, #3360f5); box-shadow: 0 16px 30px -12px rgba(51,96,245,.7); }
+.btn.ghost { color: var(--text); background: rgba(255,255,255,.6); border: 1px solid rgba(255,255,255,.9); }
+.shot { padding: 10px; transform: perspective(1400px) rotateY(-7deg) rotateX(3deg); transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.shot:hover { transform: perspective(1400px) rotateY(-2deg) rotateX(1deg); }
+.shot img { display: block; width: 100%; height: auto; border-radius: 18px; }
+
+/* sections */
+section { padding: 56px 0; }
+h2 { font-size: clamp(28px, 3.4vw, 40px); letter-spacing: -.03em; line-height: 1.1; margin: 0 0 10px; font-weight: 800; }
+.sub { color: var(--muted); margin: 0 0 32px; font-size: 17px; }
+.flow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.agent { padding: 22px; display: grid; grid-template-columns: 64px 1fr; gap: 6px 16px; align-items: start; transition: transform .35s cubic-bezier(.2,.7,.2,1); }
+.agent:hover { transform: translateY(-4px); }
+.agent img { grid-row: span 3; width: 64px; height: 64px; image-rendering: pixelated; border-radius: 16px; background: rgba(255,255,255,.7); padding: 6px; }
+.agent .cube { grid-row: span 3; width: 64px; height: 64px; border-radius: 16px; display: grid; place-items: center; background: linear-gradient(145deg, #f1ecff, #e4dcff); border: 1px solid rgba(123,92,255,.18); }
+.agent .cube svg { width: 34px; height: 34px; }
+.agent .n { font: 600 12px var(--mono); color: var(--faint); }
+.agent h3 { margin: 0; font-size: 18px; letter-spacing: -.01em; }
+.agent p { margin: 2px 0 0; color: var(--muted); font-size: 14.5px; line-height: 1.5; }
+.agent code { font: 500 12.5px var(--mono); color: var(--accent-2); }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; counter-reset: s; }
+.step { padding: 24px; }
+.step b { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 12px; color: #fff; font-size: 15px; margin-bottom: 14px;
+  background: linear-gradient(180deg, #8a6bff, #6a4cf0); box-shadow: 0 10px 18px -8px rgba(123,92,255,.7); }
+.step h3 { margin: 0 0 6px; font-size: 18px; }
+.step p { margin: 0 0 12px; color: var(--muted); font-size: 14.5px; }
+.step pre { margin: 0; background: var(--code); border: 1px solid var(--code-line); border-radius: 14px; padding: 12px 14px; font: 500 13px/1.6 var(--mono); overflow-x: auto; }
+.rules { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.rule { padding: 20px; }
+.rule svg { width: 28px; height: 28px; fill: none; stroke: var(--accent); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.rule h3 { margin: 10px 0 4px; font-size: 16px; }
+.rule p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
+.policy { margin-top: 18px; padding: 8px; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14.5px; min-width: 560px; }
+th, td { text-align: left; padding: 12px 16px; }
+th { font-size: 12.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--faint); font-weight: 700; }
+tr + tr td { border-top: 1px solid rgba(26,31,54,.07); }
+td code { font: 500 13px var(--mono); padding: 2px 8px; border-radius: 8px; background: rgba(61,107,255,.1); color: var(--accent-2); }
+.demo { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center; padding: 36px; }
+.demo h2 { margin-bottom: 6px; }
+.demo p { margin: 0; color: var(--muted); }
+footer { padding: 36px 0 48px; color: var(--faint); font-size: 14px; }
+footer .wrap { display: flex; gap: 16px; flex-wrap: wrap; justify-content: space-between; }
+
+@media (max-width: 960px) {
+  .hero { grid-template-columns: 1fr; padding-top: 44px; }
+  .shot { transform: none; } .shot:hover { transform: none; }
+  .flow, .steps { grid-template-columns: 1fr 1fr; }
+  .rules { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  .wrap { padding: 0 16px; }
+  nav.links a:not(.gh) { display: none; }
+  .flow, .steps, .rules { grid-template-columns: 1fr; }
+  .install { padding-left: 14px; } .install code { font-size: 13.5px; }
+  .demo { grid-template-columns: 1fr; padding: 24px; }
+  section { padding: 40px 0; }
+}
+
+/* ---------- motion ---------- */
+body::before { animation: drift 30s ease-in-out infinite alternate; }
+@keyframes drift { 0% { transform: translate3d(0,0,0) scale(1); } 50% { transform: translate3d(2.5%,-1.5%,0) scale(1.04); } 100% { transform: translate3d(-1.5%,2.5%,0) scale(1.02); } }
+
+/* the 3D robot */
+.robot-stage { position: relative; aspect-ratio: 1 / 1; width: 100%; max-width: 560px; margin-left: auto; }
+.robot-stage canvas { position: absolute; inset: 0; z-index: 1; }
+.robot-stage .float-chip, .robot-stage .bubble { z-index: 2; }
+.robot-stage::before { content: ""; position: absolute; inset: 14% 10% 6%; border-radius: 50%; background: radial-gradient(closest-side, rgba(92,134,255,.28), transparent 72%); filter: blur(20px); }
+.robot-fallback { position: absolute; inset: 0; display: grid; place-items: center; }
+.robot-fallback img { width: 46%; filter: drop-shadow(0 30px 40px rgba(61,107,255,.35)); animation: bob 3.6s ease-in-out infinite; }
+.robot-stage.ready .robot-fallback { opacity: 0; transition: opacity .6s; pointer-events: none; }
+@keyframes bob { 50% { transform: translateY(-12px); } }
+.bubble { position: absolute; top: 9%; right: 4%; padding: 10px 16px; border-radius: 18px 18px 18px 6px; font-weight: 700; font-size: 15px; color: var(--text);
+  background: rgba(255,255,255,.92); border: 1px solid #fff; box-shadow: 0 18px 34px -16px rgba(40,60,140,.45);
+  opacity: 0; transform: translateY(10px) scale(.86); transform-origin: 0 100%; transition: opacity .35s cubic-bezier(.2,.8,.2,1), transform .5s cubic-bezier(.34,1.56,.64,1); pointer-events: none; }
+.bubble.on { opacity: 1; transform: none; }
+.float-chip { position: absolute; display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 14px; font: 600 12.5px var(--mono); color: var(--text);
+  background: rgba(255,255,255,.86); border: 1px solid rgba(255,255,255,.95); will-change: transform;
+  box-shadow: 0 16px 30px -18px rgba(40,60,140,.55); animation: floaty 6s ease-in-out infinite; animation-delay: var(--d, 0s); pointer-events: none; }
+.float-chip i { width: 8px; height: 8px; border-radius: 50%; background: var(--c, var(--pass)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c, #15a06a) 22%, transparent); }
+@keyframes floaty { 0%, 100% { transform: translate3d(0,0,0) rotate(-1deg); } 50% { transform: translate3d(0,-12px,0) rotate(1deg); } }
+.hint { position: absolute; bottom: 3%; left: 50%; transform: translateX(-50%); font-size: 12.5px; color: var(--faint); font-weight: 600; letter-spacing: .02em; }
+
+/* headline words ease in one after another */
+.words .w { display: inline-block; opacity: 0; transform: translate3d(0,.45em,0) rotate(2deg);
+  animation: wordin 1s cubic-bezier(.16,1,.3,1) forwards; animation-delay: calc(var(--i) * 70ms + 120ms); }
+@keyframes wordin { to { opacity: 1; transform: none; } }
+.lede, .install, .help-link, .cta { animation: fadeup .9s cubic-bezier(.2,.8,.2,1) both; }
+.lede { animation-delay: .55s; } .install { animation-delay: .7s; } .help-link { animation-delay: .8s; } .cta { animation-delay: .85s; }
+@keyframes fadeup { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+.install code .caret { display: inline-block; width: .55em; height: 1.15em; vertical-align: -.2em; margin-left: 1px; background: var(--accent); border-radius: 2px; animation: caret 1s steps(1) infinite; }
+@keyframes caret { 50% { opacity: 0; } }
+.copy { position: relative; overflow: visible; transition: transform .25s cubic-bezier(.34,1.56,.64,1), filter .2s; }
+.copy:hover { transform: translateY(-2px); } .copy:active { transform: scale(.96); }
+.copy .burst { position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; border-radius: 50%; background: var(--c); pointer-events: none;
+  animation: burst .7s cubic-bezier(.2,.8,.2,1) forwards; }
+@keyframes burst { from { transform: translate(-50%,-50%); opacity: 1; } to { transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) scale(.4); opacity: 0; } }
+.btn { transition: transform .3s cubic-bezier(.34,1.56,.64,1), box-shadow .3s; }
+.btn:hover { transform: translateY(-3px); }
+.btn.primary:hover { box-shadow: 0 22px 36px -14px rgba(51,96,245,.8); }
+
+/* scroll reveals */
+.reveal { opacity: 0; transform: translate3d(0,24px,0); transition: opacity .9s cubic-bezier(.16,1,.3,1), transform 1.1s cubic-bezier(.16,1,.3,1);
+  transition-delay: calc(var(--i, 0) * 80ms); }
+.reveal.in { opacity: 1; transform: none; }
+/* the cast: one robot at a time; click it to open its card, Enter (or Next) brings the next robot in */
+.cast-mode .flow { display: none; }
+#agents { overflow-x: clip; }
+.troupe { display: grid; grid-template-columns: minmax(260px, 360px) 1fr; align-items: center; gap: 28px; margin-top: 8px; }
+.bot-stage { position: relative; height: 340px; outline: none; }
+.bot-stage::after { content: ""; position: absolute; left: 50%; bottom: 18px; width: 170px; height: 18px; margin-left: -85px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(40,60,140,.22), transparent); }
+.bot { position: absolute; inset: 0; display: grid; place-items: center; padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  opacity: 0; transform: translate3d(70%,0,0) rotate(10deg) scale(.8); pointer-events: none;
+  transition: transform .8s cubic-bezier(.34,1.32,.64,1), opacity .45s ease; will-change: transform, opacity; }
+.bot.cur { opacity: 1; transform: none; pointer-events: auto; transition-delay: .14s; }
+.bot.out { opacity: 0; transform: translate3d(-70%,0,0) rotate(-10deg) scale(.8); transition: transform .6s cubic-bezier(.5,0,.75,0), opacity .4s ease; }
+.bot.back { transform: translate3d(-70%,0,0) rotate(-10deg) scale(.8); }
+.bot.out.back { transform: translate3d(70%,0,0) rotate(10deg) scale(.8); }
+.bot svg { width: 270px; height: 300px; overflow: visible; }
+.bot:focus-visible { outline: 3px solid rgba(61,107,255,.45); outline-offset: -6px; border-radius: 28px; }
+.bot .bob { animation: bbob 3.2s ease-in-out infinite; transform-box: view-box; }
+@keyframes bbob { 50% { transform: translate3d(0,-9px,0); } }
+.bot .eye { transform-box: fill-box; transform-origin: center; animation: bblink 4.6s infinite; }
+.bot:nth-child(2n) .eye { animation-delay: -1.7s; } .bot:nth-child(3n) .eye { animation-delay: -3.1s; }
+@keyframes bblink { 0%, 93%, 100% { transform: none; } 96% { transform: scaleY(.1); } }
+.bot .glow { animation: bglow 2.2s ease-in-out infinite; }
+@keyframes bglow { 50% { opacity: .55; } }
+.bot .arm { transform-box: fill-box; transform-origin: 50% 8%; }
+.bot.cur.hi .arm.wave { animation: bwave 1.1s ease-in-out .5s 2; }
+@keyframes bwave { 25% { transform: rotate(-38deg); } 75% { transform: rotate(-14deg); } }
+.bot:hover .bob, .bot.cur.hi .bob { animation-duration: 1.6s; }
+.bot .spin { transform-box: fill-box; transform-origin: center; animation: bspin 6s linear infinite; }
+@keyframes bspin { to { transform: rotate(360deg); } }
+.bot .rock { transform-box: fill-box; transform-origin: 50% 0; animation: brock 2.4s ease-in-out infinite; }
+@keyframes brock { 0%, 100% { transform: rotate(-10deg); } 50% { transform: rotate(10deg); } }
+.bot .bub { animation: bbub 2.4s ease-in infinite; opacity: 0; }
+.bot .bub:nth-of-type(2) { animation-delay: .8s; } .bot .bub:nth-of-type(3) { animation-delay: 1.6s; }
+@keyframes bbub { 0% { transform: translate3d(0,0,0); opacity: 0; } 20% { opacity: .9; } 100% { transform: translate3d(0,-34px,0); opacity: 0; } }
+.bot .flame { transform-box: fill-box; transform-origin: 50% 0; animation: bflame .35s ease-in-out infinite alternate; }
+@keyframes bflame { to { transform: scaleY(.7); opacity: .8; } }
+.bot .tap { transform-box: fill-box; transform-origin: 20% 90%; animation: btap 1.4s ease-in-out infinite; }
+@keyframes btap { 0%, 60%, 100% { transform: none; } 30% { transform: rotate(-24deg); } }
+.bot .look { animation: blook 5s ease-in-out infinite; }
+@keyframes blook { 0%, 30%, 100% { transform: none; } 40%, 60% { transform: translate3d(4px,0,0); } 70%, 90% { transform: translate3d(-4px,0,0); } }
+.bot-tip { position: absolute; left: 50%; top: -26px; transform: translate3d(-50%,0,0); white-space: nowrap; font-size: 13.5px; font-weight: 700; color: var(--accent-2);
+  background: #fff; padding: 7px 13px; border-radius: 14px; box-shadow: 0 10px 24px -12px rgba(40,60,140,.4); pointer-events: none; transition: opacity .35s, transform .35s; z-index: 2; }
+.bot-tip::after { content: ""; position: absolute; left: 50%; bottom: -5px; width: 10px; height: 10px; margin-left: -5px; background: #fff; transform: rotate(45deg); border-radius: 2px; }
+.bot-stage.has3d .bot svg { visibility: hidden; } .bot-stage.has3d::after { display: none; }
+.bot-stage canvas { z-index: 0; } .bot { z-index: 1; }
+.bot-tip.off { opacity: 0; transform: translate3d(-50%,6px,0); }
+
+.bot-panel { position: relative; min-height: 270px; display: grid; align-content: center; }
+.bot-card { padding: 28px 30px; display: grid; gap: 8px; transition: opacity .3s ease, transform .5s cubic-bezier(.2,.8,.2,1); }
+.bot-card.hide { opacity: 0; transform: translate3d(0,12px,0); pointer-events: none; }
+.bot-card .n { font: 600 12.5px var(--mono); color: var(--faint); }
+.bot-card h3 { margin: 0; font-size: 26px; letter-spacing: -.02em; }
+.bot-card p { margin: 0; color: var(--muted); font-size: 16.5px; line-height: 1.55; max-width: 58ch; }
+.bot-card code { font: 500 14px var(--mono); color: var(--accent-2); }
+.bot-card .ch { opacity: 0; transition: opacity .14s linear; transition-delay: var(--d); }
+.bot-card.typed .ch { opacity: 1; }
+.bot-wait { pointer-events: none; position: absolute; inset: 0 0 62px 0; display: grid; place-items: center; text-align: center; padding: 0 12px; color: var(--muted); font-size: 16px; transition: opacity .3s; }
+.bot-wait.off { opacity: 0; pointer-events: none; }
+.bot-nav { display: flex; align-items: center; gap: 14px; margin-top: 18px; flex-wrap: wrap; }
+.dots { display: flex; gap: 8px; }
+.dots button { width: 10px; height: 10px; padding: 0; border: 0; border-radius: 6px; background: rgba(40,60,140,.18); cursor: pointer; transition: width .45s cubic-bezier(.2,.8,.2,1), background .3s; }
+.dots button.on { width: 28px; background: var(--c); }
+.bot-next { margin-left: auto; display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 8px 0 18px; border: 0; border-radius: 15px; cursor: pointer;
+  font: 700 14px var(--sans); color: #fff; background: linear-gradient(135deg, #5b86ff, #7a5cff); box-shadow: 0 12px 24px -12px rgba(91,90,255,.7);
+  transition: transform .25s cubic-bezier(.34,1.56,.64,1); }
+.bot-next:hover { transform: translateY(-2px); } .bot-next:active { transform: scale(.96); }
+.troupe .bot-next kbd { color: #fff; box-shadow: none; font: 700 11.5px var(--mono); padding: 5px 8px; border-radius: 9px; background: rgba(255,255,255,.22); }
+.troupe kbd { font: 700 12px var(--mono); padding: 3px 8px; border-radius: 7px; background: rgba(255,255,255,.85); box-shadow: 0 1px 0 rgba(20,28,60,.15); }
+.node.lit b { box-shadow: 0 0 0 4px #fff, 0 0 0 7px var(--c), 0 12px 22px -10px var(--c); }
+.node b { transition: box-shadow .4s; }
+@media (max-width: 760px) {
+  .troupe { grid-template-columns: 1fr; gap: 6px; }
+  .bot-stage { height: 280px; } .bot svg { width: 220px; height: 250px; }
+  .bot-panel { min-height: 250px; align-content: start; }
+  .bot-card { padding: 22px; } .bot-card h3 { font-size: 22px; } .bot-card p { font-size: 15.5px; }
+  .bot-next kbd { display: none; } .bot-next { padding: 0 18px; }
+}
+@media (prefers-reduced-motion: reduce) { .bot, .bot.cur, .bot.out { transition: opacity .2s; transform: none; } .bot * { animation: none !important; } }
+.reveal.in.tilting { transition: box-shadow .3s; }
+
+/* the hand-off pipeline: six nodes on a line, a pulse runs along it */
+.pipe { position: relative; display: grid; grid-template-columns: repeat(6, 1fr); margin: 4px 0 28px; padding: 18px 8px; }
+.pipe::before { content: ""; position: absolute; left: 8.3%; right: 8.3%; top: 50%; height: 3px; margin-top: -1.5px; border-radius: 3px; background: rgba(61,107,255,.16); }
+.pipe .runner { position: absolute; left: 8.3%; right: 8.3%; top: 50%; height: 3px; margin-top: -1.5px; overflow: hidden; border-radius: 3px; }
+.pipe .runner::after { content: ""; position: absolute; top: 0; left: 0; width: 30%; height: 100%; background: linear-gradient(90deg, transparent, #5b86ff, #a07cff, transparent);
+  transform: translate3d(-100%,0,0); will-change: transform; animation: run 3.6s cubic-bezier(.45,0,.55,1) infinite; }
+@keyframes run { to { transform: translate3d(334%,0,0); } }
+.node { position: relative; display: grid; justify-items: center; gap: 8px; font: 600 12px var(--mono); color: var(--muted); }
+.node b { width: 46px; height: 46px; border-radius: 15px; display: grid; place-items: center; font: 800 14px var(--sans); color: #fff;
+  background: linear-gradient(160deg, var(--c), color-mix(in srgb, var(--c) 70%, #1a1f36)); box-shadow: 0 12px 22px -10px var(--c), 0 1px 0 rgba(255,255,255,.5) inset; }
+
+
+/* install help: closed until someone needs it */
+.help-link { display: inline-block; margin: 12px 0 0 4px; font-size: 13.5px; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(61,107,255,.35); }
+.help-link:hover { color: var(--accent-2); }
+.help { scroll-margin-top: 90px; margin-top: 22px; padding: 0; overflow: hidden; }
+.help summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 12px; padding: 18px 22px; font-weight: 700; font-size: 16px; }
+.help summary::-webkit-details-marker { display: none; }
+.help summary .q { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 9px; color: #fff; font-size: 14px; background: linear-gradient(160deg, #5b86ff, #7a5cff); }
+.help summary .chev { margin-left: auto; transition: transform .3s cubic-bezier(.2,.8,.2,1); color: var(--muted); }
+.help[open] summary .chev { transform: rotate(180deg); }
+.help .fixes { display: grid; gap: 10px; padding: 0 22px 22px; }
+.fix { display: grid; gap: 6px; padding: 14px 16px; border-radius: 14px; background: rgba(255,255,255,.55); }
+.fix h4 { margin: 0; font-size: 14.5px; }
+.fix p { margin: 0; color: var(--muted); font-size: 14px; }
+.fix .line { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.fix .line code { flex: 1; min-width: 0; font: 12.5px var(--mono); padding: 8px 10px; border-radius: 9px; background: rgba(20,28,60,.06); overflow-x: auto; white-space: nowrap; }
+.mini-copy { flex: none; height: 32px; padding: 0 12px; border: 0; border-radius: 9px; font: 700 12.5px var(--sans); color: var(--accent-2); background: rgba(61,107,255,.12); cursor: pointer; }
+.mini-copy:hover { background: rgba(61,107,255,.2); }
+
+/* pointer tilt on cards */
+.tilt { transform-style: preserve-3d; will-change: transform; transition: transform .5s cubic-bezier(.2,.8,.2,1), box-shadow .5s; }
+.tilt.tilting { transition: box-shadow .3s; box-shadow: 0 1px 0 #fff inset, 0 40px 70px -18px rgba(40,60,140,.34); }
+.agent:hover img, .agent:hover .cube { transform: translateY(-3px) rotate(-4deg) scale(1.06); }
+.agent img, .agent .cube { transition: transform .45s cubic-bezier(.34,1.56,.64,1); }
+.agent .cube svg { animation: tumble 7s ease-in-out infinite; }
+@keyframes tumble { 50% { transform: rotate(180deg) scale(.9); } }
+.step b { transition: transform .5s cubic-bezier(.34,1.56,.64,1); }
+.step.in b { animation: pop .7s cubic-bezier(.34,1.56,.64,1) both; animation-delay: calc(var(--i, 0) * 120ms + .2s); }
+@keyframes pop { from { transform: scale(.3) rotate(-25deg); } to { transform: none; } }
+.rule svg { transition: transform .5s cubic-bezier(.34,1.56,.64,1); } .rule:hover svg { transform: scale(1.18) rotate(-8deg); }
+tbody tr { transition: background .25s; } tbody tr:hover { background: rgba(61,107,255,.05); }
+
+/* demo card: the office picture and a score ring that counts up */
+.demo { grid-template-columns: 1.1fr .9fr; }
+.demo .pic { display: block; border-radius: 18px; overflow: hidden; box-shadow: 0 30px 60px -24px rgba(40,60,140,.45); }
+.demo .pic img { display: block; width: 100%; height: auto; transition: transform 1.2s cubic-bezier(.2,.8,.2,1); }
+.demo .pic:hover img { transform: scale(1.04); }
+.score { display: flex; align-items: center; gap: 18px; margin: 18px 0 22px; }
+.ring { width: 92px; height: 92px; flex: none; }
+.ring circle { fill: none; stroke-width: 9; }
+.ring .bg { stroke: rgba(61,107,255,.13); }
+.ring .fg { stroke: url(#rg); stroke-linecap: round; stroke-dasharray: 251.3; stroke-dashoffset: 251.3; transform: rotate(-90deg); transform-origin: 50% 50%; transition: stroke-dashoffset 1.8s cubic-bezier(.2,.8,.2,1); }
+.ring text { font: 800 24px var(--sans); fill: var(--text); }
+.score small { display: block; color: var(--faint); font-size: 13px; }
+.score strong { font-size: 17px; }
+@media (max-width: 960px) { .robot-stage { margin: 0 auto; max-width: 460px; } .demo { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .robot-stage .float-chip { font-size: 11px; padding: 6px 10px; } .robot-stage .float-chip.c1 { left: 0 !important; top: 3% !important; } .robot-stage .float-chip.c2 { right: 0 !important; top: auto !important; bottom: 17%; } .bubble { top: 2%; font-size: 14px; } .bubble.on ~ .float-chip.c1 { opacity: 0; transition: opacity .3s; } .pipe { grid-template-columns: repeat(3, 1fr); row-gap: 18px; } .pipe::before, .pipe .runner { display: none; } .float-chip.c3 { display: none; } }
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } .words .w { opacity: 1; transform: none; filter: none; } .bubble { transition: none; } }
+
+/* ---------- landing rewrite ---------- */
+.btn.sm { height: 40px; padding: 0 16px; font-size: 14px; color: #fff !important; }
+nav.links { gap: 20px; }
+nav.links a:not(.btn) { font-size: 14px; }
+.btn { border: 0; cursor: pointer; font-family: var(--sans); }
+.btn svg { width: 18px; height: 18px; fill: currentColor; }
+.eyebrow { letter-spacing: .06em; font-size: 12px; }
+h1 { font-size: clamp(34px, 4.1vw, 50px); margin: 16px 0 16px; }
+.lede { font-size: 17.5px; margin: 0 0 12px; }
+.value { margin: 0 0 22px; font-size: 16.5px; color: var(--text); }
+.cta.tight { margin-top: 0; } .cta.center { justify-content: center; }
+.trust { list-style: none; padding: 0; margin: 24px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 18px; font-size: 14px; color: var(--muted); font-weight: 600; }
+.trust li, .points li { display: flex; align-items: center; gap: 8px; }
+.trust svg, .points svg { flex: none; width: 18px; height: 18px; padding: 3px; border-radius: 50%; background: rgba(21,160,106,.14); fill: none; stroke: var(--pass); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.install:target, .install.flash { animation: flash 1.4s ease; }
+@keyframes flash { 30% { box-shadow: 0 0 0 4px rgba(61,107,255,.35), var(--shadow); } }
+section[id], .install { scroll-margin-top: 90px; }
+
+/* proof strip right under the hero */
+.proof { display: grid; grid-template-columns: 1.5fr 1fr; gap: 24px; align-items: center; padding: 12px; color: var(--text); margin-bottom: 8px; }
+.proof:hover { text-decoration: none; }
+.proof-pic { display: block; border-radius: 18px; overflow: hidden; }
+.proof-pic img { display: block; width: 100%; height: auto; transition: transform 1.2s cubic-bezier(.2,.8,.2,1); }
+.proof:hover .proof-pic img { transform: scale(1.03); }
+.proof-stats { display: grid; gap: 14px; padding: 12px 12px 12px 4px; }
+.ps-tag { font: 600 12px var(--mono); color: var(--faint); text-transform: uppercase; letter-spacing: .08em; }
+.stat { display: grid; color: var(--muted); font-size: 14.5px; font-weight: 600; }
+.stat b { font-size: 34px; line-height: 1.05; letter-spacing: -.03em; color: var(--text); }
+.stat small { font-size: 16px; color: var(--faint); }
+.ps-link { font-weight: 700; color: var(--accent-2); }
+
+/* context: a list plus a small animated picture of context turning into a plan */
+.ctx { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+.ctx-list { list-style: none; padding: 0; margin: 0 0 22px; display: grid; gap: 10px; }
+.ctx-list li { display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 15.5px; }
+.ico { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 13px; background: linear-gradient(145deg, rgba(91,134,255,.16), rgba(123,92,255,.14)); }
+.ico svg, .rule svg { width: 22px; height: 22px; fill: none; stroke: var(--accent); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.closer { font-weight: 700; font-size: 17px; margin: 0; }
+.ctx-visual { display: grid; grid-template-columns: 1fr 64px 1.1fr; align-items: center; gap: 0; padding: 26px 22px; }
+.cv-in { display: grid; gap: 10px; }
+.cv-chip { display: flex; align-items: center; gap: 8px; padding: 9px 12px; border-radius: 13px; font: 600 12.5px var(--mono); background: rgba(255,255,255,.8);
+  box-shadow: 0 10px 20px -14px rgba(40,60,140,.5); animation: chip 6s ease-in-out infinite; animation-delay: calc(var(--i) * .5s); }
+.cv-chip svg { width: 16px; height: 16px; fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+@keyframes chip { 0%, 30%, 100% { transform: none; } 12% { transform: translate3d(6px,0,0); box-shadow: 0 0 0 2px rgba(61,107,255,.3), 0 14px 24px -14px rgba(40,60,140,.6); } }
+.cv-wire { position: relative; height: 3px; margin: 0 6px; border-radius: 3px; background: rgba(61,107,255,.16); overflow: hidden; }
+.cv-wire i { position: absolute; top: 0; left: 0; width: 12px; height: 3px; border-radius: 3px; background: linear-gradient(90deg, #5b86ff, #a07cff); animation: wire 2s linear infinite; }
+.cv-wire i:nth-child(2) { animation-delay: .66s; } .cv-wire i:nth-child(3) { animation-delay: 1.33s; }
+@keyframes wire { from { transform: translate3d(-12px,0,0); } to { transform: translate3d(64px,0,0); } }
+.cv-plan { display: grid; gap: 8px; padding: 16px; border-radius: 18px; background: rgba(255,255,255,.85); box-shadow: 0 18px 34px -20px rgba(40,60,140,.55); }
+.cv-head { display: flex; align-items: center; gap: 8px; font: 700 12.5px var(--mono); color: var(--muted); margin-bottom: 4px; }
+.cv-head img { width: 26px; height: 26px; image-rendering: pixelated; }
+.cv-row { display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 600; }
+.cv-row b { flex: none; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 6px; background: rgba(61,107,255,.12); }
+.cv-row svg { width: 12px; height: 12px; fill: none; stroke: #fff; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
+.cv-row b { animation: tickbox 7s ease infinite; animation-delay: calc(var(--i) * .6s + 1s); }
+.cv-row svg { animation: tick 7s ease infinite; animation-delay: calc(var(--i) * .6s + 1s); }
+@keyframes tickbox { 0% { background: rgba(61,107,255,.12); } 6%, 86% { background: var(--pass); } 96%, 100% { background: rgba(61,107,255,.12); } }
+@keyframes tick { 0% { opacity: 0; transform: scale(.4); } 6%, 86% { opacity: 1; transform: none; } 96%, 100% { opacity: 0; } }
+
+/* card grids */
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.grid-uses { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
+.ocard { padding: 22px; display: grid; gap: 8px; align-content: start; }
+.ocard .ico { margin-bottom: 6px; }
+.ocard h3, .pol h3 { margin: 0; font-size: 18px; letter-spacing: -.01em; }
+.ocard p, .pol p { margin: 0; color: var(--muted); font-size: 14.5px; line-height: 1.55; }
+.again { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 26px; color: var(--muted); font-size: 14px; font-weight: 600; }
+.pol { padding: 24px; display: grid; gap: 8px; align-content: start; border-top: 4px solid var(--c); }
+.pill { justify-self: start; font: 700 12px var(--mono); padding: 4px 10px; border-radius: 999px; color: var(--c); background: color-mix(in srgb, var(--c) 13%, transparent); }
+.rules.five { grid-template-columns: repeat(6, 1fr); }
+.rules.five > * { grid-column: span 2; } .rules.five > :nth-child(n+4) { grid-column: span 3; }
+.rule code, .ocard code { font: 500 12.5px var(--mono); }
+.points { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; font-size: 14.5px; font-weight: 600; }
+.demo .score { align-items: center; }
+
+/* final call to action */
+.final { padding: 48px 32px; text-align: center; display: grid; justify-items: center; gap: 6px;
+  background: linear-gradient(145deg, rgba(255,255,255,.78), rgba(232,236,255,.6)); }
+.final p { color: var(--muted); max-width: 40em; margin: 0 0 18px; font-size: 17px; }
+.final { grid-template-columns: minmax(0, 1fr); } .final > * { min-width: 0; max-width: 100%; }
+.final .install { width: 100%; max-width: 520px; justify-self: center; }
+
+/* FAQ */
+.faq { display: grid; gap: 12px; max-width: 860px; }
+.faq details { padding: 0; border-radius: 20px; }
+.faq summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 14px; padding: 18px 22px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary h3 { margin: 0; font-size: 17px; }
+.faq summary .chev { margin-left: auto; flex: none; color: var(--muted); transition: transform .3s cubic-bezier(.2,.8,.2,1); }
+.faq details[open] .chev { transform: rotate(180deg); }
+.faq details p { margin: 0; padding: 0 22px 20px; color: var(--muted); }
+
+@media (max-width: 1080px) { nav.links a:not(.btn):not([href*="github"]) { display: none; } .rules.five { grid-template-columns: 1fr 1fr; } .rules.five > *, .rules.five > :nth-child(n+4) { grid-column: auto; } .rules.five > :last-child { grid-column: 1 / -1; } }
+@media (max-width: 960px) { .ctx, .proof { grid-template-columns: 1fr; } .grid3 { grid-template-columns: 1fr 1fr; } .proof-stats { grid-template-columns: repeat(3, 1fr); padding: 4px 8px 8px; } .ps-tag, .ps-link { grid-column: 1 / -1; } }
+@media (max-width: 640px) {
+  nav.links a:not(.btn) { display: none; } nav.links a.btn { display: inline-flex; }
+  .bot-card { min-height: 200px; } .bot-wait { inset: 0 0 auto 0; height: 200px; }
+  .trust { grid-template-columns: 1fr; }
+  .grid3, .rules.five { grid-template-columns: 1fr; } .rules.five > :last-child { grid-column: auto; }
+  .ctx-visual { grid-template-columns: 1fr; gap: 0; padding: 18px; }
+  .cv-in { grid-template-columns: 1fr 1fr; } .cv-chip { font-size: 11.5px; padding: 8px 10px; }
+  .cv-wire { height: 34px; width: 3px; margin: 8px auto; } .cv-wire i { width: 3px; height: 10px; animation-name: wirev; }
+  .stat b { font-size: 26px; }
+  .final { padding: 32px 18px; }
+  .faq summary { padding: 16px 18px; } .faq summary h3 { font-size: 16px; }
+}
+@keyframes wirev { from { transform: translate3d(0,-10px,0); } to { transform: translate3d(0,34px,0); } }
+</style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-
-<header class="nav" id="nav">
-  <a class="brand" href="#top" aria-label="Arsenal, back to the top">
-    <span class="alogo" aria-hidden="true"><img src="demo/icons/logo-a.png" alt=""><svg viewBox="0 0 252 181"><g class="ae-look"><g class="ae-blink"><path d="M83 149a18 18 0 0 1 36 0"/><path d="M140 149a18 18 0 0 1 36 0"/></g></g></svg></span>
-    <span class="brand-name">Arsenal</span><span class="brand-hi" aria-hidden="true">hi.</span>
-  </a>
-  <nav class="nav-mid" aria-label="Sections">
-    <a href="#agents" data-sec="agents">Agents</a><a href="#how" data-sec="how">How It Works</a><a href="#demo" data-sec="demo">Demo</a><a href="#safety" data-sec="safety">Safety</a>
-    <span class="nav-ind" aria-hidden="true"></span>
-  </nav>
-  <div class="nav-right">
-    <a class="ext" href="https://github.com/Dhaswin86/arsenal">GitHub</a>
-    <a class="btn btn-primary btn-sm" href="#how">Install</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Arsenal home"><span class="alogo" aria-hidden="true"><img src="demo/icons/logo-a.png" alt=""><svg viewBox="0 0 252 181"><g class="ae-look"><g class="ae-blink"><path d="M83 149a18 18 0 0 1 36 0"/><path d="M140 149a18 18 0 0 1 36 0"/></g></g></svg></span>Arsenal</a>
+    <nav class="links" aria-label="Page">
+      <a href="#how">How It Works</a><a href="#agents">AI Agents</a><a href="#use-cases">Use Cases</a><a href="#safety">Safety</a><a href="#demo">Demo</a><a href="https://github.com/Dhaswin86/arsenal">GitHub</a>
+      <a class="btn primary sm" href="#install">Install Arsenal</a>
+    </nav>
   </div>
 </header>
 
-<main id="main">
-
-<!-- 1 · HERO -->
-<section class="hero" id="top" aria-labelledby="h1">
-  <div class="scene hero-scene" id="heroScene" aria-hidden="true">
-    <div class="poster-core" aria-hidden="true"><i></i><i></i><i></i></div>
-  </div>
-  <p class="sr-only">Picture: the Arsenal robot stands on a round metal platform. Six small agent modules orbit it. A glowing blue task core floats in front of it.</p>
-  <div class="hero-in">
-    <p class="tag mono"><span class="led" aria-hidden="true"></span>AI TECH ASSISTANT · OPEN SOURCE</p>
-    <h1 id="h1" class="h1"><span class="mask"><span>Give it the task.</span></span> <span class="mask"><span>Arsenal handles the technical work.</span></span></h1>
-    <p class="hero-sub">Six AI agents. One reviewed result.</p>
-    <div class="hero-act">
-      <button class="btn btn-primary" type="button" data-copy="npx Dhaswin86/arsenal install" data-copy-label="Command copied"><span class="lab">Install Arsenal</span></button>
-      <a class="btn btn-ghost" href="#agents">Watch a Run</a>
-    </div>
-    <div class="cmd" role="group" aria-label="Install command">
-      <code>npx Dhaswin86/arsenal install</code>
-      <button class="copy" type="button" data-copy="npx Dhaswin86/arsenal install" aria-label="Copy the install command"><span class="lab">Copy</span></button>
-    </div>
-  </div>
-  <button class="core-hit" id="coreHit" type="button" aria-haspopup="dialog" aria-controls="composer"><span class="sr-only">Open the task composer (interactive demo)</span></button>
-  <p class="explore mono" aria-hidden="true"><span class="fine">MOVE TO EXPLORE · </span>CLICK THE CORE</p>
-</section>
-
-<dialog class="composer" id="composer" aria-labelledby="composer-h">
-  <form method="dialog" class="composer-in" id="composerForm">
-    <p class="mono demo-tag"><span class="led amber" aria-hidden="true"></span>INTERACTIVE DEMO</p>
-    <label id="composer-h" for="taskText" class="composer-h">What should Arsenal handle?</label>
-    <textarea id="taskText" rows="2" spellcheck="false">Build a REST API with authentication and tests</textarea>
-    <div class="chips" role="group" aria-label="Context you have">
-      <button type="button" class="chip" aria-pressed="true">Assignment</button><button type="button" class="chip" aria-pressed="false">Repository</button><button type="button" class="chip" aria-pressed="false">GitHub Issue</button><button type="button" class="chip" aria-pressed="false">Bug</button><button type="button" class="chip" aria-pressed="false">Feature</button><button type="button" class="chip" aria-pressed="false">Learn</button>
-    </div>
-    <div class="composer-act">
-      <button class="btn btn-primary" value="deploy" id="deployBtn">Deploy Agents</button>
-      <button class="btn btn-ghost" value="cancel" formnovalidate>Close</button>
-    </div>
-    <p class="fine">A simulation. For a real run, install Arsenal and type <code>/arsenal</code>.</p>
-  </form>
-</dialog>
-
-<!-- 2 · INTAKE -->
-<section class="intake" id="context" aria-labelledby="context-h">
-  <div class="sticky">
-    <div class="sec-head">
-      <p class="mono kicker">01 · INPUT</p>
-      <h2 id="context-h" class="h2">Drop in the context.</h2>
-      <p class="sec-sub">Brief. Repository. Issue. Requirements.</p>
-    </div>
-    <div class="chamber metal" id="chamber">
-      <ul class="frags" aria-label="Context fragments. Drag one into the core, or press it.">
-        <li><button class="frag" type="button" data-i="0" style="--d:0"><span class="fi">MD</span><span class="fn">brief.md</span><span class="fb" aria-hidden="true"></span></button></li>
-        <li><button class="frag" type="button" data-i="1" style="--d:1"><span class="fi">DIR</span><span class="fn">repository/</span><span class="fb" aria-hidden="true"></span></button></li>
-        <li><button class="frag" type="button" data-i="2" style="--d:2"><span class="fi">#</span><span class="fn">issue #42</span><span class="fb" aria-hidden="true"></span></button></li>
-        <li><button class="frag" type="button" data-i="3" style="--d:3"><span class="fi">TXT</span><span class="fn">requirements.txt</span><span class="fb" aria-hidden="true"></span></button></li>
-        <li><button class="frag" type="button" data-i="4" style="--d:4"><span class="fi">MD</span><span class="fn">acceptance-criteria.md</span><span class="fb" aria-hidden="true"></span></button></li>
+<main id="top" class="wrap">
+  <div class="hero">
+    <div>
+      <span class="eyebrow"><i></i>AI TECH ASSISTANT FOR DEVELOPMENT TASKS</span>
+      <h1 class="words" aria-label="Give Arsenal the context. Its AI agents handle the technical work."><span aria-hidden="true"><span class="w" style="--i:0">Give</span> <span class="w" style="--i:1">Arsenal</span> <span class="w" style="--i:2">the</span> <span class="w" style="--i:3">context.</span> <em><span class="w" style="--i:4">Its</span> <span class="w" style="--i:5">AI</span> <span class="w" style="--i:6">agents</span> <span class="w" style="--i:7">handle</span> <span class="w" style="--i:8">the</span> <span class="w" style="--i:9">technical</span> <span class="w" style="--i:10">work.</span></em></span></h1>
+      <p class="lede">Arsenal is an AI coding and automation assistant that turns your brief, repository, GitHub issue, or technical requirements into a structured workflow. Six specialized agents analyze, research, build, test, review, and explain the result.</p>
+      <p class="value"><strong>One task. Six AI agents. A tested and reviewed result.</strong></p>
+      <div class="install glass" id="install" role="group" aria-label="Install command">
+        <code id="cmd" aria-label="npx Dhaswin86/arsenal install">npx Dhaswin86/arsenal install</code>
+        <button class="copy" type="button" data-copy="npx Dhaswin86/arsenal install"><span class="lab">Copy</span></button>
+      </div>
+      <a class="help-link" href="#help">Install not working?</a>
+      <div class="cta">
+        <button class="btn primary" type="button" data-copy="npx Dhaswin86/arsenal install"><span class="lab">Install Arsenal</span></button>
+        <a class="btn ghost" href="demo/index.html">See a Complete Demo →</a>
+      </div>
+      <ul class="trust">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>Works inside your project</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>Respects the assignment’s AI rules</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>Tests before reporting completion</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>Never deploys or pushes code for you</li>
       </ul>
-      <div class="intake-core" id="intakeCore" aria-hidden="true">
-        <svg viewBox="0 0 200 200"><g class="rings"></g></svg>
-        <span class="ic-glow"></span>
+    </div>
+    <div class="robot-stage" id="robot">
+      <div class="robot-fallback" aria-hidden="true"><img src="demo/icons/logo-a.png" alt=""></div>
+      <div class="bubble" id="bubble" aria-live="polite">Hi, I'm Arsenal 👋</div>
+      <span class="float-chip c1" style="left:2%;top:22%;--d:0s"><i></i>brief.md · 9 checks</span>
+      <span class="float-chip c2" style="right:0;top:56%;--d:-2s;--c:#7b5cff"><i></i>tests 6/6 passed</span>
+      <span class="float-chip c3" style="left:6%;bottom:16%;--d:-4s;--c:#f0b25a"><i></i>review 91/100</span>
+      <span class="hint">drag to spin · click to say hi</span>
+    </div>
+  </div>
+
+  <a class="proof glass reveal" href="demo/index.html" aria-label="Open the demo viewer">
+    <span class="proof-pic"><img src="img/viewer.webp" alt="The Arsenal live viewer showing a finished demo run: the agent team, the progress and the playground." width="1600" height="1000" loading="lazy" decoding="async"></span>
+    <span class="proof-stats">
+      <span class="ps-tag">From a real demo run</span>
+      <span class="stat"><b>91<small>/100</small></b>evaluation score</span>
+      <span class="stat"><b>6<small>/6</small></b>tests passed</span>
+      <span class="stat"><b>✓</b>clean-copy verified</span>
+      <span class="ps-link">Open the live viewer →</span>
+    </span>
+  </a>
+
+  <section id="context" aria-labelledby="context-h">
+    <div class="ctx">
+      <div>
+        <h2 class="reveal" id="context-h">Give it the full context—not a perfect prompt</h2>
+        <p class="sub reveal">You do not need to break a technical task into dozens of instructions. Give Arsenal the information you already have, and its agents will organize the work.</p>
+        <ul class="ctx-list">
+          <li class="reveal" style="--i:0"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span>Paste a technical assignment or product brief</li><li class="reveal" style="--i:1"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>Point it to an existing project folder</li><li class="reveal" style="--i:2"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="1.8"/></svg></span>Provide a GitHub issue or feature request</li><li class="reveal" style="--i:3"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 7 2 2 3-3M4 15l2 2 3-3M13 8h7M13 16h7"/></svg></span>Include requirements, constraints, and acceptance criteria</li><li class="reveal" style="--i:4"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 9a4 4 0 0 1 8 0v5a4 4 0 0 1-8 0z"/><path d="M12 9v9M4 13h4M16 13h4M5 7l3 2M19 7l-3 2M5 19l3-2M19 19l-3-2"/></svg></span>Ask it to investigate a bug</li><li class="reveal" style="--i:5"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></span>Ask it to teach you a technical topic</li>
+        </ul>
+        <p class="closer reveal">Arsenal turns scattered technical context into a clear, traceable execution plan.</p>
       </div>
-      <div class="intake-status">
-        <p class="mono status" aria-live="polite"><span class="led" id="intakeLed" aria-hidden="true"></span><span id="intakeState">EMPTY</span></p>
-        <button class="mono sound" type="button" id="soundBtn" aria-pressed="false">SOUND OFF</button>
+      <div class="ctx-visual glass reveal" aria-hidden="true">
+        <div class="cv-in">
+          <span class="cv-chip" style="--i:0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>brief.md</span>
+          <span class="cv-chip" style="--i:1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>starter-project/</span>
+          <span class="cv-chip" style="--i:2"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="1.8"/></svg>issue #42</span>
+          <span class="cv-chip" style="--i:3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 7 2 2 3-3M4 15l2 2 3-3M13 8h7M13 16h7"/></svg>acceptance criteria</span>
+        </div>
+        <div class="cv-wire"><i></i><i></i><i></i></div>
+        <div class="cv-plan">
+          <span class="cv-head"><img src="demo/icons/analyst.svg" alt="">brief.md · plan</span>
+          <span class="cv-row" style="--i:0"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg></b>Objective and deliverables</span><span class="cv-row" style="--i:1"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg></b>Constraints and AI rule</span><span class="cv-row" style="--i:2"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg></b>Acceptance checks</span><span class="cv-row" style="--i:3"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg></b>Build plan</span><span class="cv-row" style="--i:4"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg></b>Tests to run</span>
+        </div>
       </div>
-      <p class="mono measure" aria-hidden="true">INTAKE CHAMBER · 5 SLOTS</p>
     </div>
-    <p class="lines">Give it what you have.<br><span>Arsenal structures the rest.</span></p>
-  </div>
-</section>
+  </section>
 
-<!-- 3 · ORCHESTRATION -->
-<section class="orch" id="agents" aria-labelledby="agents-h">
-  <div class="orch-stage">
-    <div class="scene orch-scene" id="orchScene" aria-hidden="true"></div>
-    <p class="sr-only">Picture: six mechanical stations stand in a ring. The task core travels from one to the next and gains a layer at each.</p>
-    <div class="orch-head">
-      <p class="mono kicker">02 · AGENTS</p>
-      <h2 id="agents-h" class="h2">One task.<br>Six specialists.</h2>
+  <section id="outcome" aria-labelledby="outcome-h">
+    <h2 class="reveal" id="outcome-h">From technical request to reviewed result</h2>
+    <p class="sub reveal">Arsenal coordinates the complete development workflow instead of giving you a single unverified code response.</p>
+    <div class="grid3">
+      <article class="ocard glass reveal tilt" style="--i:0"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg></span><h3>Plan the work</h3><p>Understands the objective, constraints, expected deliverables, and AI policy.</p></article><article class="ocard glass reveal tilt" style="--i:1"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg></span><h3>Find the right information</h3><p>Locates relevant project files, documentation, APIs, and technical references.</p></article><article class="ocard glass reveal tilt" style="--i:2"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></span><h3>Build the solution</h3><p>Implements the requested feature, fix, prototype, or assignment when the rules allow it.</p></article><article class="ocard glass reveal tilt" style="--i:3"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></span><h3>Run and test it</h3><p>Executes the project, runs tests, and checks the result against the requirements.</p></article><article class="ocard glass reveal tilt" style="--i:4"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 6v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span><h3>Review the output</h3><p>Looks for bugs, missing requirements, weak implementation choices, and security concerns.</p></article><article class="ocard glass reveal tilt" style="--i:5"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></span><h3>Explain everything</h3><p>Shows what changed, why it changed, what passed, and what still needs your attention.</p></article>
     </div>
-    <ol class="rail mono" aria-label="Where the task is">
-      <li data-k="0">ANALYST</li><li data-k="1">SOURCE FINDER</li><li data-k="2">RESEARCHER</li><li data-k="3">BUILDER</li><li data-k="4">EVALUATOR</li><li data-k="5">TUTOR</li>
-    </ol>
-    <div class="stations" id="stations">
+  </section>
 
-      <article class="station" id="st-0" data-k="0" aria-labelledby="st0h">
-        <p class="mono st-n">AGENT 01</p>
-        <h3 id="st0h" class="st-h">ANALYST</h3>
-        <p class="st-m">Turns context into a plan.</p>
-        <div class="w-plan" role="group" aria-label="The plan, in layers">
-          <button class="w-btn mono" type="button" aria-pressed="false" data-act="explode">EXPLODE THE PLAN</button>
-          <div class="plan-stack" aria-hidden="true"><span>requirements.md</span><span>plan.md</span><span>acceptance criteria</span></div>
-        </div>
-        <ul class="outs mono"><li>requirements.md</li><li>plan.md</li><li>acceptance criteria</li></ul>
-      </article>
-
-      <article class="station" id="st-1" data-k="1" aria-labelledby="st1h">
-        <p class="mono st-n">AGENT 02</p>
-        <h3 id="st1h" class="st-h">SOURCE FINDER</h3>
-        <p class="st-m">Locates what matters.</p>
-        <div class="w-const" role="group" aria-label="Sources. Pick one to see what it connects to.">
-          <svg viewBox="0 0 320 150" aria-hidden="true"><g class="links"></g><g class="nodes"></g></svg>
-          <div class="const-keys"></div>
-          <p class="mono const-note" aria-live="polite">POINT AT A SOURCE</p>
-        </div>
-        <ul class="outs mono"><li>project files</li><li>documentation</li><li>API references</li></ul>
-      </article>
-
-      <article class="station" id="st-2" data-k="2" aria-labelledby="st2h">
-        <p class="mono st-n">AGENT 03</p>
-        <h3 id="st2h" class="st-h">RESEARCHER</h3>
-        <p class="st-m">Validates the approach.</p>
-        <div class="w-paths" role="group" aria-label="Compare two research paths">
-          <div class="seg"><button class="mono" type="button" aria-pressed="true" data-p="a">PATH A · JPA + H2</button><button class="mono" type="button" aria-pressed="false" data-p="b">PATH B · RAW JDBC</button></div>
-          <table class="cmp mono">
-            <tr><th scope="row">Official guide</th><td data-a="yes" data-b="no"></td></tr>
-            <tr><th scope="row">Fewer files</th><td data-a="yes" data-b="no"></td></tr>
-            <tr><th scope="row">Checked by running</th><td data-a="yes" data-b="yes"></td></tr>
-          </table>
-          <p class="mono verdict" aria-live="polite">LOCKED · PATH A</p>
-        </div>
-        <ul class="outs mono"><li>research.md</li><li>assumptions checked</li><li>implementation notes</li></ul>
-      </article>
-
-      <article class="station" id="st-3" data-k="3" aria-labelledby="st3h">
-        <p class="mono st-n">AGENT 04</p>
-        <h3 id="st3h" class="st-h">BUILDER</h3>
-        <p class="st-m">Creates the solution.</p>
-        <div class="term" data-lines="$ arsenal build|Analyzing project…|Creating implementation…|Running locally…  127.0.0.1:8080" aria-label="Builder terminal"><pre>$ arsenal build
-Analyzing project…
-Creating implementation…
-Running locally…  127.0.0.1:8080</pre></div>
-        <div class="mods" role="group" aria-label="Files the Builder made. Press one for a summary.">
-          <button class="mod mono" type="button" data-s="REST endpoints on /api/tasks">TaskController.java</button>
-          <button class="mod mono" type="button" data-s="Create, read, update, delete">TaskService.java</button>
-          <button class="mod mono" type="button" data-s="JPA entity: id, title, done">Task.java</button>
-          <button class="mod mono" type="button" data-s="Spring Data repository on H2">TaskRepository.java</button>
-          <button class="mod mono" type="button" data-s="Missing id → 404 ProblemDetail">TaskNotFoundException.java</button>
-          <button class="mod mono" type="button" data-s="6 MockMvc tests">TaskControllerTest.java</button>
-        </div>
-        <p class="mono mod-note" aria-live="polite">PRESS A FILE</p>
-      </article>
-
-      <article class="station" id="st-4" data-k="4" aria-labelledby="st4h">
-        <p class="mono st-n">AGENT 05</p>
-        <h3 id="st4h" class="st-h">EVALUATOR</h3>
-        <p class="st-m">Tests every claim.</p>
-        <div class="term eval-term" aria-label="Evaluator terminal"><pre id="evalOut">6/6 tests passed
-Clean-copy run passed
-Requirements verified</pre></div>
-        <div class="w-break">
-          <button class="btn btn-warn btn-sm" type="button" id="breakBtn">Break the build</button>
-          <button class="btn btn-ghost btn-sm" type="button" id="fixBtn" disabled>Restore</button>
-        </div>
-      </article>
-
-      <article class="station" id="st-5" data-k="5" aria-labelledby="st5h">
-        <p class="mono st-n">AGENT 06</p>
-        <h3 id="st5h" class="st-h">TUTOR</h3>
-        <p class="st-m">Explains what changed.</p>
-        <div class="w-explain" role="group" aria-label="Build view or explain view">
-          <div class="seg"><button class="mono" type="button" aria-pressed="true" data-v="build">BUILD VIEW</button><button class="mono" type="button" aria-pressed="false" data-v="explain">EXPLAIN VIEW</button></div>
-          <ol class="flowmap mono">
-            <li><b>TaskController</b><span>takes the request</span></li>
-            <li><b>TaskService</b><span>applies the rules</span></li>
-            <li><b>TaskRepository</b><span>saves to H2</span></li>
-          </ol>
-        </div>
-        <ul class="outs mono"><li>what changed</li><li>why it works</li><li>what to review</li></ul>
-      </article>
+  <section id="agents" aria-labelledby="agents-h">
+    <h2 class="reveal" id="agents-h">Six specialized AI agents working as one technical team</h2>
+    <p class="sub reveal">Each agent has a focused role and produces a clear hand-off for the next agent. You can follow the entire process in Arsenal’s live viewer.</p>
+    <div class="pipe reveal" aria-hidden="true"><span class="runner"></span>
+      <span class="node" style="--i:0;--c:#6f8dff"><b>01</b>brief</span><span class="node" style="--i:1;--c:#58c2e8"><b>02</b>sources</span>
+      <span class="node" style="--i:2;--c:#9a7cff"><b>03</b>research</span><span class="node" style="--i:3;--c:#4fc996"><b>04</b>build</span>
+      <span class="node" style="--i:4;--c:#f0b25a"><b>05</b>review</span><span class="node" style="--i:5;--c:#7b5cff"><b>+</b>play</span></div>
+    <div class="flow">
+      <article class="agent glass reveal tilt"><img src="demo/icons/analyst.svg" alt=""><span class="n">01 · brief.md</span><h3>Analyst</h3><p>Turns your context into requirements, constraints, acceptance criteria, and an execution plan.</p></article>
+      <article class="agent glass reveal tilt"><img src="demo/icons/finder.svg" alt=""><span class="n">02 · sources.md</span><h3>Source Finder</h3><p>Identifies the most useful project files, documentation, APIs, and technical sources.</p></article>
+      <article class="agent glass reveal tilt"><img src="demo/icons/researcher.svg" alt=""><span class="n">03 · research.md</span><h3>Researcher</h3><p>Investigates unfamiliar technologies, validates assumptions, and prepares implementation guidance.</p></article>
+      <article class="agent glass reveal tilt"><img src="demo/icons/builder.svg" alt=""><span class="n">04 · deliverables/</span><h3>Builder</h3><p>Writes the code and integrates the solution into the project when implementation is permitted.</p></article>
+      <article class="agent glass reveal tilt"><img src="demo/icons/evaluator.svg" alt=""><span class="n">05 · evaluation.md</span><h3>Evaluator</h3><p>Runs tests, checks the acceptance criteria, and reviews the quality of the result.</p></article>
+      <article class="agent glass reveal tilt"><span class="cube" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.8 20 7.3v9.4l-8 4.5-8-4.5V7.3z" fill="rgba(123,92,255,.16)"/><path d="M12 2.8 20 7.3v9.4l-8 4.5-8-4.5V7.3zM4 7.3l8 4.6 8-4.6M12 11.9v9.3" fill="none" stroke="#7b5cff" stroke-width="1.8" stroke-linejoin="round"/></svg></span><span class="n">+ · playground/</span><h3>Tutor</h3><p>Explains the important decisions and the concepts you need to understand, in a hands-on playground.</p></article>
     </div>
-    <p class="orch-end" id="orchEnd"><span>Planned.</span> <span>Built.</span> <span>Tested.</span> <span>Explained.</span></p>
-    <div class="swipe-dots" aria-hidden="true"></div>
-  </div>
-</section>
+    <div class="again reveal"><button class="btn primary" type="button" data-copy="npx Dhaswin86/arsenal install"><span class="lab">Install Arsenal</span></button><span>Free and open source · runs with your own Claude Code</span></div>
+  </section>
 
-<!-- 4 · LIVE RUN VIEWER -->
-<section class="viewer-sec" id="demo" aria-labelledby="demo-h">
-  <div class="sec-head">
-    <p class="mono kicker">03 · RESULT</p>
-    <h2 id="demo-h" class="h2">Watch the work happen.</h2>
-    <p class="sec-sub">Every agent. Every file. Every result.</p>
-  </div>
-  <div class="vapp metal" id="vapp">
-    <div class="vbar mono"><span class="led" aria-hidden="true"></span>DEMO RUN · Build a Spring Boot REST API<span class="vbar-r">SAMPLE DATA</span></div>
-    <ol class="vtl" aria-label="Agents in this run">
-      <li><button type="button" data-a="0" aria-pressed="true"><b>Analyst</b><span>Complete</span></button></li>
-      <li><button type="button" data-a="1" aria-pressed="false"><b>Source Finder</b><span>Complete</span></button></li>
-      <li><button type="button" data-a="2" aria-pressed="false"><b>Researcher</b><span>Complete</span></button></li>
-      <li><button type="button" data-a="3" aria-pressed="false"><b>Builder</b><span>Complete</span></button></li>
-      <li><button type="button" data-a="4" aria-pressed="false"><b>Evaluator</b><span>Complete</span></button></li>
-      <li><button type="button" data-a="5" aria-pressed="false"><b>Tutor</b><span>Complete</span></button></li>
-    </ol>
-    <div class="vmain" aria-live="polite">
-      <p class="mono vfile" id="vFile">brief.md</p>
-      <p class="vsum" id="vSum">9 checklist items, 2 deliverables, 4 questions.</p>
-      <pre class="vlog mono" id="vLog">- [x] POST /api/tasks returns 201 + Location
-- [x] GET /api/tasks/1 returns 200 + JSON
-- [x] Blank title returns 400
-- [x] Missing id returns 404</pre>
+  <section id="how" aria-labelledby="how-h">
+    <h2 class="reveal" id="how-h">Complete a technical task in three steps</h2>
+    <div class="steps">
+      <div class="step glass reveal tilt"><b>1</b><h3>Install Arsenal</h3><p>Add the Arsenal agents, skill, and command to your environment. No sudo or global package installation is required.</p><pre>npx Dhaswin86/arsenal install</pre></div>
+      <div class="step glass reveal tilt"><b>2</b><h3>Provide your task and context</h3><p>Paste the brief, reference a starter project, provide a GitHub issue, describe a bug, or ask Arsenal to teach you a topic.</p><pre>/arsenal</pre></div>
+      <div class="step glass reveal tilt"><b>3</b><h3>Watch the agents work</h3><p>Follow each agent’s progress, inspect generated files, review test results, and explore the final output in the live viewer.</p><pre>arsenal view</pre></div>
     </div>
-    <aside class="vside" aria-label="Requirements and score">
-      <div class="vscore"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" class="bg"/><circle cx="50" cy="50" r="42" class="fg" id="vRing"/></svg><p><b id="vNum">91</b><span>/ 100</span></p></div>
-      <p class="mono vpass">PASS</p>
-      <ul class="vreq mono"><li>9 / 9 requirements</li><li>6 tests</li><li>2 small fixes</li></ul>
-    </aside>
-    <div class="vtests mono"><span>TESTS</span><span class="bar"><i id="vBar"></i></span><span id="vTests">6 / 6</span></div>
-  </div>
-  <p class="center"><a class="btn btn-primary" href="demo/index.html">Open Full Demo</a></p>
-</section>
-
-<!-- 5 · INSTALL -->
-<section class="install-sec" id="how" aria-labelledby="how-h">
-  <div class="sec-head">
-    <p class="mono kicker">04 · START</p>
-    <h2 id="how-h" class="h2">Start with one command.</h2>
-  </div>
-  <div class="track" role="tablist" aria-label="Three steps">
-    <span class="track-line" aria-hidden="true"><i class="track-dot"></i></span>
-    <button class="step" role="tab" id="tab-0" aria-selected="true" aria-controls="stepTerm" data-s="0"><b>01</b><span>Install</span></button>
-    <button class="step" role="tab" id="tab-1" aria-selected="false" aria-controls="stepTerm" data-s="1" tabindex="-1"><b>02</b><span>Give it the task</span></button>
-    <button class="step" role="tab" id="tab-2" aria-selected="false" aria-controls="stepTerm" data-s="2" tabindex="-1"><b>03</b><span>Open the viewer</span></button>
-  </div>
-  <div class="cmds">
-    <div class="cmd" role="group" aria-label="Step 1 command"><code>npx Dhaswin86/arsenal install</code><button class="copy" type="button" data-copy="npx Dhaswin86/arsenal install" aria-label="Copy step 1 command"><span class="lab">Copy</span></button></div>
-    <div class="cmd" role="group" aria-label="Step 2 command"><code>/arsenal</code><button class="copy" type="button" data-copy="/arsenal" aria-label="Copy step 2 command"><span class="lab">Copy</span></button></div>
-    <div class="cmd" role="group" aria-label="Step 3 command"><code>arsenal view</code><button class="copy" type="button" data-copy="arsenal view" aria-label="Copy step 3 command"><span class="lab">Copy</span></button></div>
-  </div>
-  <div class="term big-term" id="stepTerm" role="tabpanel" aria-labelledby="tab-0"><pre>$ npx Dhaswin86/arsenal install
-Installed 6 agents in ~/.claude/agents
-Installed the skill in ~/.claude/skills/arsenal
-Installed the command at ~/.local/bin/arsenal
-Arsenal is installed. There is nothing to set up.</pre></div>
-  <details class="help">
-    <summary class="mono">INSTALL NOT WORKING?</summary>
-    <ul>
-      <li>No Node.js? <code>curl -fsSL https://raw.githubusercontent.com/Dhaswin86/arsenal/main/install.sh | bash</code></li>
-      <li><code>arsenal: command not found</code>: add <code>~/.local/bin</code> to your PATH.</li>
-      <li><code>/arsenal</code> missing: restart Claude Code.</li>
-      <li>Still stuck: <code>arsenal doctor</code></li>
-    </ul>
-  </details>
-</section>
-
-<!-- 6 · AI POLICY -->
-<section class="policy-sec" id="policy" aria-labelledby="policy-h">
-  <div class="sec-head">
-    <p class="mono kicker">05 · RULES</p>
-    <h2 id="policy-h" class="h2">It follows the assignment’s rules.</h2>
-  </div>
-  <div class="policy">
-    <div class="lever metal" role="radiogroup" aria-label="The task's AI policy">
-      <span class="lever-slot" aria-hidden="true"><i class="knob"></i></span>
-      <button role="radio" aria-checked="true" data-m="build" type="button"><b>BUILD</b><span>AI preferred</span></button>
-      <button role="radio" aria-checked="false" data-m="coach" type="button" tabindex="-1"><b>COACH</b><span>AI not preferred</span></button>
-      <button role="radio" aria-checked="false" data-m="research" type="button" tabindex="-1"><b>RESEARCH</b><span>AI banned</span></button>
-    </div>
-    <div class="ring-sys" id="ringSys" data-m="build">
-      <div class="ring-plane" aria-hidden="true">
-        <span class="tok" data-a="analyst">ANALYST</span><span class="tok" data-a="finder">SOURCES</span><span class="tok" data-a="researcher">RESEARCH</span>
-        <span class="tok" data-a="builder">BUILDER</span><span class="tok" data-a="evaluator">EVALUATOR</span><span class="tok" data-a="tutor">TUTOR</span>
-        <span class="ring-core"></span>
+    <details class="help glass reveal" id="help">
+      <summary><span class="q">?</span>Install not working?<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <div class="fixes">
+        <div class="fix"><h4>No Node.js, or <code>npx</code> fails</h4><p>Install with curl instead. It does the same thing.</p><div class="line"><code>curl -fsSL https://raw.githubusercontent.com/Dhaswin86/arsenal/main/install.sh | bash</code><button class="mini-copy" type="button" data-copy="curl -fsSL https://raw.githubusercontent.com/Dhaswin86/arsenal/main/install.sh | bash"><span class="lab">Copy</span></button></div></div>
+        <div class="fix"><h4><code>arsenal: command not found</code></h4><p>Add <code>~/.local/bin</code> to your PATH, then open a new terminal.</p><div class="line"><code>echo 'export PATH="$HOME/.local/bin:$PATH"' &gt;&gt; ~/.zshrc</code><button class="mini-copy" type="button" data-copy="echo 'export PATH=&quot;$HOME/.local/bin:$PATH&quot;' &gt;&gt; ~/.zshrc"><span class="lab">Copy</span></button></div></div>
+        <div class="fix"><h4><code>/arsenal</code> does not show up</h4><p>Restart Claude Code so it loads the new agents and skill.</p></div>
+        <div class="fix"><h4>Still stuck?</h4><p>Run the check. It lists what is missing and how to fix it.</p><div class="line"><code>arsenal doctor</code><button class="mini-copy" type="button" data-copy="arsenal doctor"><span class="lab">Copy</span></button></div></div>
       </div>
-      <p class="policy-say" aria-live="polite"><b id="polLabel">AI preferred</b> <span id="polText">Builds, tests, and reviews.</span></p>
-    </div>
-  </div>
-</section>
+    </details>
+  </section>
 
-<!-- 7 · SAFETY -->
-<section class="safety-sec" id="safety" aria-labelledby="safety-h">
-  <div class="sec-head">
-    <p class="mono kicker">06 · LIMITS</p>
-    <h2 id="safety-h" class="h2">Power with boundaries.</h2>
-  </div>
-  <div class="orbit" id="orbit">
-    <div class="orbit-3d" aria-hidden="true">
-      <div class="o-spin"><span class="o-ring" style="--t:0"></span><span class="o-ring" style="--t:1"></span><span class="o-ring" style="--t:2"></span><span class="o-ring" style="--t:3"></span></div>
-      <span class="o-core"></span>
+  <section id="use-cases" aria-labelledby="uses-h">
+    <h2 class="reveal" id="uses-h">One AI tech assistant for many development tasks</h2>
+    <div class="grid-uses">
+      <article class="ocard glass reveal tilt" style="--i:0"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg></span><h3>Build a feature</h3><p>Turn requirements or a GitHub issue into an implemented and tested feature.</p></article><article class="ocard glass reveal tilt" style="--i:1"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 9a4 4 0 0 1 8 0v5a4 4 0 0 1-8 0z"/><path d="M12 9v9M4 13h4M16 13h4M5 7l3 2M19 7l-3 2M5 19l3-2M19 19l-3-2"/></svg></span><h3>Fix a bug</h3><p>Investigate the cause, apply a focused fix, and verify it with tests.</p></article><article class="ocard glass reveal tilt" style="--i:2"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 13l2 2 4-4"/></svg></span><h3>Complete a technical assignment</h3><p>Move from the assignment brief to a structured, reviewed result while following its AI policy.</p></article><article class="ocard glass reveal tilt" style="--i:3"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/></svg></span><h3>Automate repetitive development work</h3><p>Delegate project setup, code changes, testing, validation, and documentation.</p></article><article class="ocard glass reveal tilt" style="--i:4"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><h3>Review an existing project</h3><p>Find missing requirements, code-quality problems, weak tests, and potential risks.</p></article><article class="ocard glass reveal tilt" style="--i:5"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></span><h3>Learn unfamiliar technology</h3><p>Get research, a practical playground, and an explanation tailored to the task.</p></article><article class="ocard glass reveal tilt" style="--i:6"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 7.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg></span><h3>Create a working prototype</h3><p>Convert an idea or product brief into a locally runnable proof of concept.</p></article>
     </div>
-    <div class="orbit-keys" role="group" aria-label="Boundaries. Drag the orbit to turn it, or pick one.">
-      <button type="button" class="mono" data-r="0" aria-pressed="true">NO DEPLOY</button>
-      <button type="button" class="mono" data-r="1" aria-pressed="false">NO GIT PUSH</button>
-      <button type="button" class="mono" data-r="2" aria-pressed="false">NO SUDO</button>
-      <button type="button" class="mono" data-r="3" aria-pressed="false">NO SECRETS</button>
-    </div>
-    <p class="orbit-say" id="orbitSay" aria-live="polite">Shipping stays under your control.</p>
-  </div>
-  <p class="mono fine center">Servers stop when the run ends.</p>
-</section>
+  </section>
 
-<!-- 8 · FINAL -->
-<section class="final" id="start" aria-labelledby="final-h">
-  <div class="final-core" id="finalCore" aria-hidden="true">
-    <span style="--l:0">PLAN</span><span style="--l:1">SOURCES</span><span style="--l:2">IMPLEMENTATION</span><span style="--l:3">TESTS</span><span style="--l:4">REVIEW</span><span style="--l:5">EXPLANATION</span>
-    <i class="fc-glow"></i>
-  </div>
-  <p class="mono ready" id="ready"><span class="led amber" aria-hidden="true"></span>READY FOR YOUR REVIEW</p>
-  <h2 id="final-h" class="h2 big">Your next technical task,<br>handled.</h2>
-  <p class="sec-sub">Bring the context. Arsenal brings the agents.</p>
-  <div class="hero-act center">
-    <button class="btn btn-primary" type="button" data-copy="npx Dhaswin86/arsenal install" data-copy-label="Command copied"><span class="lab">Install Arsenal</span></button>
-    <a class="btn btn-ghost ext" href="https://github.com/Dhaswin86/arsenal">View on GitHub</a>
-  </div>
-  <div class="cmd center" role="group" aria-label="Install command"><code>npx Dhaswin86/arsenal install</code><button class="copy" type="button" data-copy="npx Dhaswin86/arsenal install" aria-label="Copy the install command"><span class="lab">Copy</span></button></div>
-</section>
+  <section id="policy" aria-labelledby="policy-h">
+    <h2 class="reveal" id="policy-h">It follows the task’s AI rules</h2>
+    <p class="sub reveal">Arsenal adjusts its behavior to the level of AI assistance allowed by your assignment or organization.</p>
+    <div class="grid3 policies">
+      <article class="pol glass reveal tilt" style="--i:0;--c:#15a06a"><span class="pill">preferred</span><h3>Preferred</h3><p>Builds the complete solution, tests it from a clean copy, and reviews the final result.</p></article>
+      <article class="pol glass reveal tilt" style="--i:1;--c:#e08a12"><span class="pill">not preferred</span><h3>Not preferred</h3><p>Acts as a coach. It creates a plan, learning material, a starter skeleton, and tests for you to complete.</p></article>
+      <article class="pol glass reveal tilt" style="--i:2;--c:#d64a6a"><span class="pill">banned</span><h3>Banned</h3><p>Does not implement the solution. It provides research, explanations, and a learning environment only.</p></article>
+    </div>
+  </section>
+
+  <section id="safety" aria-labelledby="safety-h">
+    <h2 class="reveal" id="safety-h">Technical automation with clear boundaries</h2>
+    <div class="rules five">
+      <div class="rule glass reveal tilt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><h3>Stays inside the project</h3><p>Dependencies remain in the project’s virtual environment or <code>node_modules</code>. No sudo and no global installations.</p></div><div class="rule glass reveal tilt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><h3>Never ships without you</h3><p>Arsenal does not push commits, deploy applications, or create cloud resources. Final delivery stays under your control.</p></div><div class="rule glass reveal tilt"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><h3>Keeps secrets out of code</h3><p>Credentials belong in environment variables. Example files contain fake values only.</p></div><div class="rule glass reveal tilt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v8M7 6.5a7 7 0 1 0 10 0"/></svg><h3>Leaves nothing running</h3><p>Local servers bind to <code>127.0.0.1</code> and are stopped when the work is finished.</p></div><div class="rule glass reveal tilt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><h3>Shows its work</h3><p>Plans, research, files, tests, evaluation results, and explanations remain visible for review.</p></div>
+    </div>
+  </section>
+
+  <section id="demo" aria-labelledby="demo-h">
+    <div class="demo glass reveal">
+      <a class="pic" href="demo/index.html" aria-label="Open the demo viewer"><img src="img/office.webp" alt="The Arsenal viewer: a 3D glass office where each agent works in its own room, with live progress." width="1600" height="1000" loading="lazy" decoding="async"></a>
+      <div>
+        <h2 id="demo-h">See an AI development team complete a task</h2>
+        <p>Explore a finished run based on a sample Spring Boot REST API assignment. See how Arsenal moves from the original brief through research, implementation, testing, evaluation, and review.</p>
+        <div class="score"><svg class="ring" viewBox="0 0 92 92" aria-hidden="true"><defs><linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#5b86ff"/><stop offset="1" stop-color="#a07cff"/></linearGradient></defs>
+          <circle class="bg" cx="46" cy="46" r="40"/><circle class="fg" id="ringFg" cx="46" cy="46" r="40"/><text x="46" y="54" text-anchor="middle" id="ringNum">0</text></svg>
+          <ul class="points"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>91/100 evaluation score</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>6 of 6 tests passed</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>Clean-copy verification</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>Two fixes identified in review</li></ul></div>
+        <div class="cta tight"><a class="btn primary" href="demo/index.html">Open the Demo Viewer →</a><button class="btn ghost" type="button" data-copy="npx Dhaswin86/arsenal install"><span class="lab">Install Arsenal</span></button></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="start" aria-labelledby="final-h">
+    <div class="final glass reveal">
+      <h2 id="final-h">Give Arsenal your next technical task</h2>
+      <p>Provide the context once and let six specialized AI agents turn it into a planned, tested, reviewed, and explained result.</p>
+      <div class="install glass" role="group" aria-label="Install command">
+        <code aria-label="npx Dhaswin86/arsenal install">npx Dhaswin86/arsenal install</code>
+        <button class="copy" type="button" data-copy="npx Dhaswin86/arsenal install"><span class="lab">Copy</span></button>
+      </div>
+      <div class="cta center"><button class="btn primary" type="button" data-copy="npx Dhaswin86/arsenal install"><span class="lab">Install Arsenal</span></button><a class="btn ghost" href="https://github.com/Dhaswin86/arsenal"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>View on GitHub</a></div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faq-h">
+    <h2 class="reveal" id="faq-h">Frequently asked questions</h2>
+    <div class="faq">
+      <details class="glass reveal"><summary><h3>What is Arsenal?</h3><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>Arsenal is an AI tech assistant that coordinates six specialized agents to analyze, research, build, test, review, and explain software development tasks.</p></details><details class="glass reveal"><summary><h3>What context can I give Arsenal?</h3><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>You can provide an assignment brief, project folder, repository, GitHub issue, feature request, bug report, requirements, acceptance criteria, or a technical topic you want to learn.</p></details><details class="glass reveal"><summary><h3>Can Arsenal complete an entire coding task?</h3><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>Yes, when the task’s AI policy permits implementation. Arsenal can build the solution, run its tests, verify it from a clean copy, and review the result.</p></details><details class="glass reveal"><summary><h3>Is Arsenal just another AI coding chatbot?</h3><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>No. Arsenal uses a structured multi-agent workflow. Each agent has a specialized responsibility and creates an explicit hand-off that can be inspected in the live viewer.</p></details><details class="glass reveal"><summary><h3>Does Arsenal deploy or push my code?</h3><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>No. Arsenal does not push commits, deploy applications, or create cloud resources. You remain responsible for reviewing and shipping the final result.</p></details><details class="glass reveal"><summary><h3>Can Arsenal help when AI-generated code is not allowed?</h3><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>Yes. Arsenal reads the task’s AI policy and limits its behavior. It can switch from implementation to coaching, research, explanations, and learning resources.</p></details>
+    </div>
+  </section>
 </main>
 
-<footer class="foot">
-  <p>Arsenal is an open-source AI tech assistant: six software development agents for technical task automation, inside Claude Code. MIT licence.</p>
-  <a class="ext" href="https://github.com/Dhaswin86/arsenal">github.com/Dhaswin86/arsenal</a>
+<footer>
+  <div class="wrap"><span>Arsenal · AI tech assistant · MIT licence · works with your own Claude plan</span><a href="https://github.com/Dhaswin86/arsenal">github.com/Dhaswin86/arsenal</a></div>
 </footer>
 
-<aside class="task-tracker mono" id="tracker" aria-hidden="true"><span class="tt-line"><i class="tt-dot"></i></span><span class="tt-label" id="ttLabel">TASK · WAITING</span></aside>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="robot3d.js"></script>
+<script>
+const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* the 3D robot */
+const stageEl = document.getElementById('robot'), bubble = document.getElementById('bubble');
+const LINES = ["Hi, I'm Arsenal 👋", 'Give me a brief, I bring the team.', 'I run it before I trust it.', 'Tests first. Then the review.'];
+let line = 0, bubbleTimer = 0;
+const say = (text, ms) => { bubble.textContent = text; bubble.classList.add('on'); clearTimeout(bubbleTimer); bubbleTimer = setTimeout(() => bubble.classList.remove('on'), ms); };
+// the 3D setup is heavy (shaders compile once), so it waits for the first paint; the typing waits for the robot
+let robot = null, typingStarted = false;
+const startTyping = () => { if (!typingStarted) { typingStarted = true; window.dispatchEvent(new Event('arsenal:type')); } };
+setTimeout(startTyping, 2200);
+requestAnimationFrame(() => setTimeout(() => {
+  robot = window.THREE && window.ArsenalRobot ? ArsenalRobot.mount(stageEl, {
+    onReady: () => { stageEl.classList.add('ready'); setTimeout(startTyping, 250); },
+    onWave: len => { say(LINES[line % LINES.length], len * 1000 + 600); line++; },
+  }) : null;
+  if (!robot) startTyping();
+}, 60));
+if (REDUCE) setTimeout(() => say(LINES[0], 4000), 600);
+/* copying the command: the robot jumps and spins, the button bursts */
+const copyBtn = document.querySelector('.copy');
+copyBtn.addEventListener('pointerenter', () => robot && robot.excited(true));
+copyBtn.addEventListener('pointerleave', () => robot && robot.excited(false));
+document.querySelectorAll('.btn[data-copy]').forEach(b => b.addEventListener('click', () => { if (robot) robot.jump(); }));
+copyBtn.addEventListener('click', () => {
+  if (robot) robot.jump();
+  say('Copied! Paste it in your terminal 🚀', 2600);
+  if (REDUCE) return;
+  const cs = ['#5b86ff', '#a07cff', '#60dece', '#ff8cc4', '#f0b25a'];
+  for (let i = 0; i < 14; i++) { const d = document.createElement('span'), a = i / 14 * Math.PI * 2, r = 38 + Math.random() * 26;
+    d.className = 'burst'; d.style.setProperty('--c', cs[i % cs.length]); d.style.setProperty('--x', Math.cos(a) * r + 'px'); d.style.setProperty('--y', Math.sin(a) * r + 'px');
+    copyBtn.appendChild(d); setTimeout(() => d.remove(), 750); }
+});
+/* the install command types itself once */
+(function () {
+  const el = document.getElementById('cmd'), text = el.textContent;
+  if (REDUCE) return;
+  el.textContent = ''; const caret = document.createElement('span'); caret.className = 'caret'; el.appendChild(caret);
+  let i = 0; addEventListener('arsenal:type', () => setTimeout(function type() { if (i <= text.length) { el.firstChild && el.firstChild.nodeType === 3 ? el.firstChild.textContent = text.slice(0, i) : el.insertBefore(document.createTextNode(text.slice(0, i)), caret); i++; setTimeout(type, 34 + Math.random() * 40); } else setTimeout(() => caret.remove(), 2400); }, 0), { once: true });
+})();
+/* the cast: six cute robots, one at a time. Click the robot to open its card (text types in); Enter or Next brings the next one */
+(function () {
+  const sec = document.getElementById('agents'), flow = sec.querySelector('.flow'), src = [...flow.children];
+  const TOUCH = matchMedia('(hover: none)').matches;
+  const grad = (id, a, b) => `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>`;
+  const cheeks = (y, l, r) => `<circle cx="${l}" cy="${y}" r="5" fill="#ff8fb5" opacity=".75"/><circle cx="${r}" cy="${y}" r="5" fill="#ff8fb5" opacity=".75"/>`;
+  const BOTS = [
+  /* Analyst: square head, bulb antenna, clipboard of checks */
+  { c: '#5b7cff', svg: `${grad('ga', '#86a0ff', '#4b67f0')}<g class="bob">
+    <line x1="100" y1="44" x2="100" y2="24" stroke="#3a55d6" stroke-width="5" stroke-linecap="round"/><circle class="glow" cx="100" cy="18" r="8" fill="#ffd25e"/>
+    <rect x="37" y="64" width="13" height="30" rx="6.5" fill="#3a55d6"/><rect x="150" y="64" width="13" height="30" rx="6.5" fill="#3a55d6"/>
+    <rect x="48" y="40" width="104" height="82" rx="30" fill="url(#ga)"/><rect x="60" y="54" width="80" height="54" rx="20" fill="#1b2140"/>
+    <g class="look"><ellipse class="eye" cx="84" cy="79" rx="8" ry="10" fill="#8ff3ff"/><ellipse class="eye" cx="116" cy="79" rx="8" ry="10" fill="#8ff3ff"/>
+    <circle cx="87" cy="75" r="2.6" fill="#fff"/><circle cx="119" cy="75" r="2.6" fill="#fff"/></g>
+    <path d="M92 96 q8 6 16 0" stroke="#8ff3ff" stroke-width="3.2" fill="none" stroke-linecap="round"/>${cheeks(98, 70, 130)}
+    <rect x="90" y="120" width="20" height="10" rx="4" fill="#3a55d6"/>
+    <g class="arm wave"><rect x="38" y="132" width="18" height="44" rx="9" fill="#4b67f0"/><circle cx="47" cy="178" r="9" fill="#dfe6ff"/></g>
+    <rect x="143" y="132" width="18" height="40" rx="9" fill="#4b67f0"/>
+    <rect x="74" y="186" width="18" height="20" rx="8" fill="#3a55d6"/><rect x="108" y="186" width="18" height="20" rx="8" fill="#3a55d6"/>
+    <rect x="66" y="200" width="30" height="13" rx="6.5" fill="#4b67f0"/><rect x="104" y="200" width="30" height="13" rx="6.5" fill="#4b67f0"/>
+    <rect x="56" y="126" width="88" height="66" rx="26" fill="#eef2ff"/><rect x="74" y="142" width="52" height="24" rx="10" fill="#dfe6ff"/>
+    <circle class="glow" cx="88" cy="154" r="5" fill="#5b7cff"/><circle cx="102" cy="154" r="5" fill="#ffd25e"/><circle cx="115" cy="154" r="3.5" fill="#ff8fb5"/>
+    <g transform="rotate(9 170 170)"><rect x="149" y="146" width="40" height="52" rx="6" fill="#fff" stroke="#c9d3ff" stroke-width="2.5"/><rect x="161" y="140" width="16" height="10" rx="3" fill="#3a55d6"/>
+    <path d="M156 163 l4 4 7-8 M156 178 l4 4 7-8" stroke="#2fb57c" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M172 163 h11 M172 178 h11 M156 190 h27" stroke="#c9d3ff" stroke-width="3" stroke-linecap="round"/></g></g>` },
+  /* Source finder: dome head, satellite dish, one big eye, magnifying glass, a wheel */
+  { c: '#38bde8', svg: `${grad('gf', '#6fd6f5', '#22a3d6')}<g class="bob">
+    <g class="rock" style="transform-origin:50% 100%"><line x1="100" y1="36" x2="100" y2="22" stroke="#1c8fbf" stroke-width="5" stroke-linecap="round"/>
+    <path d="M78 22 a22 10 0 0 0 44 0 z" fill="#dff6ff" stroke="#1c8fbf" stroke-width="3"/><circle class="glow" cx="100" cy="10" r="4.5" fill="#ffd25e"/><line x1="100" y1="14" x2="100" y2="22" stroke="#1c8fbf" stroke-width="2.5"/></g>
+    <path d="M44 114 V90 a56 56 0 0 1 112 0 V114 a10 10 0 0 1 -10 10 H54 a10 10 0 0 1 -10 -10z" fill="url(#gf)"/>
+    <rect x="60" y="62" width="80" height="50" rx="22" fill="#1b2140"/>
+    <g class="look"><circle class="eye" cx="100" cy="86" r="16" fill="#8ff3ff"/><circle cx="100" cy="86" r="7" fill="#1b2140"/><circle cx="105" cy="80" r="3.4" fill="#fff"/></g>
+    <path d="M94 104 q6 4 12 0" stroke="#8ff3ff" stroke-width="3" fill="none" stroke-linecap="round"/>${cheeks(102, 72, 128)}
+    <g class="arm wave"><rect x="44" y="134" width="17" height="40" rx="8.5" fill="#22a3d6"/><circle cx="52.5" cy="176" r="8.5" fill="#dff6ff"/></g>
+    <rect x="139" y="134" width="17" height="34" rx="8.5" fill="#22a3d6"/>
+    <rect x="80" y="186" width="40" height="10" rx="4" fill="#1c8fbf"/><circle cx="100" cy="204" r="14" fill="#1b2140"/>
+    <g class="spin"><circle cx="100" cy="204" r="9" fill="#38bde8"/><rect x="98.5" y="195" width="3" height="18" rx="1.5" fill="#1b2140"/><rect x="91" y="202.5" width="18" height="3" rx="1.5" fill="#1b2140"/></g>
+    <circle cx="100" cy="158" r="38" fill="#effaff"/><circle cx="100" cy="158" r="14" fill="none" stroke="#38bde8" stroke-width="4"/><circle class="glow" cx="100" cy="158" r="5" fill="#38bde8"/>
+    <g class="tap"><line x1="150" y1="170" x2="164" y2="150" stroke="#1c8fbf" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="174" cy="136" r="17" fill="rgba(143,243,255,.4)" stroke="#1c8fbf" stroke-width="5"/><path d="M166 130 a10 10 0 0 1 8 -5" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></g></g>` },
+  /* Researcher: round head, twin antennae, round glasses, bubbling flask, lab coat */
+  { c: '#9a7cff', svg: `${grad('gr', '#b8a2ff', '#7d5cf2')}<g class="bob">
+    <line x1="72" y1="40" x2="62" y2="20" stroke="#6d4fe0" stroke-width="4.5" stroke-linecap="round"/><circle cx="60" cy="16" r="6" fill="#ff8fb5"/>
+    <line x1="128" y1="40" x2="138" y2="20" stroke="#6d4fe0" stroke-width="4.5" stroke-linecap="round"/><circle class="glow" cx="140" cy="16" r="6" fill="#5ee0c0"/>
+    <circle cx="100" cy="80" r="52" fill="url(#gr)"/><rect x="60" y="56" width="80" height="54" rx="25" fill="#1b2140"/>
+    <g class="look"><circle class="eye" cx="84" cy="82" r="6.5" fill="#d9ccff"/><circle class="eye" cx="116" cy="82" r="6.5" fill="#d9ccff"/></g>
+    <circle cx="84" cy="82" r="13.5" fill="none" stroke="#ffd25e" stroke-width="3.5"/><circle cx="116" cy="82" r="13.5" fill="none" stroke="#ffd25e" stroke-width="3.5"/><path d="M97.5 82 h5" stroke="#ffd25e" stroke-width="3.5"/>
+    <ellipse cx="100" cy="101" rx="5" ry="3.6" fill="#d9ccff"/>${cheeks(102, 70, 130)}
+    <g class="arm wave"><rect x="42" y="134" width="17" height="42" rx="8.5" fill="#7d5cf2"/><circle cx="50.5" cy="178" r="8.5" fill="#efe9ff"/></g>
+    <rect x="141" y="134" width="17" height="38" rx="8.5" fill="#7d5cf2"/>
+    <rect x="78" y="186" width="17" height="20" rx="8" fill="#6d4fe0"/><rect x="105" y="186" width="17" height="20" rx="8" fill="#6d4fe0"/>
+    <rect x="70" y="200" width="29" height="13" rx="6.5" fill="#7d5cf2"/><rect x="101" y="200" width="29" height="13" rx="6.5" fill="#7d5cf2"/>
+    <rect x="58" y="128" width="84" height="64" rx="24" fill="#fff"/><path d="M100 128 L84 152 L100 164 L116 152 Z" fill="#efe9ff"/>
+    <rect x="114" y="166" width="14" height="14" rx="3" fill="#efe9ff"/><rect x="118" y="160" width="3" height="12" rx="1.5" fill="#ff8fb5"/>
+    <rect x="165" y="124" width="14" height="18" rx="3" fill="#fff" stroke="#6d4fe0" stroke-width="3"/>
+    <path d="M163 140 h18 l13 30 a6 6 0 0 1 -5 9 h-34 a6 6 0 0 1 -5 -9z" fill="rgba(255,255,255,.92)" stroke="#6d4fe0" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M157 160 h30 l6 11 a5 5 0 0 1 -4.5 7 h-33 a5 5 0 0 1 -4.5 -7z" fill="#5ee0c0"/>
+    <circle class="bub" cx="168" cy="156" r="3" fill="#5ee0c0"/><circle class="bub" cx="176" cy="160" r="2.4" fill="#5ee0c0"/><circle class="bub" cx="172" cy="158" r="3.4" fill="#5ee0c0"/></g>` },
+  /* Builder: wide boxy head, hard hat, happy eyes, wrench, tank treads */
+  { c: '#34bf86', svg: `${grad('gb', '#62dba6', '#22a873')}<g class="bob">
+    <rect x="40" y="50" width="120" height="74" rx="20" fill="url(#gb)"/><rect x="54" y="68" width="92" height="44" rx="16" fill="#1b2140"/>
+    <path d="M52 58 a48 42 0 0 1 96 0 z" fill="#ffc94a"/><rect x="94" y="18" width="12" height="40" rx="6" fill="#f2b22e"/><rect x="36" y="52" width="128" height="11" rx="5.5" fill="#f2b22e"/>
+    <path class="eye" d="M73 93 q9 -11 18 0" stroke="#8ff3ff" stroke-width="4.5" fill="none" stroke-linecap="round"/><path class="eye" d="M109 93 q9 -11 18 0" stroke="#8ff3ff" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+    <path d="M90 101 q10 8 20 0" stroke="#8ff3ff" stroke-width="3.4" fill="none" stroke-linecap="round"/>${cheeks(104, 66, 134)}
+    <g class="arm wave"><rect x="36" y="134" width="18" height="40" rx="9" fill="#22a873"/><circle cx="45" cy="176" r="9" fill="#e1f8ee"/></g>
+    <rect x="146" y="134" width="18" height="38" rx="9" fill="#22a873"/>
+    <g class="tap"><line x1="158" y1="176" x2="184" y2="138" stroke="#8a94b8" stroke-width="8" stroke-linecap="round"/><circle cx="187" cy="133" r="11" fill="#8a94b8"/><circle cx="192" cy="128" r="5.5" fill="#f4f6ff"/></g>
+    <rect x="52" y="190" width="96" height="26" rx="13" fill="#2b3150"/>
+    <g><circle cx="69" cy="203" r="7" fill="#59607f"/><circle cx="100" cy="203" r="7" fill="#59607f"/><circle cx="131" cy="203" r="7" fill="#59607f"/></g>
+    <rect x="52" y="128" width="96" height="58" rx="20" fill="#eefbf5"/><rect x="52" y="166" width="96" height="11" fill="#f2b22e"/><rect x="92" y="164" width="16" height="15" rx="3" fill="#ffd877"/>
+    <rect x="72" y="140" width="22" height="16" rx="5" fill="#e1f8ee"/><rect x="104" y="140" width="22" height="16" rx="5" fill="#e1f8ee"/><circle class="glow" cx="83" cy="148" r="4" fill="#34bf86"/></g>` },
+  /* Evaluator: tall capsule head, star on top, monocle, score screen, gold badge, hover jet */
+  { c: '#f2a63a', svg: `${grad('ge', '#ffc46b', '#ec9420')}<g class="bob">
+    <path class="glow" d="M100 6 l4.5 9 10 1.5 -7.2 7 1.7 10 -9 -4.7 -9 4.7 1.7 -10 -7.2 -7 10 -1.5z" fill="#ffd25e"/><line x1="100" y1="34" x2="100" y2="40" stroke="#c97f12" stroke-width="5"/>
+    <rect x="56" y="38" width="88" height="88" rx="40" fill="url(#ge)"/><rect x="66" y="58" width="68" height="50" rx="22" fill="#1b2140"/>
+    <g class="look"><ellipse class="eye" cx="86" cy="82" rx="7" ry="9" fill="#8ff3ff"/><ellipse class="eye" cx="114" cy="82" rx="7" ry="9" fill="#8ff3ff"/></g>
+    <circle cx="114" cy="82" r="13" fill="none" stroke="#ffd25e" stroke-width="3.5"/><path d="M127 84 q8 14 6 34" stroke="#ffd25e" stroke-width="2" fill="none"/>
+    <path d="M93 99 h14" stroke="#8ff3ff" stroke-width="3.4" stroke-linecap="round"/>${cheeks(101, 74, 128)}
+    <g class="arm wave"><rect x="42" y="136" width="17" height="38" rx="8.5" fill="#ec9420"/><circle cx="50.5" cy="176" r="8.5" fill="#fff3dd"/></g>
+    <rect x="141" y="136" width="17" height="32" rx="8.5" fill="#ec9420"/>
+    <path class="flame" d="M88 196 q12 34 24 0 z" fill="#ff9f43"/><path class="flame" d="M94 196 q6 20 12 0 z" fill="#ffe08a"/>
+    <rect x="80" y="182" width="40" height="16" rx="7" fill="#59607f"/>
+    <rect x="58" y="128" width="84" height="58" rx="24" fill="#fffaf0"/><rect x="74" y="140" width="52" height="28" rx="8" fill="#1b2140"/>
+    <text x="100" y="160" text-anchor="middle" font-family="ui-monospace,monospace" font-weight="800" font-size="17" fill="#5ee0a0">91</text>
+    <path d="M166 170 l-6 20 9 -5 5 9 4 -22z M184 170 l6 20 -9 -5 -5 9 -4 -22z" fill="#5b7cff"/>
+    <circle cx="175" cy="158" r="17" fill="#ffd25e" stroke="#c97f12" stroke-width="3"/><path d="M167 158 l6 6 10 -12" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>` },
+  /* Tutor: round head, graduation cap with swinging tassel, sparkly eyes, floats, star pointer */
+  { c: '#7b5cff', svg: `${grad('gt', '#9b84ff', '#6446ee')}<g class="bob">
+    <ellipse cx="100" cy="86" rx="56" ry="46" fill="url(#gt)"/><rect x="62" y="66" width="76" height="48" rx="23" fill="#1b2140"/>
+    <path d="M72 48 v12 q28 13 56 0 v-12z" fill="#3a4166"/><path d="M52 42 L100 22 L148 42 L100 62 Z" fill="#2b3150"/>
+    <g class="rock"><line x1="146" y1="43" x2="146" y2="66" stroke="#ffd25e" stroke-width="3"/><circle cx="146" cy="69" r="5" fill="#ffd25e"/></g>
+    <g class="look"><circle class="eye" cx="85" cy="89" r="10" fill="#d9ccff"/><circle class="eye" cx="115" cy="89" r="10" fill="#d9ccff"/>
+    <circle cx="88" cy="85" r="3.4" fill="#fff"/><circle cx="118" cy="85" r="3.4" fill="#fff"/><circle cx="82" cy="93" r="1.7" fill="#fff"/><circle cx="112" cy="93" r="1.7" fill="#fff"/></g>
+    <path d="M92 102 q8 9 16 0 z" fill="#ff8fb5"/>${cheeks(104, 70, 130)}
+    <g class="arm wave"><rect x="44" y="136" width="17" height="38" rx="8.5" fill="#6446ee"/><circle cx="52.5" cy="176" r="8.5" fill="#ece6ff"/></g>
+    <rect x="139" y="136" width="17" height="34" rx="8.5" fill="#6446ee"/>
+    <line x1="152" y1="172" x2="186" y2="122" stroke="#c97f12" stroke-width="4.5" stroke-linecap="round"/>
+    <path class="glow" d="M188 104 l4 8 9 1.3 -6.5 6.3 1.5 9 -8 -4.2 -8 4.2 1.5 -9 -6.5 -6.3 9 -1.3z" fill="#ffd25e"/>
+    <path d="M64 134 h72 a10 10 0 0 1 10 10 q0 38 -46 58 q-46 -20 -46 -58 a10 10 0 0 1 10 -10z" fill="#f4f0ff"/>
+    <path d="M100 168 c-9 -7 -14 -12 -14 -18 a6.5 6.5 0 0 1 14 -2 a6.5 6.5 0 0 1 14 2 c0 6 -5 11 -14 18z" fill="#ff8fb5"/>
+    <path class="glow" d="M58 196 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z M146 204 l1.6 4 4 1.6 -4 1.6 -1.6 4 -1.6 -4 -4 -1.6 4 -1.6z" fill="#b8a2ff"/></g>` }];
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
-<script src="world.js" defer></script>
-<script src="site.js" defer></script>
+  /* build the section: robot stage on one side, its card on the other */
+  const wrap = document.createElement('div'); wrap.className = 'troupe reveal';
+  wrap.innerHTML = `<div class="bot-stage"><span class="bot-tip off"></span></div>
+    <div class="bot-panel"><p class="bot-wait"><span>${TOUCH ? 'Tap the robot to see what it does.' : 'Click the robot to see what it does · <kbd>Enter</kbd> for the next one'}</span></p>
+    <div class="bot-card glass hide" aria-live="polite"><span class="n"></span><h3></h3><p></p></div>
+    <div class="bot-nav"><div class="dots" role="tablist" aria-label="The six agents"></div><button class="bot-next" type="button"><span class="lab">Next</span><kbd>Enter ⏎</kbd></button></div></div>`;
+  flow.after(wrap); sec.classList.add('cast-mode');
+  const stage = wrap.querySelector('.bot-stage'), tip = wrap.querySelector('.bot-tip'), card = wrap.querySelector('.bot-card'), wait = wrap.querySelector('.bot-wait');
+  const dots = wrap.querySelector('.dots'), next = wrap.querySelector('.bot-next'), nodes = [...sec.querySelectorAll('.pipe .node')];
+  const info = src.map(a => ({ n: a.querySelector('.n').innerHTML, h: a.querySelector('h3').innerHTML, p: a.querySelector('p').innerHTML }));
+  const bots = BOTS.map((b, i) => {
+    const el = document.createElement('button'); el.className = 'bot'; el.type = 'button'; el.setAttribute('aria-label', 'Meet the ' + src[i].querySelector('h3').textContent);
+    el.innerHTML = `<svg viewBox="0 0 200 230" aria-hidden="true">${b.svg}</svg>`; stage.appendChild(el);
+    const d = document.createElement('button'); d.type = 'button'; d.style.setProperty('--c', b.c); d.setAttribute('aria-label', src[i].querySelector('h3').textContent); dots.appendChild(d);
+    d.addEventListener('click', () => go(i, true)); el.addEventListener('click', () => { if (!open) reveal(); else hi(el); });
+    return el;
+  });
+  const PER = REDUCE ? 0 : 11;
+  let cur = 0, open = false, busy = 0, inView = false;
+  function letters(html) {             // text → one span per letter, each with its own start time (opacity only, so nothing reflows)
+    const t = document.createElement('div'); t.innerHTML = html; let k = 0;
+    (function walk(node) { [...node.childNodes].forEach(x => {
+      if (x.nodeType === 1) return walk(x);
+      const f = document.createDocumentFragment();
+      for (const ch of x.textContent) { const s = document.createElement('span'); s.className = 'ch'; s.textContent = ch; s.style.setProperty('--d', (k++ * PER) + 'ms'); f.appendChild(s); }
+      x.replaceWith(f);
+    }); })(t);
+    return t.innerHTML;
+  }
+  function fill(i) {
+    card.classList.remove('typed');
+    card.querySelector('.n').innerHTML = info[i].n; card.querySelector('h3').innerHTML = info[i].h; card.querySelector('p').innerHTML = letters(info[i].p);
+    void card.offsetWidth; card.classList.remove('hide'); requestAnimationFrame(() => requestAnimationFrame(() => card.classList.add('typed')));
+  }
+  let c3 = null, sayT = 0;
+  const NAMES = src.map(a => a.querySelector('h3').textContent);
+  function say(text, ms) { tip.textContent = text; tip.classList.remove('off'); clearTimeout(sayT); if (ms) sayT = setTimeout(() => tip.classList.add('off'), ms); }
+  function hi(el) { el.classList.remove('hi'); void el.offsetWidth; el.classList.add('hi'); if (c3) c3.hi(); }
+  function mark(i) {
+    [...dots.children].forEach((d, j) => { d.classList.toggle('on', j === i); d.setAttribute('aria-selected', j === i); });
+    nodes.forEach((n, j) => n.classList.toggle('lit', j === i));
+    next.querySelector('.lab').textContent = 'Next: ' + src[(i + 1) % src.length].querySelector('h3').textContent;
+  }
+  function reveal() { open = true; wait.classList.add('off'); fill(cur); hi(bots[cur]); say('This is what I do 👉', 2200); }
+  function go(i, jump) {
+    i = (i + bots.length) % bots.length; if (i === cur) { if (!open) reveal(); return; }
+    const back = jump ? i < cur : false, from = bots[cur], to = bots[i];
+    clearTimeout(busy);
+    bots.forEach(b => { if (b !== from && b !== to) { b.style.transition = 'none'; b.classList.remove('cur', 'out', 'back', 'hi'); } });
+    to.style.transition = 'none'; to.classList.remove('out', 'cur'); to.classList.toggle('back', back); void to.offsetWidth; to.style.transition = '';
+    from.classList.remove('hi'); from.classList.toggle('back', back); from.classList.add('out'); from.classList.remove('cur');
+    to.classList.remove('back'); to.classList.add('cur');
+    card.classList.add('hide');
+    cur = i; mark(i); tip.classList.add('off'); wait.classList.add('off'); open = true;
+    if (c3) c3.show(i, back);
+    clearTimeout(sayT); sayT = setTimeout(() => say(`Hi! I'm the ${NAMES[i]} 👋`, 3200), REDUCE ? 0 : 620);
+    busy = setTimeout(() => { fill(i); to.classList.remove('hi'); void to.offsetWidth; to.classList.add('hi'); from.style.transition = 'none'; from.classList.remove('out', 'back'); void from.offsetWidth; from.style.transition = '';
+      bots.forEach(b => b.style.transition = ''); }, REDUCE ? 0 : 420);
+    if (robot && robot.wave && !TOUCH) robot.wave();
+  }
+  bots[0].classList.add('cur'); mark(0);
+  tip.classList.add('off');
+  /* the 3D cast loads only when this section comes near, so the hero robot stays smooth */
+  const near = new IntersectionObserver(es => { if (!es.some(e => e.isIntersecting)) return; near.disconnect();
+    const go3d = () => { if (!window.THREE || c3) return; const s = document.createElement('script'); s.src = 'cast3d.js'; s.onload = () => {
+      c3 = window.ArsenalCast && ArsenalCast.mount(stage, { start: cur }); if (c3) stage.classList.add('has3d'); }; document.head.appendChild(s); };
+    'requestIdleCallback' in window ? requestIdleCallback(go3d, { timeout: 800 }) : setTimeout(go3d, 200);
+  }, { rootMargin: '600px 0px' });
+  near.observe(wrap);
+  let greeted = false;
+  new IntersectionObserver(es => { if (greeted || !es.some(e => e.isIntersecting)) return; greeted = true;
+    setTimeout(() => { say(`Hi! I'm the ${NAMES[cur]} 👋 ${TOUCH ? 'Tap' : 'Click'} me!`); if (c3) c3.hi(); }, 500); }, { threshold: 0.5 }).observe(stage);
+  next.addEventListener('click', () => open ? go(cur + 1) : reveal());
+  new IntersectionObserver(es => es.forEach(e => inView = e.isIntersecting), { threshold: 0.35 }).observe(wrap);
+  addEventListener('keydown', e => {
+    if (!inView || e.altKey || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    const t = document.activeElement;
+    if (t && t !== document.body && !wrap.contains(t) && t.matches('a, button, input, textarea, select, summary, [contenteditable]')) return;
+    if (e.key === 'Enter' || e.key === 'ArrowRight') { e.preventDefault(); open ? go(cur + 1) : reveal(); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1, true); }
+  });
+})();
+/* scroll reveals, staggered within each group */
+(function () {
+  const items = [...document.querySelectorAll('.reveal')].filter(el => !el.closest('.flow'));
+  document.querySelectorAll('.flow, .steps, .rules, .grid3, .grid-uses, .faq').forEach(g => [...g.children].forEach((c, i) => c.style.setProperty('--i', i)));
+  if (REDUCE || !('IntersectionObserver' in window)) { items.forEach(el => el.classList.add('in')); ringGo(); return; }
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); if (e.target.classList.contains('demo')) ringGo(); } }), { threshold: 0.14, rootMargin: '0px 0px -6% 0px' });
+  items.forEach(el => io.observe(el));
+})();
+/* the demo's score ring fills and counts up to 91 */
+function ringGo() {
+  const fg = document.getElementById('ringFg'), num = document.getElementById('ringNum'), goal = 91;
+  fg.style.strokeDashoffset = 251.3 * (1 - goal / 100);
+  if (REDUCE) { num.textContent = goal; return; }
+  const t0 = performance.now(); (function f(now) { const k = Math.min(1, (now - t0) / 1800), e = 1 - Math.pow(1 - k, 3); num.textContent = Math.round(goal * e); if (k < 1) requestAnimationFrame(f); })(t0);
+}
+/* soft 3D tilt on cards under the pointer, eased frame by frame */
+(function () {
+  if (REDUCE || !matchMedia('(hover: hover)').matches) return;
+  document.querySelectorAll('.tilt').forEach(el => {
+    let gx = 0, gy = 0, x = 0, y = 0, on = false, raf = 0;
+    const step = () => {
+      x += (gx - x) * 0.16; y += (gy - y) * 0.16;
+      const lift = on ? 1 : Math.max(Math.abs(x), Math.abs(y)) * 8;
+      el.style.transform = `perspective(900px) rotateX(${(-y * 7).toFixed(3)}deg) rotateY(${(x * 9).toFixed(3)}deg) translate3d(0,${(-4 * Math.min(1, lift)).toFixed(2)}px,0)`;
+      if (on || Math.abs(x) + Math.abs(y) > 0.002) raf = requestAnimationFrame(step); else { raf = 0; el.style.transform = ''; el.classList.remove('tilting'); }
+    };
+    el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(); gx = (e.clientX - r.left) / r.width - .5; gy = (e.clientY - r.top) / r.height - .5; on = true; el.classList.add('tilting'); if (!raf) raf = requestAnimationFrame(step); });
+    el.addEventListener('pointerleave', () => { on = false; gx = 0; gy = 0; if (!raf) raf = requestAnimationFrame(step); });
+  });
+})();
+document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', () => {
+  const t = b.dataset.copy, lab = b.querySelector('.lab') || b, was = lab.textContent, big = b.classList.contains('btn'), done = ok => { lab.textContent = ok ? (big ? 'Command copied ✓ paste it in your terminal' : 'Copied ✓') : 'Select it'; setTimeout(() => lab.textContent = was, big ? 2600 : 1800); if (!ok && big) { const ib = document.getElementById('install'); ib.scrollIntoView({ block: 'center' }); } };
+  (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => done(true), () => {
+    const r = document.createRange(); r.selectNodeContents((b.closest('.install, .line') || document).querySelector('code') || document.getElementById('cmd')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); done(false);
+  });
+}));
+document.querySelector('.help-link').addEventListener('click', () => { document.getElementById('help').open = true; });
+document.querySelectorAll('a[href="#install"]').forEach(a => a.addEventListener('click', () => { const ib = document.getElementById('install'); ib.classList.remove('flash'); void ib.offsetWidth; ib.classList.add('flash'); }));
+/* the logo's eyes follow the pointer and blink now and then */
+(function () {
+  const logo = document.querySelector('.alogo'), look = logo.querySelector('.ae-look');
+  const blink = () => { logo.classList.add('blink'); setTimeout(() => logo.classList.remove('blink'), 150); };
+  addEventListener('arsenal:blink', blink);
+  setTimeout(() => { if (!robot) setInterval(() => { if (Math.random() < .5) blink(); }, 2600); }, 2500);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let gx = 0, gy = 0, tx = 0, ty = 0, last = performance.now();
+  addEventListener('pointermove', e => { gx = e.clientX / innerWidth * 2 - 1; gy = e.clientY / innerHeight * 2 - 1; });
+  (function f(now) { const k = 1 - Math.exp(-Math.min(.05, (now - last) / 1000) * 3.6); last = now;
+    tx += (gx - tx) * k; ty += (gy - ty) * k; look.setAttribute('transform', `translate(${(tx * 9).toFixed(2)} ${(ty * 5).toFixed(2)})`); requestAnimationFrame(f); })(last);
+})();
+</script>
 </body>
 </html>
