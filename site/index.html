@@ -438,6 +438,7 @@ section[id], .install { scroll-margin-top: 90px; }
 }
 @keyframes wirev { from { transform: translate3d(0,-10px,0); } to { transform: translate3d(0,34px,0); } }
 </style>
+<link rel="stylesheet" href="interact.css">
 </head>
 <body>
 <header class="top">
@@ -901,5 +902,6 @@ document.querySelectorAll('a[href="#install"]').forEach(a => a.addEventListener(
     tx += (gx - tx) * k; ty += (gy - ty) * k; look.setAttribute('transform', `translate(${(tx * 9).toFixed(2)} ${(ty * 5).toFixed(2)})`); requestAnimationFrame(f); })(last);
 })();
 </script>
+<script src="interact.js" defer></script>
 </body>
 </html>
