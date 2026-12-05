@@ -51,7 +51,7 @@
       plan.classList.toggle('ready', lit.size === 5);
     }
     update();
-    kick($('.sub', sec), 'TRY IT · tick what you already have');
+    kick($('.sub', sec), 'TRY IT · tick what you have');
     // a first hint: two items tick themselves when the section comes into view
     let touched = false; picks.forEach(p => p.addEventListener('click', () => touched = true));
     once(vis, () => [0, 3].forEach((k, n) => setTimeout(() => { if (!touched) { picks[k].setAttribute('aria-pressed', 'true'); update(); } }, RM ? 0 : 500 + n * 600)));
@@ -101,7 +101,7 @@
     const box = document.createElement('div'); box.className = 'how-term';
     box.innerHTML = '<div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><pre class="ix-term" role="tabpanel" id="howPanel" aria-live="polite"></pre>';
     grid.after(box); const pre = $('pre', box);
-    kick($('h2', sec), 'TRY IT · pick a step to see what it prints');
+    kick($('h2', sec), 'TRY IT · pick a step');
     const sel = (i, focus) => {
       steps.forEach((s, j) => { s.setAttribute('aria-selected', j === i); s.tabIndex = j === i ? 0 : -1; });
       if (focus) steps[i].focus(); typeLines(pre, OUT[i]);
@@ -132,7 +132,7 @@
     const panel = document.createElement('div'); panel.className = 'uc-panel glass'; panel.setAttribute('aria-live', 'polite');
     panel.innerHTML = '<div><h4>You type</h4><pre class="ix-term"></pre></div><div><h4>You get back</h4><ul></ul></div>';
     grid.after(panel); const pre = $('pre', panel), ul = $('ul', panel);
-    $('h2', sec).insertAdjacentHTML('afterend', '<p class="sub reveal in">Pick a task to see what you would type and what comes back.</p>');
+    $('h2', sec).insertAdjacentHTML('afterend', '<p class="sub reveal in">Pick a task to try it.</p>');
     const pick = i => {
       cards.forEach((c, j) => c.setAttribute('aria-pressed', j === i));
       typeLines(pre, [{ t: '> /arsenal', cls: 'dim' }, '> ' + D[i][0]], 18);
